@@ -2,6 +2,8 @@
 comet_change: sync-upstream-2-5-1-15
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-11-02-sync-upstream-2-5-1-15
+status: final
 ---
 
 # Design
