@@ -1,0 +1,2158 @@
+# comet-execution: managed-run
+change_id: 4061fb49-d838-49df-8abc-30943d7606a0
+workflow: full
+language: zh-CN
+phase: build
+context_compression: off
+build_mode: autonomous
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: standard
+isolation: worktree
+verify_mode: null
+auto_transition: true
+base_ref: 41bb1c8b968f92fe4df23d083a02bc61d5ebd44a
+design_doc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+verify_result: pending
+verify_failures: 0
+verification_report: null
+branch_status: pending
+created_at: 2026-11-02
+verified_at: null
+archive_confirmation: null
+archived: false
+bound_branch: comet/sync-upstream-2-5-1-15
+direct_override: false
+handoff_context: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+handoff_hash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+classic_profile: null
+classic_migration: null
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: 6c6feb4127ba1c01961deddfbd05594fdfece92d519a73ae67ea8a41f8752f76
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: sync-upstream-2-5-1-15
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "1"
+      hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+    definitionHashes:
+      '["comet-classic-full","1"]': 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+    initialStateHash: d8297997102f252bfe91fcfd855c3d7e54f9dd99378ce9f68154dfb944b055d9
+    input:
+      change: sync-upstream-2-5-1-15
+      changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+      workspaceBaseline:
+        ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+    state:
+      archiveConfirmation: null
+      archived: false
+      autoTransition: true
+      baseRef: 41bb1c8b968f92fe4df23d083a02bc61d5ebd44a
+      boundBranch: comet/sync-upstream-2-5-1-15
+      branchStatus: pending
+      buildMode: autonomous
+      buildPause: null
+      checkEpoch: 3
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-02
+      designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+      handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+      isolation: worktree
+      language: zh-CN
+      phase: build
+      plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: null
+      verifiedAt: null
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pending
+      workflow: full
+    status: running
+    sequence: 20
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-b65651b46f460ca0cfd8ce18359d30b5502c812fb9579f7ac2100c8995a322e7
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:1
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: d9911d71677a31d6d79aab16237646e0d55e768da0eb297d068d732c9d5e6533
+        outcome:
+          actionId: sync-upstream-2-5-1-15:1
+          attempt: 1
+          claimToken: portable-b65651b46f460ca0cfd8ce18359d30b5502c812fb9579f7ac2100c8995a322e7
+          inputHash: d9911d71677a31d6d79aab16237646e0d55e768da0eb297d068d732c9d5e6533
+          outcomeId: 3a1ef02e-21bf-4815-96eb-9984d6c6c690
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 837cac091878fe43fd34abd65754a35dbd002a02adf4f2419780988a0ec060bc
+            outcomeId: 3a1ef02e-21bf-4815-96eb-9984d6c6c690
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-e083836500c564f2b5f0d22aed02b6bd3c3561a7e1edb89556414cfa6b3e86af
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:4
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: c8c857e7bd1db9c913b302bbbd1fe858d0061e30676c20796dedb512f60c347a
+        outcome:
+          actionId: sync-upstream-2-5-1-15:4
+          attempt: 1
+          claimToken: portable-e083836500c564f2b5f0d22aed02b6bd3c3561a7e1edb89556414cfa6b3e86af
+          inputHash: c8c857e7bd1db9c913b302bbbd1fe858d0061e30676c20796dedb512f60c347a
+          outcomeId: sync-upstream-2-5-1-15:4:1:executor-result
+          output:
+            contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fbb094bb36b3b91628a8e4c54ed9ebd1e151ce70f0846b76fb56d94a63dd0e92
+            outcomeId: sync-upstream-2-5-1-15:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-18538198e15e60833820d06974925fb64e52f5c6872543dec1e9feb0707ec4c4
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:5
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 41246b4a340cd88b778d48668417bfec3c45ddc778631ec7efc794d85766f0fb
+        outcome:
+          actionId: sync-upstream-2-5-1-15:5
+          attempt: 1
+          claimToken: portable-18538198e15e60833820d06974925fb64e52f5c6872543dec1e9feb0707ec4c4
+          inputHash: 41246b4a340cd88b778d48668417bfec3c45ddc778631ec7efc794d85766f0fb
+          outcomeId: fd458dc7-e97a-459d-b42b-ee7aa21dcc93
+          output:
+            handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+            handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+            proposal: |-
+              方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+              一、合并执行
+              1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+              2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+              3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+              4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+              二、验证链绑定（本轮最需要设计的部分）
+              5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+                 a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+                 b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+              6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+              7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+              三、风险与失败路径
+              - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+              - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+              - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+              - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+              - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+              四、测试策略
+              - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+              - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+              - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+              五、Spec Patch
+              无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+            requirementsEvidence:
+              contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+            sourceEvidence:
+              contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fe722efa3ff0c8a6ff7f29792a4363de3d4b811c3d536074b307d0e193072839
+            outcomeId: fd458dc7-e97a-459d-b42b-ee7aa21dcc93
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-1551d57688bf4afedef5d8a8094a9bddb1c6d490e30c7e608b03fb4118d1941e
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:7
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: b332ad11ed8fbd841741d68e594aa04e3c8c8f4330a632dcb79b0a578093e5af
+        outcome:
+          actionId: sync-upstream-2-5-1-15:7
+          attempt: 1
+          claimToken: portable-1551d57688bf4afedef5d8a8094a9bddb1c6d490e30c7e608b03fb4118d1941e
+          inputHash: b332ad11ed8fbd841741d68e594aa04e3c8c8f4330a632dcb79b0a578093e5af
+          outcomeId: 77d90dfb-e0ef-48ac-a403-7c1f618794a5
+          output:
+            designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d2812c02f1f79c96594ce45d8677f6d7316d52110a826df971d3b108fc591e95
+            outcomeId: 77d90dfb-e0ef-48ac-a403-7c1f618794a5
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-225a036c2099bc14b6efd6012e9b4e76a72172aab747e94e1db51046c40d9ecd
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:9
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: fc8d4a9db6c4adc1256bdb85cee53620b82084c1abe47448415fc5f72a90cab6
+        outcome:
+          actionId: sync-upstream-2-5-1-15:9
+          attempt: 1
+          claimToken: portable-225a036c2099bc14b6efd6012e9b4e76a72172aab747e94e1db51046c40d9ecd
+          inputHash: fc8d4a9db6c4adc1256bdb85cee53620b82084c1abe47448415fc5f72a90cab6
+          outcomeId: 3ccc9998-c601-452f-be27-7c7647438c2b
+          output:
+            boundBranch: comet/sync-upstream-2-5-1-15
+            buildMode: autonomous
+            directOverride: false
+            isolation: worktree
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: direct
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d3c31ba8ad903d5c906fea3ac657973c0146ed12f8cce07337a2a3e800dd7d15
+            outcomeId: 3ccc9998-c601-452f-be27-7c7647438c2b
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d7db4bdfd364a0ee6a00e07558c3d9db2978ff7aa748218240442008a706a47d
+        executionOrigin:
+          workflow:
+            hash: ee198afdb53add0c23f98202aae8cdbe4079b9f4ebf7a62ed4ab8411ed591db5
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:11
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: de9733d2c402c4afb5ea1f0349746b5dc020cc0a348639d41604e5f426187a8b
+        outcome:
+          actionId: sync-upstream-2-5-1-15:11
+          attempt: 1
+          claimToken: portable-d7db4bdfd364a0ee6a00e07558c3d9db2978ff7aa748218240442008a706a47d
+          inputHash: de9733d2c402c4afb5ea1f0349746b5dc020cc0a348639d41604e5f426187a8b
+          outcomeId: a13a3dd7-a5f2-433d-9fa5-8d73dcb25d37
+          output:
+            designEvidence:
+              contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+            plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            planEvidence:
+              contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+              ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            taskRevision: 82b379bbb634167c5d53b72f9dbf53cd910956fddb460ae5814144ac00b03bf1
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 78e6f9a48e3e8c6d541d9b932d969c4ac79a320f10945b82afad1d7dfd8ecd48
+            outcomeId: a13a3dd7-a5f2-433d-9fa5-8d73dcb25d37
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        id: sync-upstream-2-5-1-15:13
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: e8c3efd2ec19fa9c04a8f11d7df951216777a70bf1631e0ad0c51572e3a6ff0a
+        protocolVersion: 1
+        reason: 命令 revise-design 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: cancelled
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-f57f7acd0e98e2cbc22df8391ec7f8e52e3cc829ed8bd57638acc3e91d0bf482
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:14
+        input:
+          activation:
+            expectedRevision: 19
+            fromPhase: build
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 498470038f49de6f29127516f3479236e20dfd20d417a19135434ef557d37040
+        outcome:
+          actionId: sync-upstream-2-5-1-15:14
+          attempt: 1
+          claimToken: portable-f57f7acd0e98e2cbc22df8391ec7f8e52e3cc829ed8bd57638acc3e91d0bf482
+          inputHash: 498470038f49de6f29127516f3479236e20dfd20d417a19135434ef557d37040
+          outcomeId: 207c1341-a00e-47bb-9e1d-2dcdfacc553a
+          output:
+            handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+            handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+            proposal: |-
+              修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+              一、唯一变化：D4 本地化条目的影响判断
+
+              - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+              - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+              - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+              - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+              二、保持不变并已核实的部分
+
+              - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+              - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+              - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+              - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+              - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+              - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+              三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+              - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+              - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+              四、风险与 Spec Patch
+
+              风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+            requirementsEvidence:
+              contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+            sourceEvidence:
+              contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 93efaefe05a10c610ed7b2f9c38a7d550a3c2e327cf11b84134b4e5105056e15
+            outcomeId: 207c1341-a00e-47bb-9e1d-2dcdfacc553a
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-6e1e26856e43e583ba534861c64e8b7ed59cd0f5f7ffb5cf449f8cd5e3ba2b56
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:16
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 7b6620025fd9b325acafcdde115788fe6590944a4cd0d3bfa05b9ff6ae176b9f
+        outcome:
+          actionId: sync-upstream-2-5-1-15:16
+          attempt: 1
+          claimToken: portable-6e1e26856e43e583ba534861c64e8b7ed59cd0f5f7ffb5cf449f8cd5e3ba2b56
+          inputHash: 7b6620025fd9b325acafcdde115788fe6590944a4cd0d3bfa05b9ff6ae176b9f
+          outcomeId: a7ca7092-6f55-44fc-a2ea-a69f254aa50c
+          output:
+            designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e3dbe27a2f08c91e442a41b09b4f5ba53da4c390a65f71c718b5aea9d322e6ee
+            outcomeId: a7ca7092-6f55-44fc-a2ea-a69f254aa50c
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-eeaf708dde5941d0b8dc94baac60f80339ec182f9631e403c2c59558be08e20f
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:18
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: e3c0a06a8a33f2aa796e413cdb518a53cccd69e2c733eb97a56945209a9f2b6d
+        outcome:
+          actionId: sync-upstream-2-5-1-15:18
+          attempt: 1
+          claimToken: portable-eeaf708dde5941d0b8dc94baac60f80339ec182f9631e403c2c59558be08e20f
+          inputHash: e3c0a06a8a33f2aa796e413cdb518a53cccd69e2c733eb97a56945209a9f2b6d
+          outcomeId: 422cdc91-e84c-4a13-9397-6b9d7ccd700f
+          output:
+            designEvidence:
+              contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+            plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            planEvidence:
+              contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+              ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            taskRevision: e1e7865c52872769476a546194c16fcac9a12ce1e5ea5556a667e5bafb7c1656
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: efddbe8a60e7204423e7480dc8e60b74b1011bd51e9a684eb98ca59e363c14d3
+            outcomeId: 422cdc91-e84c-4a13-9397-6b9d7ccd700f
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        id: sync-upstream-2-5-1-15:20
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: d0c4c86663d42d27ddedc932c7b29a23c4a45e1529998e6f7204556c5dd45d89
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: pending
+        stepId: full.build.execute
+        type: invoke_skill
+    commands:
+      - id: 3d2d750dd4cc2e6e691b522f3833799cd7a771b927b4ef8d723624688e66f0d3
+        name: revise-design
+        inputHash: ed99e8b6701dcdfa2c40efa491ca6d0bbfa20eb28942fae559abfefdd83169a1
+        actionId: sync-upstream-2-5-1-15:14
+    actionContexts:
+      sync-upstream-2-5-1-15:1:
+        results: {}
+        sequence: 1
+      sync-upstream-2-5-1-15:11:
+        results: {}
+        sequence: 11
+      sync-upstream-2-5-1-15:13:
+        results: {}
+        sequence: 13
+      sync-upstream-2-5-1-15:14:
+        results: {}
+        sequence: 14
+      sync-upstream-2-5-1-15:16:
+        results: {}
+        sequence: 16
+      sync-upstream-2-5-1-15:18:
+        results: {}
+        sequence: 18
+      sync-upstream-2-5-1-15:20:
+        results: {}
+        sequence: 20
+      sync-upstream-2-5-1-15:4:
+        results: {}
+        sequence: 4
+      sync-upstream-2-5-1-15:5:
+        results: {}
+        sequence: 5
+      sync-upstream-2-5-1-15:7:
+        results: {}
+        sequence: 7
+      sync-upstream-2-5-1-15:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: sync-upstream-2-5-1-15:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        proposalHash: da52655d86efa514995847b956aa2a44a450c5dc7feeb25515af46451ca71d84
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+          choice: approved
+          proposalHash: da52655d86efa514995847b956aa2a44a450c5dc7feeb25515af46451ca71d84
+      - id: sync-upstream-2-5-1-15:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+              proposal: |-
+                方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+                一、合并执行
+                1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+                2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+                3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+                4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+                二、验证链绑定（本轮最需要设计的部分）
+                5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+                   a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+                   b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+                6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+                7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+                三、风险与失败路径
+                - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+                - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+                - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+                - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+                - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+                四、测试策略
+                - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+                - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+                - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+                五、Spec Patch
+                无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+              requirementsEvidence:
+                contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        proposalHash: 064ff10665ff4933aaf6542890ef41df3cc44918aba69b23e3eae4ba6bf49a93
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-064ff10665ff4933aaf6542890ef41df3cc44918aba69b23e3eae4ba6bf49a93-approved
+          choice: approved
+          proposalHash: 064ff10665ff4933aaf6542890ef41df3cc44918aba69b23e3eae4ba6bf49a93
+      - id: sync-upstream-2-5-1-15:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.build.configure:
+              boundBranch: comet/sync-upstream-2-5-1-15
+              buildMode: autonomous
+              directOverride: false
+              isolation: worktree
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: direct
+        proposalHash: b74adfbc543088581ff3e0352255fd35787771f6b8dd80f9016ce8e9ca44fc82
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: 33736eb6-94d4-4c95-87ba-5572a03abb0b
+          choice: approved
+          proposalHash: b74adfbc543088581ff3e0352255fd35787771f6b8dd80f9016ce8e9ca44fc82
+      - id: sync-upstream-2-5-1-15:15
+        stepId: full.design.confirm
+        sequence: 15
+        status: resolved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+              proposal: |-
+                修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+                一、唯一变化：D4 本地化条目的影响判断
+
+                - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+                - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+                - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+                - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+                二、保持不变并已核实的部分
+
+                - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+                - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+                - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+                - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+                - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+                - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+                三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+                - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+                - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+                四、风险与 Spec Patch
+
+                风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+              requirementsEvidence:
+                contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        proposalHash: c9a06f2beb16a4de4589d42fa6410be850ddca8aafbf5d9d592c1f9c947c56b6
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-c9a06f2beb16a4de4589d42fa6410be850ddca8aafbf5d9d592c1f9c947c56b6-approved
+          choice: approved
+          proposalHash: c9a06f2beb16a4de4589d42fa6410be850ddca8aafbf5d9d592c1f9c947c56b6
+    evidenceWaits:
+      - id: sync-upstream-2-5-1-15:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+          submissionId: 91879357-0904-4774-9237-fdef41642ae8
+      - id: sync-upstream-2-5-1-15:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+          submissionId: 9b70669e-a71a-44f6-9951-c229de6890cd
+      - id: sync-upstream-2-5-1-15:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+          submissionId: eac320ac-7e93-413a-a73f-58485a95e4e6
+      - id: sync-upstream-2-5-1-15:17
+        stepId: full.design.evidence
+        sequence: 17
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          submissionId: 16eae90e-3eec-4cd5-9cf8-a612bac38ddd
+      - id: sync-upstream-2-5-1-15:19
+        stepId: full.build.plan.evidence
+        sequence: 19
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+          submissionId: 5e0560ed-bc38-4bdf-952d-a2218c0ef92e
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 29
+  sourceHash: fa2b2fbf9e37cef6d58ed8555d3c9f62e46819decf4d98b741773a5a4f87bed2
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+        ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+      - choice: approved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+              proposal: |-
+                方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+                一、合并执行
+                1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+                2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+                3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+                4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+                二、验证链绑定（本轮最需要设计的部分）
+                5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+                   a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+                   b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+                6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+                7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+                三、风险与失败路径
+                - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+                - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+                - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+                - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+                - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+                四、测试策略
+                - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+                - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+                - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+                五、Spec Patch
+                无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+              requirementsEvidence:
+                contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+        handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+        proposal: |-
+          方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+          一、合并执行
+          1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+          2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+          3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+          4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+          二、验证链绑定（本轮最需要设计的部分）
+          5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+             a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+             b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+          6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+          7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+          三、风险与失败路径
+          - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+          - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+          - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+          - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+          - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+          四、测试策略
+          - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+          - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+          - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+          五、Spec Patch
+          无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+        requirementsEvidence:
+          contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        sourceEvidence:
+          contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+        ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - boundBranch: comet/sync-upstream-2-5-1-15
+        buildMode: autonomous
+        directOverride: false
+        isolation: worktree
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: direct
+      - choice: approved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.build.configure:
+              boundBranch: comet/sync-upstream-2-5-1-15
+              buildMode: autonomous
+              directOverride: false
+              isolation: worktree
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: direct
+      - designEvidence:
+          contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+        plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        planEvidence:
+          contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        taskRevision: 82b379bbb634167c5d53b72f9dbf53cd910956fddb460ae5814144ac00b03bf1
+      - contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+        ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - choice: approved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+              proposal: |-
+                修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+                一、唯一变化：D4 本地化条目的影响判断
+
+                - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+                - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+                - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+                - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+                二、保持不变并已核实的部分
+
+                - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+                - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+                - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+                - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+                - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+                - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+                三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+                - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+                - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+                四、风险与 Spec Patch
+
+                风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+              requirementsEvidence:
+                contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+        handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+        proposal: |-
+          修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+          一、唯一变化：D4 本地化条目的影响判断
+
+          - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+          - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+          - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+          - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+          二、保持不变并已核实的部分
+
+          - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+          - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+          - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+          - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+          - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+          - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+          三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+          - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+          - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+          四、风险与 Spec Patch
+
+          风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+        requirementsEvidence:
+          contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        sourceEvidence:
+          contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+        ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - designEvidence:
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+        plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        planEvidence:
+          contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        taskRevision: e1e7865c52872769476a546194c16fcac9a12ce1e5ea5556a667e5bafb7c1656
+      - contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+        ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - sequence: 9
+        value:
+          boundBranch: comet/sync-upstream-2-5-1-15
+          buildMode: autonomous
+          directOverride: false
+          isolation: worktree
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: direct
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: sync-upstream-2-5-1-15
+              changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+              workspaceBaseline:
+                ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+            outputs:
+              full.build.configure:
+                boundBranch: comet/sync-upstream-2-5-1-15
+                buildMode: autonomous
+                directOverride: false
+                isolation: worktree
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: direct
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: sync-upstream-2-5-1-15
+              changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+              workspaceBaseline:
+                ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+                handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+                proposal: |-
+                  方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+                  一、合并执行
+                  1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+                  2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+                  3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+                  4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+                  二、验证链绑定（本轮最需要设计的部分）
+                  5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+                     a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+                     b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+                  6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+                  7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+                  三、风险与失败路径
+                  - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+                  - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+                  - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+                  - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+                  - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+                  四、测试策略
+                  - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+                  - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+                  - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+                  五、Spec Patch
+                  无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+                requirementsEvidence:
+                  contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+                sourceEvidence:
+                  contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 7
+        value:
+          designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 8
+        value:
+          contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+          handoffHash: 0269f06390ba41f4d1941e55c7f9d11a4d1ced90b653f658d2c3d74f6e7a68b4
+          proposal: |-
+            方案（Bounded：单次上游合并 + 验证链，不改架构）
+
+            一、合并执行
+            1. 在 worktree（分支 comet/sync-upstream-2-5-1-15，base 41bb1c8）执行 git merge upstream/main 合入 065fb49。fork 侧 HEAD 含 fork 提交、upstream/main 是 84645de 的后代，因此必然生成 merge commit（与 312bc0e 同构），不用 cherry-pick/rebase（保持 upstream/main 为 HEAD 祖先，下次同步 base 仍是上游提交）。
+            2. merge-tree 干跑已确认无冲突；实际合并后仍用 git status --short 核对冲突清单，只允许预期四文件。出现新冲突按「保留 fork 定制 + 采纳上游修复」取并集；若发现上游已实现与 fork 相同功能，暂停把两份实现的行为差异与后续同步影响列给你选择。本轮干跑未发现功能重合。
+            3. MARKETING_VERSION 直接采用 2.5.1-15，不加 fork 后缀（deb 版本由 Makefile 从 Info.plist CFBundleShortVersionString 推导，repo 无 debian changelog）。
+            4. 接受上游删除 zh-Hans 的恒等条目 "Remove"，依赖 Base.lproj 回退（显示字符串不变）；不顺手补中文翻译，避免与上游多出分叉。
+
+            二、验证链绑定（本轮最需要设计的部分）
+            5. 在 worktree 写 .comet/check-policy.json（version 2），两条命令，cwd 均为 "."，使 guard 能复用证据：
+               a) ./Scripts/build_packages.sh —— files 显式声明 Sileo/Backend/**、Sileo/UI/**、Sileo/Contrib/**、Sileo.xcodeproj/**、Deps/**、patches/**、layout/**、giveMeRoot/**、Makefile、Scripts/build_packages.sh，另加字面量 Sileo/Sileo/zh-Hans.lproj/Localizable.strings；不使用 Sileo/Sileo/** 或 Sileo/** 通配，因为 Sileo/Sileo/nb.lproj 是符号链接，会触发 "Check input is a symbolic link" 使证据登记失败；并声明 git: "all"（构建读 HEAD 推导版本）。
+               b) xcodebuild test 跑 Sileo Backend Tests/UpdateBlockManagerTests，derivedDataPath 用固定 /tmp/sileo-15-makebuild，不用 $TMPDIR，规避末尾斜杠造成 argv 与策略不匹配。
+            6. 构建证据用 comet check run sync-upstream-2-5-1-15 build --timeout-ms 3600000 -- ./Scripts/build_packages.sh 记录；不加 --local（make package 会经 patch-deps resolve SPM，依赖网络与外部状态）。默认 300 秒超时不足以完成两轮 make clean package，必须显式加大。
+            7. 测试证据在 Verify 阶段用 comet check run ... verify 记录。不能用裸 xcodebuild 替代构建：Alderis 的 iOS 26 tab 补丁由 make 的 patch-deps 应用，裸 xcodebuild 会编译失败。
+
+            三、风险与失败路径
+            - 构建失败：按 debug-gate 查根因；回退为 git merge --abort（冲突阶段）或 git reset --hard 41bb1c8（合并提交未推送且分支独立）。
+            - pbxproj 是 fork 改动最大的文件（+67/-10），自动合并可能吞掉 fork 的 file reference：合并后 diff 校验，只允许三处版本号变化来自上游。
+            - getPackages() 换成 map/joined 后，旧实现在空列表上取 NSRange(count-1,1) 的边界行为消失：走查调用点确认无人依赖旧行为。
+            - worktree 的 .gitignore 不含 Comet 托管块，.comet/ 在 worktree 里显示为未跟踪：提交阶段只 git add 本 change 路径，禁止 git add -A，避免把 policy 文件与工具目录带进交付。
+            - 全量三架构打包耗时数分钟：后台执行并保留日志，失败不得用静态检查冒充构建通过。
+
+            四、测试策略
+            - 自动化：UpdateBlockManagerTests 全部用例通过（上一轮 7/7）；out/ 三个 deb 的 Version=2.5.1-15、Architecture 分别为 iphoneos-arm / arm64 / arm64e。
+            - 半自动：fork 定制符号清单 grep（UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs、RootHideCompat、Makefile 的 SILEO_APP_INSTALL_PATH 与 postinst 路径替换）。
+            - 人工/走查：delta spec 的滑动收起场景（UI 状态无法在此仓库自动化）与新闻页/列表页行为一致性，按 tasks 1.5 代码走查记录结论。
+
+            五、Spec Patch
+            无。specs/swipe-action-dismissal/spec.md 的 2 项 Requirement 与 4 个场景已覆盖本轮行为变更，不需回写。
+          requirementsEvidence:
+            contentHash: a15756b6bc8b9595adcdde8e54f5ad5c15a89bdbc255454fbc17c0204b89997c
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          sourceEvidence:
+            contentHash: f937dfb78c55f7a0d6d79f9e7a1a860562911200c5c86df795a18b1dd015bbe6
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: sync-upstream-2-5-1-15
+              changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+              workspaceBaseline:
+                ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 2
+        value:
+          contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 4
+        value:
+          contentHash: 9f5cf7cef9a5a6a36f19fb69d206a695803a660ed128e4bdcae2671634200f5b
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: 916cc1d9da1526ecbbe6491bd84b8e1abf2f8fa95a1d130095006ef4c429868e
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          planEvidence:
+            contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+            ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          taskRevision: 82b379bbb634167c5d53b72f9dbf53cd910956fddb460ae5814144ac00b03bf1
+      - sequence: 12
+        value:
+          contentHash: 270d8b42defd21f5a71bb191dae54f36d61801e9a9fcfadf821192904ba53e16
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - sequence: 15
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: sync-upstream-2-5-1-15
+              changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+              workspaceBaseline:
+                ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+                handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+                proposal: |-
+                  修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+                  一、唯一变化：D4 本地化条目的影响判断
+
+                  - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+                  - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+                  - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+                  - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+                  二、保持不变并已核实的部分
+
+                  - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+                  - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+                  - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+                  - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+                  - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+                  - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+                  三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+                  - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+                  - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+                  四、风险与 Spec Patch
+
+                  风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+                requirementsEvidence:
+                  contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+                sourceEvidence:
+                  contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 14
+        value:
+          handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+          handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+          proposal: |-
+            修订说明：合并已按原批准方案执行完成（merge commit b150849，父提交 41bb1c8 + 065fb49，无冲突，实际改动恰好是预期四文件）。本次修订只更正一条事实判断，方案主体、验证链与回退路径均不变。
+
+            一、唯一变化：D4 本地化条目的影响判断
+
+            - 原判断（有误）：上游删除 zh-Hans 的 "Remove" = "Remove"; 后，中文界面靠 Base.lproj 回退，显示字符串不变。
+            - 核对 git show 三份文件后的事实：zh-Hans 原本把 "Remove" 定义了两次——第 25 行 "移除" 与末尾的 "Remove" 恒等条目；.strings 后者胜出，因此合并前中文界面实际显示的是 Remove。上游 065fb49 删掉的正是这条覆盖译文的重复条目。
+            - 合并后（已验证）：zh-Hans 中 "Remove" 只剩第 25 行的 "移除"，中文界面在这些位置改为显示「移除」——SettingsViewController.swift:981 与 :1924、SourcesViewController.swift:1252、SearchHistoryCollectionViewCell.swift:59 的 String(localizationKey: "Remove") 调用点。fork 在该文件相对上游仍是 46 行新增、0 行删除。
+            - 结论：这是上游对自己重复 key 的修复，方向是改善而非回归，fork 侧没有任何与之竞争的实现，因此直接采纳、不做额外处理。已同步更正 proposal 的对应条目、design D4 的论证与 tasks 1.4 的验收口径（改为断言 zh-Hans 只剩一条 "Remove" 且值为「移除」，并核对 fork 相对上游只有新增）。
+
+            二、保持不变并已核实的部分
+
+            - D1 merge 而非 cherry-pick/rebase：upstream/main 已是 HEAD 祖先。
+            - D2 冲突策略：实际合并零冲突，未触发功能重合，因此本轮不需要你在两份实现之间取舍。
+            - D3 MARKETING_VERSION 取 2.5.1-15：pbxproj 三处全部为 2.5.1-15、无 2.5.1-14 残留；merge 相对第一父提交在该文件只有三行版本号变化；fork 相对上游的 pbxproj 差异仍是 +67/-10，说明 fork 新增引用未被吞。
+            - D5 验收：全量 ./Scripts/build_packages.sh + UpdateBlockManagerTests。
+            - D6/D7/D8 验证链：在 worktree 写 .comet/check-policy.json（v2、cwd "."、两条命令），files 显式列举并避开 Sileo/Sileo/**（nb.lproj 是符号链接，会让证据登记失败），加字面量 zh-Hans 路径与 git: "all"；构建用 comet check run … build --timeout-ms 3600000 -- ./Scripts/build_packages.sh，不加 --local（patch-deps 联网 resolve SPM）；测试用固定 derivedDataPath /tmp/sileo-15-makebuild。
+            - D9 只显式 git add 本 change 路径，禁止 git add -A（worktree 的 .comet/ 与 docs/openspec/config.yaml 属工具产物）。
+
+            三、剩余工作（阶段 A 收尾 + 阶段 B）
+
+            - 1.5：走查 swipe-action-dismissal 的 2 项 Requirement 与 4 个场景（NewsViewController.swift:122 的 hideSwipe 循环已就位），并比对新旧 getPackages() 在空列表上的返回值差异，确认无调用点依赖旧行为。
+            - 2.1–2.5：绑定 check-policy → 全量打包三 deb（Version 2.5.1-15，arch arm/arm64/arm64e）→ UpdateBlockManagerTests → fork 定制符号 grep 清单 → 祖先关系与零冲突标记核对，随后按 standard 审查做独立审查并 guard。
+
+            四、风险与 Spec Patch
+
+            风险与回退不变（构建失败按 debug-gate 查根因；回退 git reset --hard 41bb1c8，分支未推送）。Spec Patch：无，delta spec 未改动。
+          requirementsEvidence:
+            contentHash: 5783b663722a79a1acf8e323e156002b88e225963ac2c2d3e1271c820e3cfada
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          sourceEvidence:
+            contentHash: 21271998652c1607258c3d9c1297c7e29b3d1c0108dda2b52887e955cc7a0a09
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 16
+        value:
+          designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 17
+        value:
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 18
+        value:
+          designEvidence:
+            contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          planEvidence:
+            contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+            ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          taskRevision: e1e7865c52872769476a546194c16fcac9a12ce1e5ea5556a667e5bafb7c1656
+      - sequence: 19
+        value:
+          contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.design.handoff
+        value: 13
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 12
+        left: null
+        right: 27
+        height: 2
+      - key: full.design.confirm
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 13
+        left: 30
+        right: null
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 29
+        right: 31
+        height: 3
+      - key: full.build.plan
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 16
+        left: 33
+        right: 34
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 35
+        right: 31
+        height: 3
+      - key: full.build.configure
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 18
+        left: 37
+        right: 38
+        height: 2
+      - key: full.design.evidence
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 22
+        left: 40
+        right: 41
+        height: 2
+      - key: full.open.revalidate
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 25
+        left: null
+        right: 43
+        height: 2
+      - key: full.open.confirm
+        value: 24
+        left: 42
+        right: 44
+        height: 3
+      - key: full.design.document
+        value: 20
+        left: 39
+        right: 45
+        height: 4
+      - key: full.build.plan
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 28
+        left: 47
+        right: 48
+        height: 2
+      - key: full.build.confirm
+        value: 18
+        left: 37
+        right: 49
+        height: 3
+      - key: full.design.document
+        value: 20
+        left: 50
+        right: 45
+        height: 4
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 29
+        left: null
+        right: 52
+        height: 2
+      - key: full.design.confirm
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: 55
+        right: null
+        height: 2
+      - key: full.design.document
+        value: 31
+        left: 54
+        right: 56
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 58
+        right: 59
+        height: 2
+      - key: full.design.document
+        value: 31
+        left: 60
+        right: 56
+        height: 3
+      - key: full.open
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 24
+        left: 62
+        right: 63
+        height: 2
+      - key: full.open.revalidate
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 25
+        left: null
+        right: 65
+        height: 2
+      - key: full.open.confirm
+        value: 24
+        left: 62
+        right: 66
+        height: 3
+      - key: full.design.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 22
+        left: 68
+        right: 69
+        height: 2
+      - key: full.open.confirm
+        value: 24
+        left: 70
+        right: 66
+        height: 3
+      - key: full.design.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 20
+        left: 72
+        right: 73
+        height: 2
+      - key: full.design.handoff
+        value: 22
+        left: 74
+        right: 69
+        height: 3
+      - key: full.open.confirm
+        value: 24
+        left: 75
+        right: 66
+        height: 4
+      - key: full.build.configure
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 78
+        right: 79
+        height: 2
+      - key: full.build.confirm
+        value: 18
+        left: 77
+        right: 80
+        height: 3
+      - key: full.design.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: 82
+        right: 69
+        height: 2
+      - key: full.open.confirm
+        value: 24
+        left: 83
+        right: 66
+        height: 3
+      - key: full.design.document
+        value: 31
+        left: 81
+        right: 84
+        height: 4
+      - key: full.open.evidence
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 23
+        left: null
+        right: 86
+        height: 2
+      - key: full.design.handoff
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 25
+        left: 89
+        right: 90
+        height: 2
+      - key: full.open
+        value: 23
+        left: 88
+        right: 91
+        height: 3
+      - key: full.build.configure
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 21
+        left: 94
+        right: 95
+        height: 2
+      - key: full.design.confirm
+        value: 19
+        left: 93
+        right: 96
+        height: 3
+      - key: full.open
+        value: 23
+        left: 97
+        right: 91
+        height: 4
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 20
+        left: 101
+        right: 102
+        height: 2
+      - key: full.open.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 25
+        left: 104
+        right: 105
+        height: 2
+      - key: full.open
+        value: 23
+        left: 103
+        right: 106
+        height: 3
+      - key: full.build.configure
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 18
+        left: 108
+        right: 109
+        height: 2
+      - key: full.design.document
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 21
+        left: 111
+        right: 112
+        height: 2
+      - key: full.design.confirm
+        value: 19
+        left: 110
+        right: 113
+        height: 3
+      - key: full.open
+        value: 23
+        left: 114
+        right: 106
+        height: 4
+      - key: full.design.confirm
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 31
+        left: 116
+        right: 117
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 29
+        left: 119
+        right: null
+        height: 2
+      - key: full.design.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: 121
+        right: null
+        height: 2
+      - key: full.design.document
+        value: 31
+        left: 120
+        right: 122
+        height: 3
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 28
+      - 32
+      - 36
+      - 46
+      - 51
+      - 53
+      - 57
+      - 61
+      - 64
+      - 67
+      - 71
+      - 76
+      - 85
+      - 87
+      - 92
+      - 98
+      - 99
+      - 100
+      - 107
+      - 115
+      - 118
+      - 123
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:11
+          - results
+        map: 10
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:13
+          - results
+        map: 11
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:14
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:16
+          - results
+        map: 12
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:18
+          - results
+        map: 13
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:20
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:4
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:5
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:7
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:9
+          - results
+        map: 18
+      - path:
+          - outputs
+        map: 19
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 20
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 21
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 22
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 23
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 24
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 25
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 26
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 27
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 28
+  storageHash: c5c0aef94379c9b119c77c657276175d4fe6033d9d82ef60dc0cd259af0d56ab
+check_epoch: 3
