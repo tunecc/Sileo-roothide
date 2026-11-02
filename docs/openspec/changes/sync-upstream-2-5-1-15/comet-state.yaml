@@ -15,8 +15,8 @@ auto_transition: true
 base_ref: 41bb1c8b968f92fe4df23d083a02bc61d5ebd44a
 design_doc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
 plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
-verify_result: pending
-verify_failures: 0
+verify_result: fail
+verify_failures: 1
 verification_report: null
 branch_status: pending
 created_at: 2026-11-02
@@ -26,12 +26,12 @@ archived: false
 bound_branch: comet/sync-upstream-2-5-1-15
 direct_override: false
 handoff_context: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
-handoff_hash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+handoff_hash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
 classic_profile: null
 classic_migration: null
 run_checkpoint:
   schema: comet.workflow-run-checkpoint.v2
-  hash: 6c6feb4127ba1c01961deddfbd05594fdfece92d519a73ae67ea8a41f8752f76
+  hash: 4ec33f0aac7166c64bedcd9e079bb424f0b39ff20b0cafc6ce582b574da2975f
   run:
     protocolVersion: 1
     schemaVersion: 1
@@ -58,7 +58,7 @@ run_checkpoint:
       branchStatus: pending
       buildMode: autonomous
       buildPause: null
-      checkEpoch: 3
+      checkEpoch: 6
       classicMigration: null
       classicProfile: null
       contextCompression: off
@@ -66,7 +66,7 @@ run_checkpoint:
       designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
       directOverride: false
       handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
-      handoffHash: f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25
+      handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
       isolation: worktree
       language: zh-CN
       phase: build
@@ -76,12 +76,12 @@ run_checkpoint:
       tddMode: direct
       verificationReport: null
       verifiedAt: null
-      verifyFailures: 0
+      verifyFailures: 1
       verifyMode: null
-      verifyResult: pending
+      verifyResult: fail
       workflow: full
     status: running
-    sequence: 20
+    sequence: 31
     actions:
       - attempt: 1
         claim:
@@ -560,6 +560,314 @@ run_checkpoint:
           outputs: {}
         inputHash: d0c4c86663d42d27ddedc932c7b29a23c4a45e1529998e6f7204556c5dd45d89
         protocolVersion: 1
+        reason: 命令 revise-design 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: cancelled
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-afe2d7b6596ede08c396bd2e6263dacbb130bf567cac85f709defebd1bdb117f
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:21
+        input:
+          activation:
+            expectedRevision: 29
+            fromPhase: build
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 1fd6148ffd0bc3cab7d7eec45d3bb3127f420793a54e650442292e1fb37f90c1
+        outcome:
+          actionId: sync-upstream-2-5-1-15:21
+          attempt: 1
+          claimToken: portable-afe2d7b6596ede08c396bd2e6263dacbb130bf567cac85f709defebd1bdb117f
+          inputHash: 1fd6148ffd0bc3cab7d7eec45d3bb3127f420793a54e650442292e1fb37f90c1
+          outcomeId: 97d73a23-65f1-4dca-a1b3-c875f666c89d
+          output:
+            handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+            handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+            proposal: |-
+              修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+              为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+              新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+              已完成且不受本次措辞调整影响的工作：
+              - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+              - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+              - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+              - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+              - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+              - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+              后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+            requirementsEvidence:
+              contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+            sourceEvidence:
+              contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2fa7af4dc9b882812ad20fc5f961e7ffa3303f0601b039909b2d168863f54ea7
+            outcomeId: 97d73a23-65f1-4dca-a1b3-c875f666c89d
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-c9b0846ed6e5f6029e7b82c6776d2017a2c473056c6cb45c75da4aa53b06ce30
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:23
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: b3277c51d731aa62813b443b520cc9caaee1ced85f3045f5f4cd8a0213014030
+        outcome:
+          actionId: sync-upstream-2-5-1-15:23
+          attempt: 1
+          claimToken: portable-c9b0846ed6e5f6029e7b82c6776d2017a2c473056c6cb45c75da4aa53b06ce30
+          inputHash: b3277c51d731aa62813b443b520cc9caaee1ced85f3045f5f4cd8a0213014030
+          outcomeId: 9cf6ede0-08f1-4975-84e6-9d4fe49594e5
+          output:
+            designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7cabd50a5669cd413aab51b2c2726c4f725e0489f1ac0ef3b42d2207a9fbbfd7
+            outcomeId: 9cf6ede0-08f1-4975-84e6-9d4fe49594e5
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-514b02279ecec92dd6d1fed3c69eb1e697b247f1a67892686f06b65359a00b73
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:25
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: b1fdb7d79d3a30adf654d358876860adac8d835f4fc718f8434b20c8f1047531
+        outcome:
+          actionId: sync-upstream-2-5-1-15:25
+          attempt: 1
+          claimToken: portable-514b02279ecec92dd6d1fed3c69eb1e697b247f1a67892686f06b65359a00b73
+          inputHash: b1fdb7d79d3a30adf654d358876860adac8d835f4fc718f8434b20c8f1047531
+          outcomeId: 75a065fb-8542-45cd-9192-b107e871b8f3
+          output:
+            designEvidence:
+              contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+              ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+            plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            planEvidence:
+              contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+              ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+            taskRevision: 16e36ae98b63e597fa9498a1850b3ac79dc28a788a6a95c8b9124998e7c2a600
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e3d8aba67ff4d09889716a1456a5a0462a06e90ccb61351263eaa73020d3c7e2
+            outcomeId: 75a065fb-8542-45cd-9192-b107e871b8f3
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/sync-upstream-2-5-1-15:27/1
+          token: portable-4af741e7a64444ceb85c248d20bc1cbb315e31a3c49f0da3b53b80a0b8a5de5f
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:27
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 33f4f0c49d7d2cb94938cab466f1637eed76cfe439158c5d392417b8f0ec8755
+        outcome:
+          actionId: sync-upstream-2-5-1-15:27
+          attempt: 1
+          claimToken: portable-4af741e7a64444ceb85c248d20bc1cbb315e31a3c49f0da3b53b80a0b8a5de5f
+          inputHash: 33f4f0c49d7d2cb94938cab466f1637eed76cfe439158c5d392417b8f0ec8755
+          outcomeId: c767713f-a456-4559-b57f-f4aa8ac176bf
+          output:
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 704dc5ac8a49691c4a43cee02c136cba0497324f8adf6a3887476e9c0e63ec65
+            outcomeId: c767713f-a456-4559-b57f-f4aa8ac176bf
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-check
+          token: portable-9accccd3c1f0fa60d57df36674d4ca0af3fc4bb9de0b48366b5b43a31ef00763
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:28
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 4cc1ce4906733c1bc79ae9add09a912ca3b87df4ea10dc220a6612e4f47b6087
+        outcome:
+          actionId: sync-upstream-2-5-1-15:28
+          attempt: 1
+          claimToken: portable-9accccd3c1f0fa60d57df36674d4ca0af3fc4bb9de0b48366b5b43a31ef00763
+          inputHash: 4cc1ce4906733c1bc79ae9add09a912ca3b87df4ea10dc220a6612e4f47b6087
+          outcomeId: 0aac83b8-8e61-44fa-94d6-5598c9ff0092
+          output:
+            argv:
+              - ./Scripts/build_packages.sh
+            changedDuringExecution: []
+            checkEpoch: 4
+            contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+            cwd: .
+            environment: 3c668a9c28ec1ef5ad37b7887911e628586e8863ac081b399134ff00bdf95c86
+            exitCode: 0
+            inputAfter: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+            inputBefore: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+            manifestHash: ef23c3537256dcb2be2e2bd866fdfbe27a3b67a5c4d3e3e6eb9e1dda6b16f9be
+            manifestRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/88e94904-28c8-486e-ad4d-36f7244168ee.manifest
+            receiptRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+            reusable: false
+            reused: false
+            scope: build
+            tier: full
+            timeoutMs: 3600000
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 1c6031483cd887062e590a4cea51bf9034d828cd5c896e66b8040d1b4af0c59c
+            outcomeId: 0aac83b8-8e61-44fa-94d6-5598c9ff0092
+        reconciliations: []
+        ref: classic-check
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.build.check
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-a04c2394347fdf96d26f69ceac586c77dba63f01c6176f890212a26caf68dc05
+        executionOrigin:
+          workflow:
+            hash: 22f3d34c5ee18da3a0c2d11271ad799bd0ae40e37607cbf90baec05a5e003ee7
+            id: comet-classic-full
+            version: "1"
+        id: sync-upstream-2-5-1-15:30
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 1eb4eafa415ea3d1689d75d7940e8ccceaa46b4f56a23ea07709bda6506c48a4
+        outcome:
+          actionId: sync-upstream-2-5-1-15:30
+          attempt: 1
+          claimToken: portable-a04c2394347fdf96d26f69ceac586c77dba63f01c6176f890212a26caf68dc05
+          inputHash: 1eb4eafa415ea3d1689d75d7940e8ccceaa46b4f56a23ea07709bda6506c48a4
+          outcomeId: 4635b3f5-8d07-4c1a-96cb-21d2bb423a8e
+          output:
+            event: verify-fail
+            reason: "集成审查发现 IMPORTANT：check-policy 缺少 design D6 要求的 git: all（Makefile 用 git
+              rev-parse 拼版本），构建收据未绑定提交；且 tasks.md 勾选与 comet-state.yaml 仍在工作区未提交"
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 18d6bda54a520c41b787750d9f7a4bd0140d4c571e362fd9a12e4eeee4b80f58
+            outcomeId: 4635b3f5-8d07-4c1a-96cb-21d2bb423a8e
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: sync-upstream-2-5-1-15
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        id: sync-upstream-2-5-1-15:31
+        input:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs: {}
+        inputHash: 99248a5e15e350ffa23e7395cbfafe7dfb2075172733e84654affe1c98cdbca5
+        protocolVersion: 1
         receipts: []
         reconciliations: []
         ref: comet-build
@@ -567,13 +875,17 @@ run_checkpoint:
         retry: manual
         runId: sync-upstream-2-5-1-15
         status: pending
-        stepId: full.build.execute
+        stepId: full.build.plan
         type: invoke_skill
     commands:
       - id: 3d2d750dd4cc2e6e691b522f3833799cd7a771b927b4ef8d723624688e66f0d3
         name: revise-design
         inputHash: ed99e8b6701dcdfa2c40efa491ca6d0bbfa20eb28942fae559abfefdd83169a1
         actionId: sync-upstream-2-5-1-15:14
+      - id: bc82b1a6b78083611c400396c15f02d0c1f029255890ef4e4eeae4e3d15c85ac
+        name: revise-design
+        inputHash: 073a1072e514e2f69550bd82aaf44b48ed1b2a53e95a135f0d2050480e22656f
+        actionId: sync-upstream-2-5-1-15:21
     actionContexts:
       sync-upstream-2-5-1-15:1:
         results: {}
@@ -596,6 +908,27 @@ run_checkpoint:
       sync-upstream-2-5-1-15:20:
         results: {}
         sequence: 20
+      sync-upstream-2-5-1-15:21:
+        results: {}
+        sequence: 21
+      sync-upstream-2-5-1-15:23:
+        results: {}
+        sequence: 23
+      sync-upstream-2-5-1-15:25:
+        results: {}
+        sequence: 25
+      sync-upstream-2-5-1-15:27:
+        results: {}
+        sequence: 27
+      sync-upstream-2-5-1-15:28:
+        results: {}
+        sequence: 28
+      sync-upstream-2-5-1-15:30:
+        results: {}
+        sequence: 30
+      sync-upstream-2-5-1-15:31:
+        results: {}
+        sequence: 31
       sync-upstream-2-5-1-15:4:
         results: {}
         sequence: 4
@@ -777,6 +1110,51 @@ run_checkpoint:
           id: classic-design-c9a06f2beb16a4de4589d42fa6410be850ddca8aafbf5d9d592c1f9c947c56b6-approved
           choice: approved
           proposalHash: c9a06f2beb16a4de4589d42fa6410be850ddca8aafbf5d9d592c1f9c947c56b6
+      - id: sync-upstream-2-5-1-15:22
+        stepId: full.design.confirm
+        sequence: 22
+        status: resolved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+              proposal: |-
+                修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+                为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+                新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+                已完成且不受本次措辞调整影响的工作：
+                - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+                - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+                - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+                - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+                - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+                - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+                后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+              requirementsEvidence:
+                contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        proposalHash: 28ee5317332208c346c231bfbcc09e9b29a5a07dbe39444dcdfeb8d1504347e3
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-28ee5317332208c346c231bfbcc09e9b29a5a07dbe39444dcdfeb8d1504347e3-approved
+          choice: approved
+          proposalHash: 28ee5317332208c346c231bfbcc09e9b29a5a07dbe39444dcdfeb8d1504347e3
     evidenceWaits:
       - id: sync-upstream-2-5-1-15:2
         stepId: full.open.evidence
@@ -828,13 +1206,43 @@ run_checkpoint:
           ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
           contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
           submissionId: 5e0560ed-bc38-4bdf-952d-a2218c0ef92e
+      - id: sync-upstream-2-5-1-15:24
+        stepId: full.design.evidence
+        sequence: 24
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          submissionId: 807b374b-15a5-43e0-995d-3e347095c201
+      - id: sync-upstream-2-5-1-15:26
+        stepId: full.build.plan.evidence
+        sequence: 26
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+          submissionId: 3facd934-3159-4ee8-9769-770db16803b5
+      - id: sync-upstream-2-5-1-15:29
+        stepId: full.build.check.evidence
+        sequence: 29
+        kind: classic-build-check
+        status: resolved
+        results: {}
+        receipt:
+          ref: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+          contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+          submissionId: b2bf59cf-6b01-4671-aa9e-c0eef51aa8b8
     ready: []
     joins: {}
     outputs: {}
     children: []
     lineage: []
-  sourceRevision: 29
-  sourceHash: fa2b2fbf9e37cef6d58ed8555d3c9f62e46819decf4d98b741773a5a4f87bed2
+  sourceRevision: 46
+  sourceHash: 72e68aa417a5fc7b00b1d27fd073ee9a5f12727c0c94ef8c8a9fa901fb19bf95
   pool:
     version: 3
     values:
@@ -1067,6 +1475,97 @@ run_checkpoint:
         taskRevision: e1e7865c52872769476a546194c16fcac9a12ce1e5ea5556a667e5bafb7c1656
       - contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
         ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - choice: approved
+        proposal:
+          input:
+            change: sync-upstream-2-5-1-15
+            changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+            workspaceBaseline:
+              ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+              handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+              proposal: |-
+                修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+                为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+                新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+                已完成且不受本次措辞调整影响的工作：
+                - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+                - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+                - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+                - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+                - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+                - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+                后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+              requirementsEvidence:
+                contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+              sourceEvidence:
+                contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+                ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+        handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+        proposal: |-
+          修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+          为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+          新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+          已完成且不受本次措辞调整影响的工作：
+          - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+          - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+          - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+          - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+          - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+          - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+          后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+        requirementsEvidence:
+          contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+        sourceEvidence:
+          contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - designEvidence:
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+        plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        planEvidence:
+          contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+        taskRevision: 16e36ae98b63e597fa9498a1850b3ac79dc28a788a6a95c8b9124998e7c2a600
+      - contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+        ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - event: build-complete
+      - argv:
+          - ./Scripts/build_packages.sh
+        changedDuringExecution: []
+        checkEpoch: 4
+        contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+        cwd: .
+        environment: 3c668a9c28ec1ef5ad37b7887911e628586e8863ac081b399134ff00bdf95c86
+        exitCode: 0
+        inputAfter: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+        inputBefore: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+        manifestHash: ef23c3537256dcb2be2e2bd866fdfbe27a3b67a5c4d3e3e6eb9e1dda6b16f9be
+        manifestRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/88e94904-28c8-486e-ad4d-36f7244168ee.manifest
+        receiptRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+        reusable: false
+        reused: false
+        scope: build
+        tier: full
+        timeoutMs: 3600000
+      - contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+        ref: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+      - event: verify-fail
+        reason: "集成审查发现 IMPORTANT：check-policy 缺少 design D6 要求的 git: all（Makefile 用 git
+          rev-parse 拼版本），构建收据未绑定提交；且 tasks.md 勾选与 comet-state.yaml 仍在工作区未提交"
       - sequence: 9
         value:
           boundBranch: comet/sync-upstream-2-5-1-15
@@ -1333,6 +1832,120 @@ run_checkpoint:
         value:
           contentHash: a77060140781779137f57172e892b8ef1658b7248788384a0efb96413bc479de
           ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - sequence: 22
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: sync-upstream-2-5-1-15
+              changeDir: docs/openspec/changes/sync-upstream-2-5-1-15
+              workspaceBaseline:
+                ref: 5d8ee693-bf1d-49e3-a759-a19d864daa5c
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+                handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+                proposal: |-
+                  修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+                  为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+                  新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+                  已完成且不受本次措辞调整影响的工作：
+                  - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+                  - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+                  - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+                  - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+                  - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+                  - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+                  后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+                requirementsEvidence:
+                  contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+                sourceEvidence:
+                  contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+                  ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 21
+        value:
+          handoffContext: docs/openspec/changes/sync-upstream-2-5-1-15/.comet/handoff/design-context.json
+          handoffHash: d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7
+          proposal: |-
+            修订说明：只调整 tasks 2.1 的验收口径，需求、方案与其余 9 项任务不变。工作已按上次批准完成并通过验证。
+
+            为什么改：原 2.1 的验收写的是「comet check 能登记该命令的输入而不报 Check input is a symbolic link 或 argv 与策略不匹配」。在 SDK Run 里 comet check run 只有在 complete-build 之后开放的 check Action 上才可执行（实测报 "Current Classic SDK Run has no pending check Action"），而 complete-build 又要求 tasks 全绿，这条验收在该时点无法被诚实地证明。因此把 2.1 改为 Build 内可证实的静态绑定检查，把真正的 Runtime 收据留给紧随其后的 check Action 与阶段门禁把关。
+
+            新 2.1（已执行并全部通过）：按 design D6/D7 在 worktree 写定 .comet/check-policy.json（v2），两条命令 argv 与实际执行命令逐元素一致、cwd 均为 "."、files 显式列举且不含 Sileo/Sileo/** 或 Sileo/**。验证结果：python3 json.load 解析通过、命令数 2；argv 分别为 ["./Scripts/build_packages.sh"] 与 ["xcodebuild","test","-project","Sileo.xcodeproj","-scheme","Sileo (Test Handler)","-destination","platform=iOS Simulator,name=iPhone 16 Pro","-derivedDataPath","/var/folders/t9/.../T/sileo","-only-testing:Sileo Backend Tests/UpdateBlockManagerTests","CODE_SIGNING_ALLOWED=NO"]，与我实际运行的命令一致；用 glob 展开声明的 files 后命中的符号链接集合为空（Sileo/Sileo/nb.lproj 未被纳入），该目录只有一个字面量条目 Sileo/Sileo/zh-Hans.lproj/Localizable.strings 是普通文件。
+
+            已完成且不受本次措辞调整影响的工作：
+            - 合并：merge commit b150849（父 41bb1c8 + 065fb49），零冲突，实际只动预期 4 文件；文档提交 28d2241。
+            - 构建：./Scripts/build_packages.sh 直接执行成功（2 分 03 秒），out/ 三个 deb 均为 Version 2.5.1-15，Architecture 为 iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e，日志无 error。
+            - 测试：xcodebuild test -scheme "Sileo (Test Handler)" -only-testing:'Sileo Backend Tests/UpdateBlockManagerTests' → ** TEST SUCCEEDED **，7 tests, 0 failures。
+            - fork 定制 grep：UpdateBlockManager、BlockedUpdatesViewController、patcherBundleIDs/patcherReachable、RootHideCompat.mm（pbxproj 6 处引用）、Makefile SILEO_APP_INSTALL_PATH 与 postinst 替换、RepoManagementPolicy、iPad 搜索状态保持均在。
+            - 合并卫生：git merge-base --is-ancestor upstream/main HEAD 通过；源码树无冲突标记；未跟踪仅剩工具产物（.comet/、docs/openspec/config.yaml、change 目录内的 .comet-state.lock/），按 D9 不纳入提交。
+            - 独立审查（review_mode=standard）：结论 PASS，无 CRITICAL/IMPORTANT；1 条 SUGGESTION 指出合并提交信息里「回退 Base.lproj」措辞不准（重复 key 后者胜出，实际回退到同文件第 25 行的「移除」）。处理：不重写既有合并提交（本地未推送但会牵动 docs 提交），已在文档提交 28d2241 的信息与 design D4 中写明正确结论，并按已接受的非关键偏差记录于验证报告。
+
+            后续不变：complete-build → comet check run 录制 build 证据（真实收据在此产生）→ guard build --apply → Verify 阶段录制测试证据并完成唯一一次最终集成审查与验证报告。
+          requirementsEvidence:
+            contentHash: 360ac8562ae27f708d299f94f3ad827074495bf50ef78b7d6b9ebcccf7a707d8
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+          sourceEvidence:
+            contentHash: db96a1e98c7622f680ec66884a80a55d6c0bac417b59f431cc76bdcee82fced7
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15
+      - sequence: 23
+        value:
+          designDoc: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 24
+        value:
+          contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+          ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+      - sequence: 25
+        value:
+          designEvidence:
+            contentHash: 6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234
+            ref: docs/openspec/changes/sync-upstream-2-5-1-15/design.md
+          plan: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          planEvidence:
+            contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+            ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+          taskRevision: 16e36ae98b63e597fa9498a1850b3ac79dc28a788a6a95c8b9124998e7c2a600
+      - sequence: 26
+        value:
+          contentHash: e6c3e1d8cc18ecac922b0cd0050100a1bc14a601700a44194ffa29956165ac27
+          ref: docs/superpowers/plans/2026-11-02-sync-upstream-2-5-1-15.md
+      - sequence: 27
+        value:
+          event: build-complete
+      - sequence: 28
+        value:
+          argv:
+            - ./Scripts/build_packages.sh
+          changedDuringExecution: []
+          checkEpoch: 4
+          contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+          cwd: .
+          environment: 3c668a9c28ec1ef5ad37b7887911e628586e8863ac081b399134ff00bdf95c86
+          exitCode: 0
+          inputAfter: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+          inputBefore: a095e476a4e12be870e3f7f04ceb19ad5792e5cfa1bf85ed04833d9e4280a744
+          manifestHash: ef23c3537256dcb2be2e2bd866fdfbe27a3b67a5c4d3e3e6eb9e1dda6b16f9be
+          manifestRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/88e94904-28c8-486e-ad4d-36f7244168ee.manifest
+          receiptRef: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+          reusable: false
+          reused: false
+          scope: build
+          tier: full
+          timeoutMs: 3600000
+      - sequence: 29
+        value:
+          contentHash: 9e3c0e5ee280404fcd89481258b72d939234fb1ecd16cefcb1a5507aaac5e0ff
+          ref: .comet/runtime/classic-sdk-checks/f76ca16e29e234895d5157772b2c22e2fb6ff48833053560f670ea082d9bd642/9c74921a-f66f-4eb1-9ba6-e040bf60d495.log
+      - sequence: 30
+        value:
+          event: verify-fail
+          reason: "集成审查发现 IMPORTANT：check-policy 缺少 design D6 要求的 git: all（Makefile 用 git
+            rev-parse 拼版本），构建收据未绑定提交；且 tasks.md 勾选与 comet-state.yaml 仍在工作区未提交"
     nodes:
       - key: full.open
         value: 0
@@ -1519,441 +2132,776 @@ run_checkpoint:
         left: 35
         right: 31
         height: 3
-      - key: full.build.configure
-        value: 17
+      - key: full.design.handoff
+        value: 18
         left: null
         right: null
         height: 1
       - key: full.design.confirm
-        value: 19
+        value: 17
         left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 18
-        left: 37
-        right: 38
+        right: 37
         height: 2
-      - key: full.design.evidence
-        value: 21
+      - key: full.design.confirm
+        value: 17
         left: null
         right: null
         height: 1
-      - key: full.open
-        value: 23
+      - key: full.design.evidence
+        value: 14
         left: null
         right: null
         height: 1
       - key: full.design.handoff
-        value: 22
+        value: 18
         left: 40
-        right: 41
+        right: null
         height: 2
-      - key: full.open.revalidate
-        value: 26
+      - key: full.design.document
+        value: 6
+        left: 39
+        right: 41
+        height: 3
+      - key: full.build.plan
+        value: 19
         left: null
         right: null
         height: 1
-      - key: full.open.evidence
-        value: 25
+      - key: full.design.confirm
+        value: 17
         left: null
-        right: 43
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 20
+        left: 43
+        right: 44
         height: 2
-      - key: full.open.confirm
-        value: 24
-        left: 42
+      - key: full.design.document
+        value: 6
+        left: 45
+        right: 41
+        height: 3
+      - key: full.build.execute
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 19
+        left: 47
+        right: null
+        height: 2
+      - key: full.build.plan.evidence
+        value: 20
+        left: 48
         right: 44
         height: 3
       - key: full.design.document
-        value: 20
-        left: 39
-        right: 45
+        value: 6
+        left: 49
+        right: 41
         height: 4
+      - key: full.build.check.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.check
+        value: 22
+        left: null
+        right: 51
+        height: 2
       - key: full.build.plan
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 20
+        left: 53
+        right: 44
+        height: 2
+      - key: full.build.execute
+        value: 21
+        left: 52
+        right: 54
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 55
+        right: 41
+        height: 4
+      - key: full.verify.run
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 18
+        left: 40
+        right: 57
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 55
+        right: 58
+        height: 4
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
         value: 27
         left: null
         right: null
         height: 1
-      - key: full.design.confirm
-        value: 19
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan.evidence
-        value: 28
-        left: 47
-        right: 48
-        height: 2
       - key: full.build.confirm
-        value: 18
-        left: 37
-        right: 49
-        height: 3
-      - key: full.design.document
-        value: 20
-        left: 50
-        right: 45
-        height: 4
-      - key: full.design.handoff
-        value: 30
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 29
-        left: null
-        right: 52
-        height: 2
-      - key: full.design.confirm
-        value: 29
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 32
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 30
-        left: 55
-        right: null
-        height: 2
-      - key: full.design.document
-        value: 31
-        left: 54
-        right: 56
-        height: 3
-      - key: full.build.plan
-        value: 33
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 29
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan.evidence
-        value: 34
-        left: 58
-        right: 59
-        height: 2
-      - key: full.design.document
-        value: 31
+        value: 26
         left: 60
-        right: 56
-        height: 3
-      - key: full.open
-        value: 23
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 25
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 24
-        left: 62
-        right: 63
+        right: 61
         height: 2
-      - key: full.open.revalidate
-        value: 26
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 25
-        left: null
-        right: 65
-        height: 2
-      - key: full.open.confirm
-        value: 24
-        left: 62
-        right: 66
-        height: 3
-      - key: full.design.confirm
-        value: 19
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 23
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 22
-        left: 68
-        right: 69
-        height: 2
-      - key: full.open.confirm
-        value: 24
-        left: 70
-        right: 66
-        height: 3
-      - key: full.design.confirm
-        value: 19
-        left: null
-        right: null
-        height: 1
       - key: full.design.evidence
-        value: 21
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 20
-        left: 72
-        right: 73
-        height: 2
-      - key: full.design.handoff
-        value: 22
-        left: 74
-        right: 69
-        height: 3
-      - key: full.open.confirm
-        value: 24
-        left: 75
-        right: 66
-        height: 4
-      - key: full.build.configure
-        value: 17
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 33
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
         value: 29
         left: null
         right: null
         height: 1
-      - key: full.build.plan.evidence
+      - key: full.open
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: 63
+        right: 64
+        height: 2
+      - key: full.open.revalidate
         value: 34
-        left: 78
-        right: 79
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 33
+        left: null
+        right: 66
+        height: 2
+      - key: full.open.confirm
+        value: 32
+        left: 65
+        right: 67
+        height: 3
+      - key: full.design.document
+        value: 28
+        left: 62
+        right: 68
+        height: 4
+      - key: full.build.plan
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 36
+        left: 70
+        right: 71
         height: 2
       - key: full.build.confirm
-        value: 18
+        value: 26
+        left: 60
+        right: 72
+        height: 3
+      - key: full.design.document
+        value: 28
+        left: 73
+        right: 68
+        height: 4
+      - key: full.design.handoff
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 37
+        left: null
+        right: 75
+        height: 2
+      - key: full.design.confirm
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 38
+        left: 78
+        right: null
+        height: 2
+      - key: full.design.document
+        value: 39
         left: 77
-        right: 80
+        right: 79
         height: 3
-      - key: full.design.evidence
-        value: 32
+      - key: full.build.plan
+        value: 41
         left: null
         right: null
         height: 1
-      - key: full.design.handoff
-        value: 30
-        left: 82
-        right: 69
-        height: 2
-      - key: full.open.confirm
-        value: 24
-        left: 83
-        right: 66
-        height: 3
-      - key: full.design.document
-        value: 31
+      - key: full.design.confirm
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 42
         left: 81
-        right: 84
-        height: 4
-      - key: full.open.evidence
-        value: 25
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 23
-        left: null
-        right: 86
+        right: 82
         height: 2
-      - key: full.design.handoff
-        value: 22
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 24
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 26
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 25
-        left: 89
-        right: 90
-        height: 2
-      - key: full.open
-        value: 23
-        left: 88
-        right: 91
-        height: 3
-      - key: full.build.configure
-        value: 17
-        left: null
-        right: null
-        height: 1
       - key: full.design.document
-        value: 20
+        value: 39
+        left: 83
+        right: 79
+        height: 3
+      - key: full.design.handoff
+        value: 44
         left: null
         right: null
         height: 1
-      - key: full.design.handoff
-        value: 22
+      - key: full.design.confirm
+        value: 43
+        left: null
+        right: 85
+        height: 2
+      - key: full.design.confirm
+        value: 43
         left: null
         right: null
         height: 1
       - key: full.design.evidence
-        value: 21
-        left: 94
-        right: 95
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: 88
+        right: null
         height: 2
-      - key: full.design.confirm
-        value: 19
-        left: 93
-        right: 96
-        height: 3
-      - key: full.open
-        value: 23
-        left: 97
-        right: 91
-        height: 4
-      - key: full.design.handoff
-        value: 30
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 23
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 19
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 22
-        left: null
-        right: null
-        height: 1
       - key: full.design.document
-        value: 20
-        left: 101
-        right: 102
+        value: 45
+        left: 87
+        right: 89
+        height: 3
+      - key: full.build.plan
+        value: 47
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 48
+        left: 91
+        right: 92
         height: 2
-      - key: full.open.confirm
-        value: 24
+      - key: full.design.document
+        value: 45
+        left: 93
+        right: 89
+        height: 3
+      - key: full.build.execute
+        value: 49
         left: null
         right: null
         height: 1
-      - key: full.open.revalidate
-        value: 26
+      - key: full.build.plan
+        value: 47
+        left: 95
+        right: null
+        height: 2
+      - key: full.build.plan.evidence
+        value: 48
+        left: 96
+        right: 92
+        height: 3
+      - key: full.design.document
+        value: 45
+        left: 97
+        right: 89
+        height: 4
+      - key: full.build.check.evidence
+        value: 51
         left: null
         right: null
         height: 1
-      - key: full.open.evidence
-        value: 25
-        left: 104
+      - key: full.build.check
+        value: 50
+        left: null
+        right: 99
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 48
+        left: 101
+        right: 92
+        height: 2
+      - key: full.build.execute
+        value: 49
+        left: 100
+        right: 102
+        height: 3
+      - key: full.design.document
+        value: 45
+        left: 103
+        right: 89
+        height: 4
+      - key: full.verify.run
+        value: 52
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: 88
         right: 105
         height: 2
-      - key: full.open
-        value: 23
+      - key: full.design.document
+        value: 45
         left: 103
         right: 106
-        height: 3
-      - key: full.build.configure
-        value: 17
+        height: 4
+      - key: full.open
+        value: 31
         left: null
         right: null
         height: 1
-      - key: full.build.plan
-        value: 27
+      - key: full.open.evidence
+        value: 33
         left: null
         right: null
         height: 1
-      - key: full.build.confirm
-        value: 18
+      - key: full.open.confirm
+        value: 32
         left: 108
         right: 109
         height: 2
-      - key: full.design.document
-        value: 20
+      - key: full.open.revalidate
+        value: 34
         left: null
         right: null
         height: 1
-      - key: full.design.handoff
-        value: 22
+      - key: full.open.evidence
+        value: 33
         left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 21
-        left: 111
-        right: 112
+        right: 111
         height: 2
-      - key: full.design.confirm
-        value: 19
-        left: 110
-        right: 113
+      - key: full.open.confirm
+        value: 32
+        left: 108
+        right: 112
         height: 3
-      - key: full.open
-        value: 23
-        left: 114
-        right: 106
-        height: 4
       - key: full.design.confirm
-        value: 29
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 31
         left: null
         right: null
         height: 1
       - key: full.design.handoff
         value: 30
+        left: 114
+        right: 115
+        height: 2
+      - key: full.open.confirm
+        value: 32
+        left: 116
+        right: 112
+        height: 3
+      - key: full.design.confirm
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 29
         left: null
         right: null
         height: 1
       - key: full.design.document
-        value: 31
-        left: 116
-        right: 117
+        value: 28
+        left: 118
+        right: 119
+        height: 2
+      - key: full.design.handoff
+        value: 30
+        left: 120
+        right: 115
+        height: 3
+      - key: full.open.confirm
+        value: 32
+        left: 121
+        right: 112
+        height: 4
+      - key: full.build.check
+        value: 50
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.check.evidence
+        value: 51
+        left: 123
+        right: 124
+        height: 2
+      - key: full.build.execute
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 43
+        left: 127
+        right: null
         height: 2
       - key: full.build.plan
+        value: 47
+        left: 126
+        right: 128
+        height: 3
+      - key: full.build.confirm
+        value: 26
+        left: 125
+        right: 129
+        height: 4
+      - key: full.design.evidence
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: 131
+        right: 115
+        height: 2
+      - key: full.open.evidence
         value: 33
         left: null
         right: null
         height: 1
-      - key: full.design.confirm
-        value: 29
-        left: 119
+      - key: full.verify.run
+        value: 52
+        left: null
         right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 34
+        left: 133
+        right: 134
         height: 2
-      - key: full.design.evidence
+      - key: full.open.confirm
         value: 32
+        left: 132
+        right: 135
+        height: 3
+      - key: full.design.document
+        value: 45
+        left: 130
+        right: 136
+        height: 5
+      - key: full.open.evidence
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 31
+        left: null
+        right: 138
+        height: 2
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 33
+        left: 141
+        right: 142
+        height: 2
+      - key: full.open
+        value: 31
+        left: 140
+        right: 143
+        height: 3
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 28
         left: null
         right: null
         height: 1
       - key: full.design.handoff
         value: 30
-        left: 121
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 29
+        left: 146
+        right: 147
+        height: 2
+      - key: full.design.confirm
+        value: 27
+        left: 145
+        right: 148
+        height: 3
+      - key: full.open
+        value: 31
+        left: 149
+        right: 143
+        height: 4
+      - key: full.design.handoff
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 28
+        left: 154
+        right: 155
+        height: 2
+      - key: full.open.confirm
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 33
+        left: 157
+        right: 158
+        height: 2
+      - key: full.open
+        value: 31
+        left: 156
+        right: 159
+        height: 3
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 26
+        left: 161
+        right: 162
+        height: 2
+      - key: full.design.document
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 29
+        left: 164
+        right: 165
+        height: 2
+      - key: full.design.confirm
+        value: 27
+        left: 163
+        right: 166
+        height: 3
+      - key: full.open
+        value: 31
+        left: 167
+        right: 159
+        height: 4
+      - key: full.design.confirm
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 39
+        left: 169
+        right: 170
+        height: 2
+      - key: full.build.plan
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 37
+        left: 172
+        right: null
+        height: 2
+      - key: full.design.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 38
+        left: 174
         right: null
         height: 2
       - key: full.design.document
-        value: 31
-        left: 120
-        right: 122
+        value: 39
+        left: 173
+        right: 175
         height: 3
+      - key: full.design.confirm
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 45
+        left: 177
+        right: 178
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 43
+        left: 180
+        right: null
+        height: 2
+      - key: full.design.evidence
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: 182
+        right: null
+        height: 2
+      - key: full.design.document
+        value: 45
+        left: 181
+        right: 183
+        height: 3
+      - key: full.build.execute
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.build.check
+        value: 50
+        left: null
+        right: 185
+        height: 2
+      - key: full.build.plan.evidence
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 43
+        left: 187
+        right: null
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: 186
+        right: 188
+        height: 3
+      - key: full.design.document
+        value: 45
+        left: 189
+        right: 183
+        height: 4
     maps:
       - null
       - 2
@@ -1965,25 +2913,41 @@ run_checkpoint:
       - 28
       - 32
       - 36
+      - 38
+      - 42
       - 46
-      - 51
-      - 53
-      - 57
-      - 61
-      - 64
-      - 67
-      - 71
+      - 50
+      - 56
+      - 59
+      - 69
+      - 74
       - 76
-      - 85
-      - 87
-      - 92
+      - 80
+      - 84
+      - 86
+      - 90
+      - 94
       - 98
-      - 99
-      - 100
+      - 104
       - 107
-      - 115
-      - 118
-      - 123
+      - 110
+      - 113
+      - 117
+      - 122
+      - 137
+      - 139
+      - 144
+      - 150
+      - 151
+      - 152
+      - 153
+      - 160
+      - 168
+      - 171
+      - 176
+      - 179
+      - 184
+      - 190
     bindings:
       - path:
           - actions
@@ -2052,6 +3016,48 @@ run_checkpoint:
           - outputs
         map: 9
       - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "14"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "15"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actions
+          - "16"
+          - input
+          - outputs
+        map: 14
+      - path:
+          - actions
+          - "17"
+          - input
+          - outputs
+        map: 15
+      - path:
           - actionContexts
           - sync-upstream-2-5-1-15:1
           - results
@@ -2060,12 +3066,12 @@ run_checkpoint:
           - actionContexts
           - sync-upstream-2-5-1-15:11
           - results
-        map: 10
+        map: 16
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:13
           - results
-        map: 11
+        map: 17
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:14
@@ -2075,84 +3081,139 @@ run_checkpoint:
           - actionContexts
           - sync-upstream-2-5-1-15:16
           - results
-        map: 12
+        map: 18
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:18
           - results
-        map: 13
+        map: 19
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:20
           - results
-        map: 14
+        map: 20
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:21
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:23
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:25
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:27
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:28
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:30
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - sync-upstream-2-5-1-15:31
+          - results
+        map: 26
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:4
           - results
-        map: 15
+        map: 27
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:5
           - results
-        map: 16
+        map: 28
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:7
           - results
-        map: 17
+        map: 29
       - path:
           - actionContexts
           - sync-upstream-2-5-1-15:9
           - results
-        map: 18
+        map: 30
       - path:
           - outputs
-        map: 19
+        map: 31
       - path:
           - waits
           - "0"
           - results
-        map: 20
+        map: 32
       - path:
           - waits
           - "1"
           - results
-        map: 21
+        map: 33
       - path:
           - waits
           - "2"
           - results
-        map: 22
+        map: 34
       - path:
           - waits
           - "3"
           - results
-        map: 23
+        map: 35
+      - path:
+          - waits
+          - "4"
+          - results
+        map: 36
       - path:
           - evidenceWaits
           - "0"
           - results
-        map: 24
+        map: 37
       - path:
           - evidenceWaits
           - "1"
           - results
-        map: 25
+        map: 38
       - path:
           - evidenceWaits
           - "2"
           - results
-        map: 26
+        map: 39
       - path:
           - evidenceWaits
           - "3"
           - results
-        map: 27
+        map: 40
       - path:
           - evidenceWaits
           - "4"
           - results
-        map: 28
-  storageHash: c5c0aef94379c9b119c77c657276175d4fe6033d9d82ef60dc0cd259af0d56ab
-check_epoch: 3
+        map: 41
+      - path:
+          - evidenceWaits
+          - "5"
+          - results
+        map: 42
+      - path:
+          - evidenceWaits
+          - "6"
+          - results
+        map: 43
+      - path:
+          - evidenceWaits
+          - "7"
+          - results
+        map: 44
+  storageHash: 18c0e0de90745164ee89c64c961bb2b23f257b9cde8f04941b328c4e9f37377a
+check_epoch: 6

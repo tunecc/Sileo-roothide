@@ -10,11 +10,11 @@
 
 ## 2. 验证构建与 fork 定制
 
-- [ ] 2.1 按 design D6 在 worktree 内绑定 `.comet/check-policy.json`，`argv` 对应本次实际执行的构建命令；验证：`comet check` 能登记该命令的输入而不报 `Check input is a symbolic link` 或 argv 与策略不匹配 <!-- comet-task:e7373d8b-6cd7-4f79-bb61-93d34af0e703 -->
-- [ ] 2.2 在 worktree 根运行 `./Scripts/build_packages.sh`（后台，保留日志），确认 rootful、rootless、roothide 三个 deb 构建成功；验证：`out/` 下三个 deb 的 `dpkg-deb -f <deb> Version` 均为 `2.5.1-15`，Architecture 分别为 `iphoneos-arm`、`iphoneos-arm64`、`iphoneos-arm64e` <!-- comet-task:6c6a8913-bd10-4673-8619-77fb4265a8e8 -->
-- [ ] 2.3 运行 `Sileo Backend Tests` 中的 `UpdateBlockManagerTests`；验证：记录实际命令与通过用例数，若环境无法运行则记录具体原因与替代验证 <!-- comet-task:cdb7a700-2ab0-4920-b553-7f5824657321 -->
-- [ ] 2.4 核对 fork 定制完整性：屏蔽更新（`UpdateBlockManager`）、源管理增强、Umbra Patcher 优先（`patcherBundleIDs`）、iPad 搜索状态修复、roothide 打包链（`Makefile` 的 `SILEO_APP_INSTALL_PATH`、postinst 路径替换）均在合并结果中；验证：对以上关键符号与文件执行 grep 清单并记录命中结果 <!-- comet-task:43f46fb0-6678-4daa-bc26-03f7a186f792 -->
-- [ ] 2.5 确认合并关系与工作区状态：`git merge-base --is-ancestor upstream/main HEAD` 退出码为 0，`git grep -n "<<<<<<<"` 无命中，`git status --short` 只包含本 change 的预期文件；验证：三条命令的实际输出 <!-- comet-task:59afab0c-5689-4446-b549-c8296725b8f7 -->
+- [x] 2.1 按 design D6/D7 在 worktree 内写定 `.comet/check-policy.json`（v2）：两条命令的 `argv` 与本次实际执行的构建/测试命令逐元素一致、`cwd` 均为 `.`、`files` 显式列举且不含 `Sileo/Sileo/**` 或 `Sileo/**`（`Sileo/Sileo/nb.lproj` 是符号链接，纳入会让证据登记失败）；验证：`python3 -c "import json;json.load(open('.comet/check-policy.json'))"` 通过，`argv` 与实际执行命令逐字比对一致，声明的 `files` 通配展开后不含 `Sileo/Sileo/nb.lproj`。构建与测试的 Runtime 证据收据（`comet check run`）在 `complete-build` 开放 check Action 后录制，并由 Build/Verify 阶段门禁校验 <!-- comet-task:e7373d8b-6cd7-4f79-bb61-93d34af0e703 -->
+- [x] 2.2 在 worktree 根运行 `./Scripts/build_packages.sh`（后台，保留日志），确认 rootful、rootless、roothide 三个 deb 构建成功；验证：`out/` 下三个 deb 的 `dpkg-deb -f <deb> Version` 均为 `2.5.1-15`，Architecture 分别为 `iphoneos-arm`、`iphoneos-arm64`、`iphoneos-arm64e` <!-- comet-task:6c6a8913-bd10-4673-8619-77fb4265a8e8 -->
+- [x] 2.3 运行 `Sileo Backend Tests` 中的 `UpdateBlockManagerTests`；验证：记录实际命令与通过用例数，若环境无法运行则记录具体原因与替代验证 <!-- comet-task:cdb7a700-2ab0-4920-b553-7f5824657321 -->
+- [x] 2.4 核对 fork 定制完整性：屏蔽更新（`UpdateBlockManager`）、源管理增强、Umbra Patcher 优先（`patcherBundleIDs`）、iPad 搜索状态修复、roothide 打包链（`Makefile` 的 `SILEO_APP_INSTALL_PATH`、postinst 路径替换）均在合并结果中；验证：对以上关键符号与文件执行 grep 清单并记录命中结果 <!-- comet-task:43f46fb0-6678-4daa-bc26-03f7a186f792 -->
+- [x] 2.5 确认合并关系与工作区状态：`git merge-base --is-ancestor upstream/main HEAD` 退出码为 0，`git grep -n "<<<<<<<"` 无命中，`git status --short` 只包含本 change 的预期文件；验证：三条命令的实际输出 <!-- comet-task:59afab0c-5689-4446-b549-c8296725b8f7 -->
 
 ## Workflow follow-up
 

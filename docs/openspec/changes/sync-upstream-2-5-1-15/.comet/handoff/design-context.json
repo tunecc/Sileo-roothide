@@ -5,11 +5,11 @@
   "canonical_spec": "openspec",
   "task_hash_policy": "task-content-v1",
   "generated_by": "comet-handoff.sh",
-  "context_hash": "f604b10dd7051ae8aa5d022c19914194359f6505d004bd186b30c84a042d6c25",
+  "context_hash": "d1913d83f9bc552bf809e2520063fd51ff5375a424ca66e6646e49b3c77a19a7",
   "files": [
     { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/proposal.md", "sha256": "2ee73b225a1cd22d141fb267fee3307cd873db5419a3f655ead6d9581e708a36" },
     { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/design.md", "sha256": "6365ad6515daa5c2f89993903885504daafc282a04b7dc81869a457bf9188234" },
-    { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/tasks.md", "sha256": "e1e7865c52872769476a546194c16fcac9a12ce1e5ea5556a667e5bafb7c1656" },
+    { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/tasks.md", "sha256": "16e36ae98b63e597fa9498a1850b3ac79dc28a788a6a95c8b9124998e7c2a600" },
     { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/.openspec.yaml", "sha256": "71e91d8f42848565b00ec7bb4da95cf19e2182f4adc440c230b10a0f3345023b" },
     { "path": "docs/openspec/changes/sync-upstream-2-5-1-15/specs/swipe-action-dismissal/spec.md", "sha256": "b12df8cb122df0a98095e7fd3e2d9dc0fbabb7179e6c9d1867039badab64b5a4" }
   ]
