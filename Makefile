@@ -26,6 +26,7 @@ SILEO_PLATFORM ?= iphoneos-arm
 PREFIX ?=
 
 ifeq ($(SILEO_PLATFORM),iphoneos-arm)
+NATIVE_SETTINGS = SILEO_ROOTHIDE_LINK= SILEO_NATIVE=SILEO_ROOTFUL 'LD_RUNPATH_SEARCH_PATHS=/usr/lib /usr/lib/swift'
 ARCH            = arm64
 PLATFORM        = iphoneos
 DEB_ARCH        = iphoneos-arm
@@ -36,6 +37,7 @@ BUILD_CONFIG	= Release
 SILEO_APP_DIR 	= $(SILEOTMP)/Build/Products/Release-iphoneos/Sileo.app
 
 else ifeq ($(SILEO_PLATFORM),iphoneos-arm64)
+NATIVE_SETTINGS = SILEO_ROOTHIDE_LINK= SILEO_NATIVE=SILEO_ROOTLESS 'LD_RUNPATH_SEARCH_PATHS=/var/jb/usr/lib @loader_path/.jbroot/usr/lib /usr/lib/swift'
 ARCH            = arm64
 PLATFORM        = iphoneos
 DEB_ARCH        = iphoneos-arm64
@@ -234,7 +236,7 @@ stage: patch-deps all
 	@set -o pipefail; \
 		xcodebuild -jobs $(shell sysctl -n hw.ncpu) -project 'Sileo.xcodeproj' -scheme "$(SCHEME)" -configuration $(BUILD_CONFIG) -arch $(ARCH) -sdk $(PLATFORM) -derivedDataPath $(SILEOTMP) \
 		-disableAutomaticPackageResolution \
-		CODE_SIGNING_ALLOWED=NO PRODUCT_BUNDLE_IDENTIFIER=$(PRODUCT_BUNDLE_IDENTIFIER) DISPLAY_NAME=$(DISPLAY_NAME) \
+		$(NATIVE_SETTINGS) CODE_SIGNING_ALLOWED=NO PRODUCT_BUNDLE_IDENTIFIER=$(PRODUCT_BUNDLE_IDENTIFIER) DISPLAY_NAME=$(DISPLAY_NAME) \
 		DSTROOT=$(SILEOTMP)/install $(XCPRETTY) ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO RUN_CLANG_STATIC_ANALYZER=NO
 	@rm -rf $(SILEO_STAGE_DIR)/
 	@mkdir -p $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/

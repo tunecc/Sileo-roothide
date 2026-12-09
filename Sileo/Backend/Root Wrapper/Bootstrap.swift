@@ -10,10 +10,20 @@ import Foundation
 
 enum Bootstrap: String, Codable {
     
+    #if SILEO_ROOTFUL || SILEO_ROOTLESS
+    static let roothide = false
+    #if SILEO_ROOTLESS
+    static let rootless = true
+    #else
+    static let rootless = false
+    #endif
+    case procursus = "Procursus"
+    #else
     static let roothide = URL(fileURLWithPath: jbroot("/.procursus_strapped")).exists
     static let rootless = roothide||URL(fileURLWithPath: "/var/jb/.procursus_strapped").exists
     
     case procursus = "Procursus(roothide)"
+    #endif
     case xina = "Procursus/Xina"
     case elucubratus = "Bingner/Elucubratus"
     case electra = "Electra/Chimera"

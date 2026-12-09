@@ -658,6 +658,9 @@ func preferredPackage(old: Package, new: Package) -> Bool {
 
 
 func checkRootHide(_ package: Package) -> Bool {
+    #if SILEO_ROOTFUL || SILEO_ROOTLESS
+    return DpkgWrapper.architecture.valid(arch: package.architecture)
+    #else
 
 //        NSLog("SileoLog: package.rawControl=\(package.rawControl)")
 //        var found=false
@@ -691,4 +694,5 @@ func checkRootHide(_ package: Package) -> Bool {
     }
     
     return false;
+    #endif
 }

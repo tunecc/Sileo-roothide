@@ -10,6 +10,14 @@ import Foundation
 
 public class CommandPath {
     
+    #if SILEO_ROOTLESS
+    static let searchEnvironment = "PATH=/var/jb/usr/bin:/var/jb/usr/sbin:/var/jb/bin:/var/jb/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+    #elseif SILEO_ROOTFUL
+    static let searchEnvironment = "PATH=/usr/bin:/usr/local/bin:/bin:/usr/sbin:/sbin"
+    #else
+    static let searchEnvironment = "PATH=/usr/bin:/rootfs/usr/bin:/usr/local/bin:/rootfs/usr/local/bin:/bin:/rootfs/bin:/usr/sbin:/rootfs/usr/sbin"
+    #endif
+
     static let prefix: String = {
         #if targetEnvironment(macCatalyst)
         return "/opt/procursus"

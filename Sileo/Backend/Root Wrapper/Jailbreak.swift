@@ -47,7 +47,11 @@ enum Jailbreak: String, Codable {
     case other = "Other"
     case simulator = "Simulator"
     
+    #if SILEO_ROOTFUL || SILEO_ROOTLESS
+    case dopamine = "Dopamine"
+    #else
     case dopamine = "Dopamine-roothide"
+    #endif
     
     case BOOTSTRAP = "Bootstrap"
     
@@ -78,6 +82,16 @@ enum Jailbreak: String, Codable {
         return
         #endif
         
+        #if SILEO_ROOTFUL || SILEO_ROOTLESS
+        let prefix = CommandPath.prefix
+        if FileManager.default.fileExists(atPath: prefix + "/.installed_palera1n") {
+            self = Bootstrap.rootless ? .palera1n_rootless : .palera1n_rootful
+        } else if FileManager.default.fileExists(atPath: prefix + "/.installed_dopamine") {
+            self = .dopamine
+        } else {
+            self = .other
+        }
+        #else
         //check palehide first
         let palehide = URL(fileURLWithPath: jbroot("/.installed_palera1n"))
         if palehide.exists {
@@ -104,7 +118,7 @@ enum Jailbreak: String, Codable {
         }
         
         self = .other
-        
+        #endif
     }
 
     

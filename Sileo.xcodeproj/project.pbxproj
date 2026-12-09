@@ -5329,7 +5329,10 @@
 				MARKETING_VERSION = "2.5.1-16";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
-				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) -lroothide $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
+				SILEO_ROOTHIDE_LINK = "-lroothide";
+				"GCC_PREPROCESSOR_DEFINITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) $(SILEO_ROOTHIDE_LINK) $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
 				"OTHER_LDFLAGS[sdk=iphonesimulator*]" = "$(inherited) $(SDKROOT)/usr/lib/liblzma.5.tbd";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = sileo;
@@ -5784,7 +5787,10 @@
 				MARKETING_VERSION = "2.5.1-16";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
-				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) -lroothide $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
+				SILEO_ROOTHIDE_LINK = "-lroothide";
+				"GCC_PREPROCESSOR_DEFINITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) $(SILEO_ROOTHIDE_LINK) $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
 				"OTHER_LDFLAGS[sdk=iphonesimulator*]" = "$(inherited) $(SDKROOT)/usr/lib/liblzma.5.tbd";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = sileo;
@@ -5851,7 +5857,10 @@
 				MARKETING_VERSION = "2.5.1-16";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
-				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) -lroothide $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
+				SILEO_ROOTHIDE_LINK = "-lroothide";
+				"GCC_PREPROCESSOR_DEFINITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) $(SILEO_NATIVE)";
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) $(SILEO_ROOTHIDE_LINK) $(PROJECT_DIR)/Deps/liblzma/liblzma.5.tbd $(PROJECT_DIR)/Deps/libzstd/libzstd.1.tbd";
 				"OTHER_LDFLAGS[sdk=iphonesimulator*]" = "$(inherited) $(SDKROOT)/usr/lib/liblzma.5.tbd";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = sileo;

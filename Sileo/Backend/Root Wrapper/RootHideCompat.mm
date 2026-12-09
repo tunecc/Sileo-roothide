@@ -3,7 +3,7 @@
 
 #import "roothide.h"
 
-#if TARGET_OS_SIMULATOR || TARGET_OS_MACCATALYST
+#if TARGET_OS_SIMULATOR || TARGET_OS_MACCATALYST || defined(SILEO_ROOTFUL) || defined(SILEO_ROOTLESS)
 
 static const char *RootHidePassthroughPath(const char *path) {
     static thread_local std::string cachedPath;

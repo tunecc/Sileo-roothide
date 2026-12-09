@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the RootHide edition with Xcode and package it with the native Theos scheme.
+# Build each requested edition from source in an independent staging tree.
 set -euo pipefail
 umask 022
 export COPYFILE_DISABLE=1
@@ -20,12 +20,20 @@ fi
 work=
 trap '[[ -z "$work" ]] || rm -rf "$work"; rmdir "$lock"' EXIT
 work=$(mktemp -d "${TMPDIR:-/tmp}/sileo-release.XXXXXX")
-mkdir -p "$work/derived" "$work/project"
-# Seed resolved Swift sources only. Build products and staging are fresh on every run.
-if [[ -n "${SILEO_SOURCE_PACKAGES:-}" ]]; then
-    cp -R "$SILEO_SOURCE_PACKAGES" "$work/derived/SourcePackages"
-fi
-arch=iphoneos-arm64e
-payload="$work/project/layout"
-make -B stage SILEO_PLATFORM="$arch" SILEOTMP="$work/derived" SILEO_STAGE_DIR="$payload" V=1
-"$root/Scripts/package_roothide.sh" "$payload" "$work/project" "$root/out"
+if [[ $# -eq 0 ]]; then set -- rootful rootless roothide; fi
+for scheme in "$@"; do
+    case "$scheme" in
+        rootful) arch=iphoneos-arm ;;
+        rootless) arch=iphoneos-arm64 ;;
+        roothide) arch=iphoneos-arm64e ;;
+        *) echo "Unknown package scheme: $scheme" >&2; exit 2 ;;
+    esac
+    tree=$(mktemp -d "$work/$scheme.XXXXXX")
+    mkdir -p "$tree/derived" "$tree/project"
+    if [[ -n "${SILEO_SOURCE_PACKAGES:-}" ]]; then
+        cp -R "$SILEO_SOURCE_PACKAGES" "$tree/derived/SourcePackages"
+    fi
+    payload="$tree/project/layout"
+    make -B stage SILEO_PLATFORM="$arch" PREFIX= SILEOTMP="$tree/derived" SILEO_STAGE_DIR="$payload" V=1
+    "$root/Scripts/package_release.sh" "$payload" "$tree/project" "$root/out" "$scheme"
+done

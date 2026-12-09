@@ -98,7 +98,7 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDe
                 alert.addAction(UIAlertAction(title: String(localizationKey: "After_Install_Relaunch"), style: .destructive, handler: { _ in
                     UserDefaults.standard.setValue(false, forKey: "uicacheRequired")
                     UserDefaults.standard.synchronize()
-                    spawnAsRoot(args:[jbroot("/usr/bin/uicache"), "-p", rootfs(Bundle.main.bundlePath)])
+                    spawnAsRoot(args:[CommandPath.uicache, "-p", rootfs(Bundle.main.bundlePath)])
                     exit(0)
                 }))
                 

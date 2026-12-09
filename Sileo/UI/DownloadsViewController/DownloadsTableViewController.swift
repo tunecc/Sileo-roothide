@@ -697,20 +697,20 @@ class DownloadsTableViewController: SileoViewController {
             
             switch self.returnButtonAction {
                 case .uicache:
-                    spawnAsRoot(args:[jbroot("/usr/bin/uicache"), "-a"])
+                    spawnAsRoot(args:[CommandPath.uicache, "-a"])
                 
                 case .reload, .restart:
-                    spawnAsRoot(args:[jbroot("/usr/bin/sbreload")])
+                    spawnAsRoot(args:[CommandPath.prefix + "/usr/bin/sbreload"])
                 
                 case .reboot, .usreboot:
-                    spawnAsRoot(args:[jbroot("/usr/bin/sync")])
-                    spawnAsRoot(args:[jbroot("/usr/bin/launchctl"), "reboot", "userspace"])
+                    spawnAsRoot(args:[CommandPath.prefix + "/usr/bin/sync"])
+                    spawnAsRoot(args:[CommandPath.prefix + "/usr/bin/launchctl", "reboot", "userspace"])
                 
                 case .reopen:
                     if self.refreshSileo {
                         UserDefaults.standard.setValue(false, forKey: "uicacheRequired")
                         UserDefaults.standard.synchronize()
-                        spawnAsRoot(args:[jbroot("/usr/bin/uicache"), "-p", rootfs(Bundle.main.bundlePath)])
+                        spawnAsRoot(args:[CommandPath.uicache, "-p", rootfs(Bundle.main.bundlePath)])
                     }
                     exit(0)
                 
@@ -718,7 +718,7 @@ class DownloadsTableViewController: SileoViewController {
                     if self.refreshSileo {
                         UserDefaults.standard.setValue(false, forKey: "uicacheRequired")
                         UserDefaults.standard.synchronize()
-                        spawnAsRoot(args:[jbroot("/usr/bin/uicache"), "-p", rootfs(Bundle.main.bundlePath)])
+                        spawnAsRoot(args:[CommandPath.uicache, "-p", rootfs(Bundle.main.bundlePath)])
                         exit(0)
                     }
             }
