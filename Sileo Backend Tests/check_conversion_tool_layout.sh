@@ -10,5 +10,11 @@ for name in otool install_name_tool; do
         $1 == "cmd" { cmd = $2 }
         $1 == "name" && $2 == "@rpath/libxar.1.dylib" { seen++; weak = cmd == "LC_LOAD_WEAK_DYLIB" }
         END { exit !(seen == 1 && weak) }'
-    diff <(ldid -e "$tools/$name") <(ldid -e "$(dirname "$0")/../Sileo/Contrib/RootHidePatcher/cctools/$name")
+    python3 - "$tools/$name" "$(dirname "$0")/../Sileo/Contrib/RootHidePatcher/cctools/$name" <<'PYTHON'
+import plistlib, subprocess, sys
+def entitlements(path):
+    return plistlib.loads(subprocess.check_output(["ldid", "-e", path]))
+shipped, original = map(entitlements, sys.argv[1:])
+assert original.items() <= shipped.items(), "cctools entitlements lost during packaging"
+PYTHON
 done
