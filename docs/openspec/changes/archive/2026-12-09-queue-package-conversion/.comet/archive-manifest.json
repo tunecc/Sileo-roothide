@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "queue-package-conversion",
+    "actionId": "queue-package-conversion:21",
+    "attempt": 1,
+    "inputHash": "569464137826b32f6552446ca82012f2b6b32416eb05d02f6c518eced39ff1fa",
+    "claimToken": "portable-7328844b84dfad00bf09144e9e5b0e587a2ee29fabf220d8051da4d1158df40f"
+  },
+  "activeRef": "docs/openspec/changes/queue-package-conversion",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-queue-package-conversion",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/design.md",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/specs/queue-preparation/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-queue-package-conversion/walkthrough.html",
+    "docs/openspec/specs/queue-preparation/spec.md",
+    "docs/superpowers/plans/2026-12-09-queue-package-conversion.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/queue-package-conversion/.comet/archive-requirements.json",
+    "docs/openspec/changes/queue-package-conversion/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/queue-package-conversion/.openspec.yaml",
+    "docs/openspec/changes/queue-package-conversion/design.md",
+    "docs/openspec/changes/queue-package-conversion/proposal.md",
+    "docs/openspec/changes/queue-package-conversion/specs/queue-preparation/spec.md",
+    "docs/openspec/changes/queue-package-conversion/tasks.md",
+    "docs/openspec/changes/queue-package-conversion/walkthrough.html"
+  ]
+}

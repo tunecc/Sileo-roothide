@@ -144,7 +144,7 @@ STRIP = xcrun strip
 
 ifneq ($(MAC), 1)
 export PRODUCT_BUNDLE_IDENTIFIER = "org.coolstar.SileoStore"
-SILEO_ID   = org.coolstar.sileo
+SILEO_ID   = org.tune.sileo
 else
 export PRODUCT_BUNDLE_IDENTIFIER = "sileo"
 SILEO_ID   = sileo
@@ -304,6 +304,10 @@ package: stage
 		-e 's/@@DEB_ARCH@@/$(DEB_ARCH)/' \
 		-e 's/@@ICON@@/$(ICON)/' \
 		-e 's/@@DEB_DEPENDS@@/$(DEB_DEPENDS)/' $(SILEO_STAGE_DIR)/DEBIAN/control.in > $(SILEO_STAGE_DIR)/DEBIAN/control
+ifeq ($(SILEO_ID),org.tune.sileo)
+	@printf 'Conflicts: org.coolstar.sileo\nReplaces: org.coolstar.sileo\nProvides: org.coolstar.sileo (= %s)\n' \
+		"$(SILEO_VERSION)" >> $(SILEO_STAGE_DIR)/DEBIAN/control
+endif
 	@rm -f $(SILEO_STAGE_DIR)/DEBIAN/control.in
 	@sed -e 's#@@SILEO_APP_PATH@@#$(SILEO_APP_INSTALL_PATH)#' \
 		$(SILEO_STAGE_DIR)/DEBIAN/postinst.in > $(SILEO_STAGE_DIR)/DEBIAN/postinst

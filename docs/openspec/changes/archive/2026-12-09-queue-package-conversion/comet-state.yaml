@@ -1,0 +1,2494 @@
+# comet-execution: managed-run
+change_id: 58a5d1fc-dc64-4984-8ba7-fad7c7631c9e
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: autonomous
+build_pause: null
+subagent_dispatch: null
+tdd_mode: tdd
+review_mode: standard
+isolation: branch
+verify_mode: null
+auto_transition: true
+base_ref: 4d2fcb3465e51b4dab4b9442a50d0f40daff9a5c
+design_doc: docs/openspec/changes/archive/2026-12-09-queue-package-conversion/design.md
+plan: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+bound_branch: comet/queue-package-conversion
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: 1943221f68d16c7f65c2f816a02dd173024d3c068786477c5510079e5545849d
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: queue-package-conversion
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 3308ea98b74a3d55fd3811d2a0316e0b744b1e2f11c9085b1eb66401952f27bd
+    input:
+      change: queue-package-conversion
+      changeDir: docs/openspec/changes/queue-package-conversion
+      workspaceBaseline:
+        ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 4d2fcb3465e51b4dab4b9442a50d0f40daff9a5c
+      boundBranch: comet/queue-package-conversion
+      branchStatus: pending
+      buildMode: autonomous
+      buildPause: null
+      checkEpoch: 6
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: docs/openspec/changes/archive/2026-12-09-queue-package-conversion/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/archive/2026-12-09-queue-package-conversion/proposal.md
+      handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+      isolation: branch
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: tdd
+      verificationReport: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 22
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-1dfb2115589a7c40439f17febda777768da26e357571f1248196390da4394ed1
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:1
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+        outcome:
+          actionId: queue-package-conversion:1
+          attempt: 1
+          claimToken: portable-1dfb2115589a7c40439f17febda777768da26e357571f1248196390da4394ed1
+          inputHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+          outcomeId: 2b15e4ec-0a70-4394-a477-76b444a06c0c
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: ebef4f96bd2ebd83832b453870199f491f87fbf0acb3e10d8bab2786e4291a4e
+            outcomeId: 2b15e4ec-0a70-4394-a477-76b444a06c0c
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-9a85fa51f94163f1ba583c40e6e74417a388de540636b3c4b5f745e3c0cea294
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:4
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 571c8d6b97cd18c7b89cf6a5c1c54d736b672860eafd9605fc2132e497acbc5a
+        outcome:
+          actionId: queue-package-conversion:4
+          attempt: 1
+          claimToken: portable-9a85fa51f94163f1ba583c40e6e74417a388de540636b3c4b5f745e3c0cea294
+          inputHash: 571c8d6b97cd18c7b89cf6a5c1c54d736b672860eafd9605fc2132e497acbc5a
+          outcomeId: queue-package-conversion:4:1:executor-result
+          output:
+            contentHash: 571c8d6b97cd18c7b89cf6a5c1c54d736b672860eafd9605fc2132e497acbc5a
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7700fdfd2fc03cb82e4e0b33d81bfcf0696186dd9f36163ce8b78baf6b7cf0ae
+            outcomeId: queue-package-conversion:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d8208a7b976e5adf97a4bdc12780b399eef0969daa9265b48dc89c6357ab45b1
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:5
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+        outcome:
+          actionId: queue-package-conversion:5
+          attempt: 1
+          claimToken: portable-d8208a7b976e5adf97a4bdc12780b399eef0969daa9265b48dc89c6357ab45b1
+          inputHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+          outcomeId: c8409a68-bc1b-48a7-94d7-61e1cc431458
+          output:
+            handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+            handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+            proposal: Extend the native UIKit queue sheet and DownloadManager with a
+              revisioned batch of source-bound selections. Download on
+              confirmation, convert serially, validate artifacts, resolve
+              dependencies, reconfirm changed operations, and gate a single APT
+              transaction. Render a phase header and stable accessible rows with
+              brief stage transitions, real download progress and reduced-motion
+              alternatives. Failed items retain full copyable diagnostics and
+              ready siblings. For conversion batches use explicit log disclosure
+              and immediate/deferred finish controls even with AlwaysShowLog or
+              AutoComplete enabled; preserve ordinary-only behavior. Serial
+              conversion trades throughput for bounded resources. Guard stale
+              callbacks, file lifetimes, identity collisions and duplicate
+              install triggers. No Spec Patch.
+            requirementsEvidence:
+              ref: docs/openspec/changes/queue-package-conversion
+            sourceEvidence:
+              ref: docs/openspec/changes/queue-package-conversion
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d5a3ff950207b360d5f0d5562a0d67adf3fcda2444ab4817a2af60e84d264801
+            outcomeId: c8409a68-bc1b-48a7-94d7-61e1cc431458
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-168ed2e897c65f29ab9552f784a04e4e1de71488b41a9587e5613637399f11a1
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:7
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+        outcome:
+          actionId: queue-package-conversion:7
+          attempt: 1
+          claimToken: portable-168ed2e897c65f29ab9552f784a04e4e1de71488b41a9587e5613637399f11a1
+          inputHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+          outcomeId: e0f1168a-c05b-46ec-9af6-08d0bb437382
+          output:
+            handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+            handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+            proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+              all artifacts, reconfirm changed dependency operations, gate one
+              APT install, retain ready items on recoverable failures. Native
+              UIKit header and stable animated rows with accessible
+              alternatives. AlwaysShowLog defaults off and explicit opt-in is
+              honored. Errors expose Details and Copy Full Log. Conversion
+              batches wait for explicit immediate/deferred finish action even
+              when AutoComplete is enabled. Serial conversion bounds resources;
+              guard stale callbacks, id collisions and local file lifetimes. No
+              Spec Patch."
+            requirementsEvidence:
+              ref: docs/openspec/changes/queue-package-conversion
+            sourceEvidence:
+              ref: docs/openspec/changes/queue-package-conversion
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b985a2ecd7b5ab73d8e1f194569738b58d504df8dbc76c0bd39f1fdbfa642218
+            outcomeId: e0f1168a-c05b-46ec-9af6-08d0bb437382
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-55d7e0f0582a1a14ebde4d1da721b49c9dea047b718d7d7bbd3f378d3aeafdd5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:9
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+        outcome:
+          actionId: queue-package-conversion:9
+          attempt: 1
+          claimToken: portable-55d7e0f0582a1a14ebde4d1da721b49c9dea047b718d7d7bbd3f378d3aeafdd5
+          inputHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+          outcomeId: 1624f8ec-0226-4f7a-b93c-b8d0a9c53800
+          output:
+            designDoc: docs/openspec/changes/queue-package-conversion/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 87a1e6180ad267f15d78ba2c152d6184ec25bb85cd1d17cd09b3332f34db11d6
+            outcomeId: 1624f8ec-0226-4f7a-b93c-b8d0a9c53800
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-205f345ab0684bb95d53819c0a351de9b99b9d2cddc56d2d944f7f8237275dc4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:11
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 276e85aecfb3f7a85a82558514f841cf5410559a6fcce67971714dce8a3a6a28
+        outcome:
+          actionId: queue-package-conversion:11
+          attempt: 1
+          claimToken: portable-205f345ab0684bb95d53819c0a351de9b99b9d2cddc56d2d944f7f8237275dc4
+          inputHash: 276e85aecfb3f7a85a82558514f841cf5410559a6fcce67971714dce8a3a6a28
+          outcomeId: c74fc5c6-42fe-4f33-86a8-99221a78c9b9
+          output:
+            boundBranch: comet/queue-package-conversion
+            buildMode: autonomous
+            directOverride: false
+            isolation: branch
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: tdd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 86703a396752562d0bf2d1a3a27b4923072452140a573c7390fd646988e8536d
+            outcomeId: c74fc5c6-42fe-4f33-86a8-99221a78c9b9
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-757417883c3f47c7d44ed094badda3d7549543692ca1f3e52cd3de152644b6ec
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:13
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+        outcome:
+          actionId: queue-package-conversion:13
+          attempt: 1
+          claimToken: portable-757417883c3f47c7d44ed094badda3d7549543692ca1f3e52cd3de152644b6ec
+          inputHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+          outcomeId: 0116b78b-b0ac-42a3-896b-0d2c92a9481e
+          output:
+            designEvidence:
+              contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+              ref: docs/openspec/changes/queue-package-conversion/design.md
+            plan: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+            planEvidence:
+              contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+              ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 07a0943d6e111030eb0f7b61327eef175ed0285a3aac6f78a40fd46f2d92d2d1
+            outcomeId: 0116b78b-b0ac-42a3-896b-0d2c92a9481e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: queue-archive
+          token: portable-fb7030c88d50c22ca98670b117ee99682bb7881bac91d9d24fae34a8bfa85bee
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:15
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 7598e67dddb7e8639510c6c11fb752543b511c94c41c0589bc5aabbe33486f85
+        outcome:
+          actionId: queue-package-conversion:15
+          attempt: 1
+          claimToken: portable-fb7030c88d50c22ca98670b117ee99682bb7881bac91d9d24fae34a8bfa85bee
+          inputHash: 7598e67dddb7e8639510c6c11fb752543b511c94c41c0589bc5aabbe33486f85
+          outcomeId: 308fba31-a873-477e-ac5c-9e9dbe4e275f
+          output:
+            checks:
+              - name: PackageConversionTests on iOS 18.6, Chinese locale
+                note: 12 tests, zero failures, including window attachment animation regression,
+                  retry, 404 and queue barriers. XCTest log
+                  sileo-ring-green.log.
+                result: passed
+              - name: QueuePreparationState standalone check
+                note: Compiled and executed the cancellation and stale completion checks during
+                  archive.
+                result: passed
+              - name: org.tune.sileo DEB migration fixture
+                note: Verified replacement of the previous package, file ownership and
+                  dependency satisfaction for conversion.9.
+                result: passed
+              - name: Physical iPhone queue download failure
+                note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+                  the download stage and separation from the close control.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d01de30a0d5ff59bd96a8e96629bfa7ff3d52c8de95e274430227fa843b471b7
+            outcomeId: 308fba31-a873-477e-ac5c-9e9dbe4e275f
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-c1fbdff6537a92143740a7d3c81b2ca436c22722d6941c50ba9058498bd45f92
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:16
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 2f69f8aefacc3274def74c82db0307d3c82d31fcd39081cbbdee9b397a7abcac
+        outcome:
+          actionId: queue-package-conversion:16
+          attempt: 1
+          claimToken: portable-c1fbdff6537a92143740a7d3c81b2ca436c22722d6941c50ba9058498bd45f92
+          inputHash: 2f69f8aefacc3274def74c82db0307d3c82d31fcd39081cbbdee9b397a7abcac
+          outcomeId: eda3d960-e1b6-4b7c-89ef-33d879523ff1
+          output:
+            checks:
+              - name: PackageConversionTests on iOS 18.6, Chinese locale
+                note: 12 tests, zero failures, including window attachment animation regression,
+                  retry, 404 and queue barriers. XCTest log
+                  sileo-ring-green.log.
+                result: passed
+              - name: QueuePreparationState standalone check
+                note: Compiled and executed the cancellation and stale completion checks during
+                  archive.
+                result: passed
+              - name: org.tune.sileo DEB migration fixture
+                note: Verified replacement of the previous package, file ownership and
+                  dependency satisfaction for conversion.9.
+                result: passed
+              - name: Physical iPhone queue download failure
+                note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+                  the download stage and separation from the close control.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8a3974d17a1000ae8ab9f0d1925dcfba4b8e9292748ebaa0332046442effd264
+            outcomeId: eda3d960-e1b6-4b7c-89ef-33d879523ff1
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-870bc973412ddb0f6edc7b3c05da491c3bcd13fc5028a6211b7b71138fff92f5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:18
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 4f15a099f8d7c0f46ea4e514311e668c694b75d58ecb2139c352cbb452ffa1c0
+        outcome:
+          actionId: queue-package-conversion:18
+          attempt: 1
+          claimToken: portable-870bc973412ddb0f6edc7b3c05da491c3bcd13fc5028a6211b7b71138fff92f5
+          inputHash: 4f15a099f8d7c0f46ea4e514311e668c694b75d58ecb2139c352cbb452ffa1c0
+          outcomeId: 2bba6744-7a54-435f-a74f-f3619a319c44
+          output:
+            summary: Archive tested conversion.9 locally with queue specifications and
+              verification report
+            targetBranch: comet/queue-package-conversion
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 92b834946acd81f03e1e498e6e797b2d88a136766743765193b93dbb7d770963
+            outcomeId: 2bba6744-7a54-435f-a74f-f3619a319c44
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-f245e8e729d9b299201d7523cb010df58f2f442abe19990e21cbcf4a28fee894
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:20
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 71019c8ab34bf2db082b54143ea83e6a0d1610870082fe97cc76aca01ae2616f
+        outcome:
+          actionId: queue-package-conversion:20
+          attempt: 1
+          claimToken: portable-f245e8e729d9b299201d7523cb010df58f2f442abe19990e21cbcf4a28fee894
+          inputHash: 71019c8ab34bf2db082b54143ea83e6a0d1610870082fe97cc76aca01ae2616f
+          outcomeId: 1a2bda24-ab63-4607-b503-51c0e7846805
+          output:
+            baseCommit: 4d2fcb3465e51b4dab4b9442a50d0f40daff9a5c
+            deliveryAction: local
+            deliveryPaths:
+              - Makefile
+              - Sileo Backend Tests/PackageConversionTests.swift
+              - Sileo Backend Tests/check_queue_preparation.swift
+              - Sileo.xcodeproj/project.pbxproj
+              - Sileo/Backend/Download Manager/ConversionStatusCard.swift
+              - Sileo/Backend/Download Manager/DownloadManager.swift
+              - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+              - Sileo/Backend/Download Manager/QueuePreparationState.swift
+              - Sileo/Backend/Objects/Package.swift
+              - Sileo/Sileo/Base.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+              - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+              - Sileo/UI/DownloadsViewController/DownloadsTableViewController.xib
+              - Sileo/UI/FeaturedViewController/FeaturedView/FeaturedInfoFooterView/FeaturedInfoFooterView.swift
+              - Sileo/UI/SettingsViewController/Root/SettingsViewController.swift
+            targetBranch: comet/queue-package-conversion
+            verifiedBranch: comet/queue-package-conversion
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 289580e996c3111e12f6d84364c300e3c6f3ff656fa2b85e4e11ed2e8e0deef7
+            outcomeId: 1a2bda24-ab63-4607-b503-51c0e7846805
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-7328844b84dfad00bf09144e9e5b0e587a2ee29fabf220d8051da4d1158df40f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-package-conversion:21
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: 569464137826b32f6552446ca82012f2b6b32416eb05d02f6c518eced39ff1fa
+        outcome:
+          actionId: queue-package-conversion:21
+          artifacts: []
+          attempt: 1
+          claimToken: portable-7328844b84dfad00bf09144e9e5b0e587a2ee29fabf220d8051da4d1158df40f
+          inputHash: 569464137826b32f6552446ca82012f2b6b32416eb05d02f6c518eced39ff1fa
+          outcomeId: 6e12d36f-27ae-4194-ac3e-21f1f9eea66a
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-queue-package-conversion
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 30f3acb10f0974fc2cf1f232cd286a9d9f83dd76db8c8525817a1d709afedf71
+            outcomeId: 6e12d36f-27ae-4194-ac3e-21f1f9eea66a
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: queue-package-conversion:22
+        input:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs: {}
+        inputHash: ffa9a1806d6516f6c0b045a10e69d8eec2db3a1ed6f8af23994577bfe7ac41cc
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-package-conversion
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      queue-package-conversion:1:
+        results: {}
+        sequence: 1
+      queue-package-conversion:11:
+        results: {}
+        sequence: 11
+      queue-package-conversion:13:
+        results: {}
+        sequence: 13
+      queue-package-conversion:15:
+        results: {}
+        sequence: 15
+      queue-package-conversion:16:
+        results: {}
+        sequence: 16
+      queue-package-conversion:18:
+        results: {}
+        sequence: 18
+      queue-package-conversion:20:
+        results: {}
+        sequence: 20
+      queue-package-conversion:21:
+        results: {}
+        sequence: 21
+      queue-package-conversion:22:
+        results: {}
+        sequence: 22
+      queue-package-conversion:4:
+        results: {}
+        sequence: 4
+      queue-package-conversion:5:
+        results: {}
+        sequence: 5
+      queue-package-conversion:7:
+        results: {}
+        sequence: 7
+      queue-package-conversion:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: queue-package-conversion:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+              ref: docs/openspec/changes/queue-package-conversion
+        proposalHash: 691f6161f7f219232e957d2fb2a045cd2f098e443065503a2e753926249d4061
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+          choice: approved
+          proposalHash: 691f6161f7f219232e957d2fb2a045cd2f098e443065503a2e753926249d4061
+      - id: queue-package-conversion:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+              handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+              proposal: Extend the native UIKit queue sheet and DownloadManager with a
+                revisioned batch of source-bound selections. Download on
+                confirmation, convert serially, validate artifacts, resolve
+                dependencies, reconfirm changed operations, and gate a single
+                APT transaction. Render a phase header and stable accessible
+                rows with brief stage transitions, real download progress and
+                reduced-motion alternatives. Failed items retain full copyable
+                diagnostics and ready siblings. For conversion batches use
+                explicit log disclosure and immediate/deferred finish controls
+                even with AlwaysShowLog or AutoComplete enabled; preserve
+                ordinary-only behavior. Serial conversion trades throughput for
+                bounded resources. Guard stale callbacks, file lifetimes,
+                identity collisions and duplicate install triggers. No Spec
+                Patch.
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+        proposalHash: 823d09b27ddefe4fb999a654f468812f0be20a55bb1e209f2a752000e9025f82
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-823d09b27ddefe4fb999a654f468812f0be20a55bb1e209f2a752000e9025f82-rejected
+          choice: rejected
+          proposalHash: 823d09b27ddefe4fb999a654f468812f0be20a55bb1e209f2a752000e9025f82
+      - id: queue-package-conversion:8
+        stepId: full.design.confirm
+        sequence: 8
+        status: resolved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+              handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+              proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+                all artifacts, reconfirm changed dependency operations, gate one
+                APT install, retain ready items on recoverable failures. Native
+                UIKit header and stable animated rows with accessible
+                alternatives. AlwaysShowLog defaults off and explicit opt-in is
+                honored. Errors expose Details and Copy Full Log. Conversion
+                batches wait for explicit immediate/deferred finish action even
+                when AutoComplete is enabled. Serial conversion bounds
+                resources; guard stale callbacks, id collisions and local file
+                lifetimes. No Spec Patch."
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+        proposalHash: 3a241ac3e3c96367b3b4393df19d23a9f46a6d05ab9610ca49b79d6a11a3ea1d
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-3a241ac3e3c96367b3b4393df19d23a9f46a6d05ab9610ca49b79d6a11a3ea1d-approved
+          choice: approved
+          proposalHash: 3a241ac3e3c96367b3b4393df19d23a9f46a6d05ab9610ca49b79d6a11a3ea1d
+      - id: queue-package-conversion:12
+        stepId: full.build.confirm
+        sequence: 12
+        status: resolved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.build.configure:
+              boundBranch: comet/queue-package-conversion
+              buildMode: autonomous
+              directOverride: false
+              isolation: branch
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+        proposalHash: 3733f2cc7e66f12d6b2d22cb284f5376c91c6c2509c31f414b135026d2d4b5d4
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-build-3733f2cc7e66f12d6b2d22cb284f5376c91c6c2509c31f414b135026d2d4b5d4-approved
+          choice: approved
+          proposalHash: 3733f2cc7e66f12d6b2d22cb284f5376c91c6c2509c31f414b135026d2d4b5d4
+      - id: queue-package-conversion:19
+        stepId: full.archive.confirm
+        sequence: 19
+        status: resolved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.archive.prepare:
+              summary: Archive tested conversion.9 locally with queue specifications and
+                verification report
+              targetBranch: comet/queue-package-conversion
+        proposalHash: eb91f5df4a9d62f7fb313009bd6003399314be4949b742da2efcf7553fab2ee7
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-eb91f5df4a9d62f7fb313009bd6003399314be4949b742da2efcf7553fab2ee7-local
+          choice: local
+          proposalHash: eb91f5df4a9d62f7fb313009bd6003399314be4949b742da2efcf7553fab2ee7
+    evidenceWaits:
+      - id: queue-package-conversion:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/queue-package-conversion
+          contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+          submissionId: 197675c3-cee1-45e8-b390-dabb9fbad157
+      - id: queue-package-conversion:10
+        stepId: full.design.evidence
+        sequence: 10
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/queue-package-conversion/design.md
+          contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+          submissionId: 3790a9c1-9611-4202-824e-e8101c6af146
+      - id: queue-package-conversion:14
+        stepId: full.build.plan.evidence
+        sequence: 14
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+          contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+          submissionId: 9955720a-55dd-41bf-96ab-312e786f1639
+      - id: queue-package-conversion:17
+        stepId: full.verify.report.evidence
+        sequence: 17
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+          contentHash: 2f69f8aefacc3274def74c82db0307d3c82d31fcd39081cbbdee9b397a7abcac
+          submissionId: 06554cce-2ff9-4ad3-aa45-632aa647d5fa
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 34
+  sourceHash: 233d3943f28f2d3b9b67cc50990747b7d8b0af6d3408eeb5deb0810a61fa9a67
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+              ref: docs/openspec/changes/queue-package-conversion
+      - contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+        ref: docs/openspec/changes/queue-package-conversion
+      - contentHash: 571c8d6b97cd18c7b89cf6a5c1c54d736b672860eafd9605fc2132e497acbc5a
+      - choice: rejected
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+              handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+              proposal: Extend the native UIKit queue sheet and DownloadManager with a
+                revisioned batch of source-bound selections. Download on
+                confirmation, convert serially, validate artifacts, resolve
+                dependencies, reconfirm changed operations, and gate a single
+                APT transaction. Render a phase header and stable accessible
+                rows with brief stage transitions, real download progress and
+                reduced-motion alternatives. Failed items retain full copyable
+                diagnostics and ready siblings. For conversion batches use
+                explicit log disclosure and immediate/deferred finish controls
+                even with AlwaysShowLog or AutoComplete enabled; preserve
+                ordinary-only behavior. Serial conversion trades throughput for
+                bounded resources. Guard stale callbacks, file lifetimes,
+                identity collisions and duplicate install triggers. No Spec
+                Patch.
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+      - handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+        handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+        proposal: Extend the native UIKit queue sheet and DownloadManager with a
+          revisioned batch of source-bound selections. Download on confirmation,
+          convert serially, validate artifacts, resolve dependencies, reconfirm
+          changed operations, and gate a single APT transaction. Render a phase
+          header and stable accessible rows with brief stage transitions, real
+          download progress and reduced-motion alternatives. Failed items retain
+          full copyable diagnostics and ready siblings. For conversion batches
+          use explicit log disclosure and immediate/deferred finish controls
+          even with AlwaysShowLog or AutoComplete enabled; preserve
+          ordinary-only behavior. Serial conversion trades throughput for
+          bounded resources. Guard stale callbacks, file lifetimes, identity
+          collisions and duplicate install triggers. No Spec Patch.
+        requirementsEvidence:
+          ref: docs/openspec/changes/queue-package-conversion
+        sourceEvidence:
+          ref: docs/openspec/changes/queue-package-conversion
+      - choice: approved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+              handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+              proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+                all artifacts, reconfirm changed dependency operations, gate one
+                APT install, retain ready items on recoverable failures. Native
+                UIKit header and stable animated rows with accessible
+                alternatives. AlwaysShowLog defaults off and explicit opt-in is
+                honored. Errors expose Details and Copy Full Log. Conversion
+                batches wait for explicit immediate/deferred finish action even
+                when AutoComplete is enabled. Serial conversion bounds
+                resources; guard stale callbacks, id collisions and local file
+                lifetimes. No Spec Patch."
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-package-conversion
+      - handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+        handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+        proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+          all artifacts, reconfirm changed dependency operations, gate one APT
+          install, retain ready items on recoverable failures. Native UIKit
+          header and stable animated rows with accessible alternatives.
+          AlwaysShowLog defaults off and explicit opt-in is honored. Errors
+          expose Details and Copy Full Log. Conversion batches wait for explicit
+          immediate/deferred finish action even when AutoComplete is enabled.
+          Serial conversion bounds resources; guard stale callbacks, id
+          collisions and local file lifetimes. No Spec Patch."
+        requirementsEvidence:
+          ref: docs/openspec/changes/queue-package-conversion
+        sourceEvidence:
+          ref: docs/openspec/changes/queue-package-conversion
+      - designDoc: docs/openspec/changes/queue-package-conversion/design.md
+      - contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+        ref: docs/openspec/changes/queue-package-conversion/design.md
+      - boundBranch: comet/queue-package-conversion
+        buildMode: autonomous
+        directOverride: false
+        isolation: branch
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: tdd
+      - choice: approved
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.build.configure:
+              boundBranch: comet/queue-package-conversion
+              buildMode: autonomous
+              directOverride: false
+              isolation: branch
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+      - designEvidence:
+          contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+          ref: docs/openspec/changes/queue-package-conversion/design.md
+        plan: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+        planEvidence:
+          contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+          ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+      - contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+        ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+      - checks:
+          - name: PackageConversionTests on iOS 18.6, Chinese locale
+            note: 12 tests, zero failures, including window attachment animation regression,
+              retry, 404 and queue barriers. XCTest log sileo-ring-green.log.
+            result: passed
+          - name: QueuePreparationState standalone check
+            note: Compiled and executed the cancellation and stale completion checks during
+              archive.
+            result: passed
+          - name: org.tune.sileo DEB migration fixture
+            note: Verified replacement of the previous package, file ownership and
+              dependency satisfaction for conversion.9.
+            result: passed
+          - name: Physical iPhone queue download failure
+            note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+              the download stage and separation from the close control.
+            result: passed
+        event: build-complete
+      - contentHash: 2f69f8aefacc3274def74c82db0307d3c82d31fcd39081cbbdee9b397a7abcac
+        ref: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+      - checks:
+          - name: PackageConversionTests on iOS 18.6, Chinese locale
+            note: 12 tests, zero failures, including window attachment animation regression,
+              retry, 404 and queue barriers. XCTest log sileo-ring-green.log.
+            result: passed
+          - name: QueuePreparationState standalone check
+            note: Compiled and executed the cancellation and stale completion checks during
+              archive.
+            result: passed
+          - name: org.tune.sileo DEB migration fixture
+            note: Verified replacement of the previous package, file ownership and
+              dependency satisfaction for conversion.9.
+            result: passed
+          - name: Physical iPhone queue download failure
+            note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+              the download stage and separation from the close control.
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+      - choice: local
+        proposal:
+          input:
+            change: queue-package-conversion
+            changeDir: docs/openspec/changes/queue-package-conversion
+            workspaceBaseline:
+              ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+          outputs:
+            full.archive.prepare:
+              summary: Archive tested conversion.9 locally with queue specifications and
+                verification report
+              targetBranch: comet/queue-package-conversion
+      - summary: Archive tested conversion.9 locally with queue specifications and
+          verification report
+        targetBranch: comet/queue-package-conversion
+      - baseCommit: 4d2fcb3465e51b4dab4b9442a50d0f40daff9a5c
+        deliveryAction: local
+        deliveryPaths:
+          - Makefile
+          - Sileo Backend Tests/PackageConversionTests.swift
+          - Sileo Backend Tests/check_queue_preparation.swift
+          - Sileo.xcodeproj/project.pbxproj
+          - Sileo/Backend/Download Manager/ConversionStatusCard.swift
+          - Sileo/Backend/Download Manager/DownloadManager.swift
+          - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+          - Sileo/Backend/Download Manager/QueuePreparationState.swift
+          - Sileo/Backend/Objects/Package.swift
+          - Sileo/Sileo/Base.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+          - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+          - Sileo/UI/DownloadsViewController/DownloadsTableViewController.xib
+          - Sileo/UI/FeaturedViewController/FeaturedView/FeaturedInfoFooterView/FeaturedInfoFooterView.swift
+          - Sileo/UI/SettingsViewController/Root/SettingsViewController.swift
+        targetBranch: comet/queue-package-conversion
+        verifiedBranch: comet/queue-package-conversion
+      - archiveDirectory: docs/openspec/changes/archive/2026-12-09-queue-package-conversion
+      - sequence: 8
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-package-conversion
+              changeDir: docs/openspec/changes/queue-package-conversion
+              workspaceBaseline:
+                ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+                handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+                proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+                  all artifacts, reconfirm changed dependency operations, gate
+                  one APT install, retain ready items on recoverable failures.
+                  Native UIKit header and stable animated rows with accessible
+                  alternatives. AlwaysShowLog defaults off and explicit opt-in
+                  is honored. Errors expose Details and Copy Full Log.
+                  Conversion batches wait for explicit immediate/deferred finish
+                  action even when AutoComplete is enabled. Serial conversion
+                  bounds resources; guard stale callbacks, id collisions and
+                  local file lifetimes. No Spec Patch."
+                requirementsEvidence:
+                  ref: docs/openspec/changes/queue-package-conversion
+                sourceEvidence:
+                  ref: docs/openspec/changes/queue-package-conversion
+      - sequence: 9
+        value:
+          designDoc: docs/openspec/changes/queue-package-conversion/design.md
+      - sequence: 10
+        value:
+          contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+          ref: docs/openspec/changes/queue-package-conversion/design.md
+      - sequence: 7
+        value:
+          handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+          handoffHash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+          proposal: "Approved mixed queue design: defer conversion until Confirm, validate
+            all artifacts, reconfirm changed dependency operations, gate one APT
+            install, retain ready items on recoverable failures. Native UIKit
+            header and stable animated rows with accessible alternatives.
+            AlwaysShowLog defaults off and explicit opt-in is honored. Errors
+            expose Details and Copy Full Log. Conversion batches wait for
+            explicit immediate/deferred finish action even when AutoComplete is
+            enabled. Serial conversion bounds resources; guard stale callbacks,
+            id collisions and local file lifetimes. No Spec Patch."
+          requirementsEvidence:
+            ref: docs/openspec/changes/queue-package-conversion
+          sourceEvidence:
+            ref: docs/openspec/changes/queue-package-conversion
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-package-conversion
+              changeDir: docs/openspec/changes/queue-package-conversion
+              workspaceBaseline:
+                ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+                ref: docs/openspec/changes/queue-package-conversion
+      - sequence: 2
+        value:
+          contentHash: c9a1568220c39f105058643c1c71eda928a11ac7534b6966846585446df3ae1e
+          ref: docs/openspec/changes/queue-package-conversion
+      - sequence: 4
+        value:
+          contentHash: 571c8d6b97cd18c7b89cf6a5c1c54d736b672860eafd9605fc2132e497acbc5a
+      - sequence: 11
+        value:
+          boundBranch: comet/queue-package-conversion
+          buildMode: autonomous
+          directOverride: false
+          isolation: branch
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: tdd
+      - sequence: 12
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-package-conversion
+              changeDir: docs/openspec/changes/queue-package-conversion
+              workspaceBaseline:
+                ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+            outputs:
+              full.build.configure:
+                boundBranch: comet/queue-package-conversion
+                buildMode: autonomous
+                directOverride: false
+                isolation: branch
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: tdd
+      - sequence: 13
+        value:
+          designEvidence:
+            contentHash: e0d5e8e6678f13ed277abd8835f665fa793738a1b1aedf3ad107d9e8d52d7e4b
+            ref: docs/openspec/changes/queue-package-conversion/design.md
+          plan: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+          planEvidence:
+            contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+            ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+      - sequence: 14
+        value:
+          contentHash: 68d02a0c188ced14aa9de401614bacf645994d19ec407c327570a5d28ab4de7e
+          ref: docs/superpowers/plans/2026-12-09-queue-package-conversion.md
+      - sequence: 15
+        value:
+          checks:
+            - name: PackageConversionTests on iOS 18.6, Chinese locale
+              note: 12 tests, zero failures, including window attachment animation regression,
+                retry, 404 and queue barriers. XCTest log sileo-ring-green.log.
+              result: passed
+            - name: QueuePreparationState standalone check
+              note: Compiled and executed the cancellation and stale completion checks during
+                archive.
+              result: passed
+            - name: org.tune.sileo DEB migration fixture
+              note: Verified replacement of the previous package, file ownership and
+                dependency satisfaction for conversion.9.
+              result: passed
+            - name: Physical iPhone queue download failure
+              note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+                the download stage and separation from the close control.
+              result: passed
+          event: build-complete
+      - sequence: 17
+        value:
+          contentHash: 2f69f8aefacc3274def74c82db0307d3c82d31fcd39081cbbdee9b397a7abcac
+          ref: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+      - sequence: 16
+        value:
+          checks:
+            - name: PackageConversionTests on iOS 18.6, Chinese locale
+              note: 12 tests, zero failures, including window attachment animation regression,
+                retry, 404 and queue barriers. XCTest log sileo-ring-green.log.
+              result: passed
+            - name: QueuePreparationState standalone check
+              note: Compiled and executed the cancellation and stale completion checks during
+                archive.
+              result: passed
+            - name: org.tune.sileo DEB migration fixture
+              note: Verified replacement of the previous package, file ownership and
+                dependency satisfaction for conversion.9.
+              result: passed
+            - name: Physical iPhone queue download failure
+              note: Installed conversion.9, confirmed FT 2.0 from wwg135, observed HTTP 404 in
+                the download stage and separation from the close control.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-queue-package-conversion-verify.md
+      - sequence: 19
+        value:
+          choice: local
+          proposal:
+            input:
+              change: queue-package-conversion
+              changeDir: docs/openspec/changes/queue-package-conversion
+              workspaceBaseline:
+                ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+            outputs:
+              full.archive.prepare:
+                summary: Archive tested conversion.9 locally with queue specifications and
+                  verification report
+                targetBranch: comet/queue-package-conversion
+      - sequence: 18
+        value:
+          summary: Archive tested conversion.9 locally with queue specifications and
+            verification report
+          targetBranch: comet/queue-package-conversion
+      - sequence: 20
+        value:
+          baseCommit: 4d2fcb3465e51b4dab4b9442a50d0f40daff9a5c
+          deliveryAction: local
+          deliveryPaths:
+            - Makefile
+            - Sileo Backend Tests/PackageConversionTests.swift
+            - Sileo Backend Tests/check_queue_preparation.swift
+            - Sileo.xcodeproj/project.pbxproj
+            - Sileo/Backend/Download Manager/ConversionStatusCard.swift
+            - Sileo/Backend/Download Manager/DownloadManager.swift
+            - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+            - Sileo/Backend/Download Manager/QueuePreparationState.swift
+            - Sileo/Backend/Objects/Package.swift
+            - Sileo/Sileo/Base.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+            - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+            - Sileo/UI/DownloadsViewController/DownloadsTableViewController.xib
+            - Sileo/UI/FeaturedViewController/FeaturedView/FeaturedInfoFooterView/FeaturedInfoFooterView.swift
+            - Sileo/UI/SettingsViewController/Root/SettingsViewController.swift
+          targetBranch: comet/queue-package-conversion
+          verifiedBranch: comet/queue-package-conversion
+      - sequence: 21
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-queue-package-conversion
+      - sequence: 6
+        value:
+          choice: rejected
+          proposal:
+            input:
+              change: queue-package-conversion
+              changeDir: docs/openspec/changes/queue-package-conversion
+              workspaceBaseline:
+                ref: 3f033997-ec28-4de2-b348-f4fb7b76a5ea
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+                handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+                proposal: Extend the native UIKit queue sheet and DownloadManager with a
+                  revisioned batch of source-bound selections. Download on
+                  confirmation, convert serially, validate artifacts, resolve
+                  dependencies, reconfirm changed operations, and gate a single
+                  APT transaction. Render a phase header and stable accessible
+                  rows with brief stage transitions, real download progress and
+                  reduced-motion alternatives. Failed items retain full copyable
+                  diagnostics and ready siblings. For conversion batches use
+                  explicit log disclosure and immediate/deferred finish controls
+                  even with AlwaysShowLog or AutoComplete enabled; preserve
+                  ordinary-only behavior. Serial conversion trades throughput
+                  for bounded resources. Guard stale callbacks, file lifetimes,
+                  identity collisions and duplicate install triggers. No Spec
+                  Patch.
+                requirementsEvidence:
+                  ref: docs/openspec/changes/queue-package-conversion
+                sourceEvidence:
+                  ref: docs/openspec/changes/queue-package-conversion
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/queue-package-conversion/proposal.md
+          handoffHash: 027efdc419e619631b8770a9737058ddde72adf8be6b4dfd7d2cc96c131600d5
+          proposal: Extend the native UIKit queue sheet and DownloadManager with a
+            revisioned batch of source-bound selections. Download on
+            confirmation, convert serially, validate artifacts, resolve
+            dependencies, reconfirm changed operations, and gate a single APT
+            transaction. Render a phase header and stable accessible rows with
+            brief stage transitions, real download progress and reduced-motion
+            alternatives. Failed items retain full copyable diagnostics and
+            ready siblings. For conversion batches use explicit log disclosure
+            and immediate/deferred finish controls even with AlwaysShowLog or
+            AutoComplete enabled; preserve ordinary-only behavior. Serial
+            conversion trades throughput for bounded resources. Guard stale
+            callbacks, file lifetimes, identity collisions and duplicate install
+            triggers. No Spec Patch.
+          requirementsEvidence:
+            ref: docs/openspec/changes/queue-package-conversion
+          sourceEvidence:
+            ref: docs/openspec/changes/queue-package-conversion
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 6
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 7
+        left: 10
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 11
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 6
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 9
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 8
+        left: 13
+        right: 14
+        height: 2
+      - key: full.design.handoff
+        value: 7
+        left: 15
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 16
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 6
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 11
+        left: 18
+        right: 19
+        height: 2
+      - key: full.design.handoff
+        value: 7
+        left: 14
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 8
+        left: 20
+        right: 21
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 22
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 6
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 13
+        left: 24
+        right: 25
+        height: 2
+      - key: full.build.confirm
+        value: 11
+        left: 18
+        right: 26
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 21
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 8
+        left: 27
+        right: 28
+        height: 4
+      - key: full.build.execute
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 11
+        left: 18
+        right: 30
+        height: 2
+      - key: full.build.plan.evidence
+        value: 13
+        left: null
+        right: 25
+        height: 2
+      - key: full.build.plan
+        value: 12
+        left: 31
+        right: 32
+        height: 3
+      - key: full.design.document
+        value: 8
+        left: 33
+        right: 28
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 16
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 15
+        left: null
+        right: 36
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 35
+        right: 37
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 21
+        right: 38
+        height: 4
+      - key: full.design.document
+        value: 8
+        left: 33
+        right: 39
+        height: 5
+      - key: full.archive.confirm
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 18
+        left: 41
+        right: 42
+        height: 2
+      - key: full.build.confirm
+        value: 11
+        left: 43
+        right: 30
+        height: 3
+      - key: full.build.plan
+        value: 12
+        left: 44
+        right: 32
+        height: 4
+      - key: full.design.document
+        value: 8
+        left: 45
+        right: 39
+        height: 5
+      - key: full.archive.preflight
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 17
+        left: null
+        right: 47
+        height: 2
+      - key: full.build.confirm
+        value: 11
+        left: 42
+        right: 30
+        height: 2
+      - key: full.archive.prepare
+        value: 18
+        left: 48
+        right: 49
+        height: 3
+      - key: full.build.plan
+        value: 12
+        left: 50
+        right: 32
+        height: 4
+      - key: full.design.document
+        value: 8
+        left: 51
+        right: 39
+        height: 5
+      - key: full.archive.confirm
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 20
+        left: 53
+        right: 54
+        height: 2
+      - key: full.archive.prepare
+        value: 18
+        left: 55
+        right: 49
+        height: 3
+      - key: full.build.plan
+        value: 12
+        left: 56
+        right: 32
+        height: 4
+      - key: full.design.document
+        value: 8
+        left: 57
+        right: 39
+        height: 5
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 59
+        right: 60
+        height: 2
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 63
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 62
+        right: 64
+        height: 3
+      - key: full.design.handoff
+        value: 24
+        left: 61
+        right: 65
+        height: 4
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 67
+        right: 68
+        height: 2
+      - key: full.design.document
+        value: 22
+        left: 69
+        right: 60
+        height: 3
+      - key: full.design.handoff
+        value: 24
+        left: 70
+        right: 65
+        height: 4
+      - key: full.build.plan.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 31
+        left: null
+        right: 72
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 67
+        right: 73
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: null
+        right: 60
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 74
+        right: 75
+        height: 4
+      - key: full.design.handoff
+        value: 24
+        left: 76
+        right: 65
+        height: 5
+      - key: full.build.execute
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 31
+        left: 78
+        right: 72
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 67
+        right: 79
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: 80
+        right: 75
+        height: 4
+      - key: full.design.handoff
+        value: 24
+        left: 81
+        right: 65
+        height: 5
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: 62
+        right: 83
+        height: 2
+      - key: full.verify.run
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 34
+        left: null
+        right: 85
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: 84
+        right: 86
+        height: 3
+      - key: full.design.handoff
+        value: 24
+        left: 81
+        right: 87
+        height: 5
+      - key: full.archive.confirm
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 37
+        left: 89
+        right: 90
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 91
+        right: 79
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: 92
+        right: 75
+        height: 4
+      - key: full.design.handoff
+        value: 24
+        left: 93
+        right: 87
+        height: 5
+      - key: full.archive.preflight
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 36
+        left: null
+        right: 95
+        height: 2
+      - key: full.archive.prepare
+        value: 37
+        left: 96
+        right: 90
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: 79
+        right: 75
+        height: 3
+      - key: full.build.confirm
+        value: 30
+        left: 97
+        right: 98
+        height: 4
+      - key: full.design.handoff
+        value: 24
+        left: 99
+        right: 87
+        height: 5
+      - key: full.archive.confirm
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 39
+        left: 101
+        right: 102
+        height: 2
+      - key: full.archive.prepare
+        value: 37
+        left: 103
+        right: 90
+        height: 3
+      - key: full.build.confirm
+        value: 30
+        left: 104
+        right: 98
+        height: 4
+      - key: full.design.handoff
+        value: 24
+        left: 105
+        right: 87
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: 107
+        right: 108
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 110
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 107
+        right: 111
+        height: 3
+      - key: full.design.confirm
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 41
+        left: 113
+        right: 114
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 115
+        right: 111
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 117
+        right: 114
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 118
+        right: 111
+        height: 3
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: 120
+        height: 2
+      - key: full.design.handoff
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 123
+        right: 124
+        height: 2
+      - key: full.open
+        value: 25
+        left: 122
+        right: 125
+        height: 3
+      - key: full.design.confirm
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 127
+        right: null
+        height: 2
+      - key: full.open
+        value: 25
+        left: 128
+        right: 125
+        height: 3
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 131
+        right: 132
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 130
+        right: 133
+        height: 3
+      - key: full.open
+        value: 25
+        left: 134
+        right: 125
+        height: 4
+      - key: full.archive.prepare
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 29
+        left: 136
+        right: 137
+        height: 2
+      - key: full.build.plan.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 31
+        left: null
+        right: 139
+        height: 2
+      - key: full.build.execute
+        value: 33
+        left: 138
+        right: 140
+        height: 3
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 34
+        left: 142
+        right: 143
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 123
+        right: 144
+        height: 3
+      - key: full.open
+        value: 25
+        left: 133
+        right: 145
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 141
+        right: 146
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 149
+        right: 150
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 152
+        right: 153
+        height: 2
+      - key: full.open
+        value: 25
+        left: 151
+        right: 154
+        height: 3
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 156
+        right: 157
+        height: 2
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 159
+        right: 160
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 158
+        right: 161
+        height: 3
+      - key: full.open
+        value: 25
+        left: 162
+        right: 154
+        height: 4
+      - key: full.build.execute
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 31
+        left: 164
+        right: 165
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 156
+        right: 166
+        height: 3
+      - key: full.verify.run
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: 168
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 152
+        right: 169
+        height: 3
+      - key: full.open
+        value: 25
+        left: 161
+        right: 170
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 167
+        right: 171
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 12
+      - 17
+      - 23
+      - 29
+      - 34
+      - 40
+      - 46
+      - 52
+      - 58
+      - 66
+      - 71
+      - 77
+      - 82
+      - 88
+      - 94
+      - 100
+      - 106
+      - 109
+      - 112
+      - 116
+      - 119
+      - 121
+      - 126
+      - 129
+      - 135
+      - 147
+      - 148
+      - 155
+      - 163
+      - 172
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actionContexts
+          - queue-package-conversion:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - queue-package-conversion:11
+          - results
+        map: 13
+      - path:
+          - actionContexts
+          - queue-package-conversion:13
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - queue-package-conversion:15
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - queue-package-conversion:16
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - queue-package-conversion:18
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - queue-package-conversion:20
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - queue-package-conversion:21
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - queue-package-conversion:22
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - queue-package-conversion:4
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - queue-package-conversion:5
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - queue-package-conversion:7
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - queue-package-conversion:9
+          - results
+        map: 24
+      - path:
+          - outputs
+        map: 20
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 25
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 26
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 27
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 28
+      - path:
+          - waits
+          - "4"
+          - results
+        map: 29
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 30
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 31
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 32
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 33
+  storageHash: 813854f60004e2f90dfeda4777d5ee07f934b879fbc3d8bd5dcfe8f1c7f3fd29
+direct_override: false
+handoff_context: docs/openspec/changes/archive/2026-12-09-queue-package-conversion/proposal.md
+handoff_hash: 46c08e6a0b1975aa90f791f35992a37f231a0cba3bdd39b5b3f554449355d8d7
+classic_profile: null
+classic_migration: null
+check_epoch: 6

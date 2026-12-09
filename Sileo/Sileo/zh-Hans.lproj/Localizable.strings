@@ -329,3 +329,33 @@
 "Conversion_DownloadHTTP" = "软件源返回 HTTP %ld。";
 
 "Conversion_DownloadUnavailable" = "无法下载该软件包。";
+
+"Queue_WaitingConversion" = "待转换";
+
+"Queue_Prepared" = "已就绪";
+
+"Queue_ConversionHeading" = "软件包准备";
+
+"Queue_ConversionFailed" = "转换失败";
+
+"Queue_ResolveFailed" = "依赖解析失败";
+
+"Queue_InstallFailed" = "安装失败";
+
+"Queue_Completed" = "安装完成";
+
+"Queue_Installing" = "正在安装…";
+
+"Queue_UserspaceNow" = "立即重启用户空间";
+
+"Queue_UserspaceLater" = "稍后重启用户空间";
+
+"Queue_StepPrepare" = "准备";
+"Queue_StepDownload" = "下载";
+"Queue_StepConvert" = "转换";
+"Queue_StepInstall" = "安装";
+"Queue_StepFinish" = "完成";
+"Queue_StepCurrent" = "当前步骤";
+"Queue_StepDone" = "已完成";
+"Queue_StepPending" = "待处理";
+"Queue_StepFailed" = "失败";

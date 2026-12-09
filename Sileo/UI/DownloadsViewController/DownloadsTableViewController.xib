@@ -22,6 +22,7 @@
                 <outlet property="hideDetailsButton" destination="n5a-hA-hXj" id="EzJ-CM-Rqd"/>
                 <outlet property="laterHeight" destination="Wt6-ko-BrE" id="r4H-dx-EMA"/>
                 <outlet property="showDetailsButton" destination="sPt-Lm-0nf" id="eNl-L5-U0r"/>
+                <outlet property="tableTop" destination="KOk-Ml-Epx" id="Qbt-pU-8Cq"/>
                 <outlet property="tableView" destination="KRs-py-Nfv" id="LlG-8q-Wfg"/>
                 <outlet property="view" destination="iN0-l3-epB" id="2Ja-mX-tSq"/>
             </connections>

@@ -58,6 +58,13 @@ final class DownloadManager {
         }
     }
     
+    typealias ArchiveConverter = (PackageConversionWorkspace, Package, PackageConversionMode,
+                                  (String) -> Void, () -> Void) throws -> Package
+    private let archiveConverter: ArchiveConverter
+    init(archiveConverter: @escaping ArchiveConverter = DownloadManager.convertArchive) {
+        self.archiveConverter = archiveConverter
+    }
+
     public static let shared = DownloadManager()
 
     public var aptRunning = false
@@ -99,7 +106,7 @@ final class DownloadManager {
     public var currentDownloadSession:UInt32 = 0
     
     public func installingPackages() -> Int {
-        self.vars.upgrades.count + self.vars.installations.count + self.vars.installdeps.count
+        preparationCount + self.vars.upgrades.count + self.vars.installations.count + self.vars.installdeps.count
     }
     
     public func uninstallingPackages() -> Int {
@@ -107,7 +114,7 @@ final class DownloadManager {
     }
     
     public func operationCount() -> Int {
-        self.vars.upgrades.count + self.vars.installations.count + self.vars.uninstallations.count + self.vars.installdeps.count + self.vars.uninstalldeps.count
+        preparationCount + self.vars.upgrades.count + self.vars.installations.count + self.vars.uninstallations.count + self.vars.installdeps.count + self.vars.uninstalldeps.count
     }
         
     public func downloadingPackages() -> Int {
@@ -130,6 +137,7 @@ final class DownloadManager {
     }
     
     public func verifyComplete() -> Bool {
+        guard preparationCount == 0 else { return false }
         let allRawDownloads = self.vars.upgrades.raw.union(self.vars.installations.raw).union(self.vars.installdeps.raw)
         for dlPackage in allRawDownloads {
             guard let download = self.vars.queuedDownloads[dlPackage.package.package],
@@ -556,6 +564,11 @@ final class DownloadManager {
         }
   
         let retained = installations.union(upgrades).union(installDeps)
+        if aptOutput.conflicts.isEmpty, installationsAndUpgrades.contains(where: {
+            $0.package.convertedSHA256 != nil && !retained.contains($0)
+        }) {
+            throw APTParserErrors.blankJsonOutput(error: "A requested converted package is missing from the resolved plan")
+        }
         for removed in installationsAndUpgrades.subtracting(retained) { releaseConversion(removed.package) }
         self.vars.upgrades.setTo(upgrades)
         self.vars.installations.setTo(installations)
@@ -645,6 +658,7 @@ final class DownloadManager {
     
     public func removeAllItems() {
         NSLog("SileoLog: DownloadManager.removeAllItems")
+        readPreparation { preparation.cancel(); preparationJobs.removeAll() }
         for item in vars.installations.raw.union(vars.upgrades.raw) { releaseConversion(item.package) }
         self.vars.upgrades.removeAll()
         self.vars.installdeps.removeAll()
@@ -664,7 +678,7 @@ final class DownloadManager {
         assert(recheckPackages==true)
         
         DownloadManager.aptQueue.async { [self] in
-            assert(queueRunning==false)
+            guard !queueRunning else { return }
             
             do {
                 self.checkInstalled()
@@ -684,7 +698,7 @@ final class DownloadManager {
     }
     
     public func findDownloadPackage(package: Package) -> DownloadPackage? {
-        let downloadPackage = DownloadPackage(package: package)
+        if let pending = readPreparation({ preparationJobs.first { $0.package.package == package.package }?.package }) { return DownloadPackage(package: pending) }
         if let found = self.vars.installations.filter( { $0.package.package == package.package }).first {
             return found
         } else if let found = self.vars.uninstallations.filter( { $0.package.package == package.package }).first {
@@ -700,6 +714,7 @@ final class DownloadManager {
     }
     
     public func find(package: Package) -> DownloadManagerQueue {
+        if readPreparation({ preparationJobs.contains { $0.package.package == package.package } }) { return .installations }
         let downloadPackage = DownloadPackage(package: package)
         if self.vars.installations.contains(downloadPackage) {
             return .installations
@@ -716,6 +731,7 @@ final class DownloadManager {
     }
     
     public func find(package: String) -> DownloadManagerQueue {
+        if readPreparation({ preparationJobs.contains { $0.package.package == package } }) { return .installations }
         if self.vars.installations.contains(where: { $0.package.package == package }) {
             return .installations
         } else if self.vars.uninstallations.contains(where: { $0.package.package == package }) {
@@ -731,6 +747,7 @@ final class DownloadManager {
     }
     
     public func remove(package: String) {
+        readPreparation { preparationJobs.removeAll { $0.package.package == package } }
         for item in vars.installations.raw.union(vars.upgrades.raw) where item.package.package == package {
             releaseConversion(item.package)
         }
@@ -806,8 +823,293 @@ final class DownloadManager {
         }
     }
     
-    // Accessed on the main queue. A single card follows the current install.
-    private var conversionCard: ConversionStatusCard?
+    struct PreparationRow {
+        let package: Package
+        let mode: PackageConversionMode
+        let stage: String
+        let needsDownload: Bool
+        let diagnostic: String?
+        let progress: Double?
+    }
+
+    private final class PreparationJob {
+        let package: Package
+        var mode: PackageConversionMode
+        var stage = "Queue_WaitingConversion"
+        var diagnostic: String?
+        var progress: Double?
+        var prepared: Package?
+        var localSource: PackageConversionWorkspace?
+        var logs: [String] = []
+
+        init(_ package: Package, mode: PackageConversionMode) throws {
+            self.package = package
+            self.mode = mode
+            if let path = package.local_deb {
+                localSource = try PackageConversionWorkspace(copying: URL(fileURLWithPath: path),
+                                                            under: FileManager.default.temporaryDirectory)
+            }
+        }
+
+        deinit {
+            try? localSource?.remove()
+            try? prepared?.conversionWorkspace?.remove()
+        }
+    }
+
+    private var preparationJobs: [PreparationJob] = []
+    private var preparation = QueuePreparationState()
+    private let conversionWorker = DispatchQueue(label: "Sileo.PackageConversion", qos: .userInitiated)
+
+    private func readPreparation<T>(_ body: () -> T) -> T {
+        if DispatchQueue.getSpecific(key: Self.aptQueueKey) == Self.aptQueueContext { return body() }
+        return Self.aptQueue.sync(execute: body)
+    }
+
+    var preparationRows: [PreparationRow] {
+        readPreparation {
+            preparationJobs.map {
+                let needsDownload = $0.localSource == nil && $0.prepared == nil &&
+                    !["Conversion_Working", "Conversion_Verifying"].contains($0.stage)
+                return PreparationRow(package: $0.package, mode: $0.mode, stage: $0.stage, needsDownload: needsDownload,
+                               diagnostic: $0.diagnostic, progress: $0.progress)
+            }
+        }
+    }
+
+    var preparationCount: Int { readPreparation { preparationJobs.count } }
+
+    // On the APT queue, hand each diagnostic to the controller exactly once.
+    private func takePreparationLog() -> String {
+        let log = preparationJobs.flatMap { $0.logs }.joined(separator: "\n")
+        for job in preparationJobs { job.logs.removeAll() }
+        return log
+    }
+
+    private func notifyPreparation() {
+        DispatchQueue.main.async {
+            self.viewController.reloadData()
+            TabBarController.singleton?.updatePopup()
+            NotificationCenter.default.post(name: PackageListManager.stateChange, object: nil)
+        }
+    }
+
+    func enqueueConversion(_ package: Package, completion: (() -> Void)?) {
+        Self.aptQueue.async {
+            guard !self.queueRunning, let mode = self.modes(for: package).first else { return }
+            if let existing = self.preparationJobs.first(where: { $0.package.package == package.package }),
+               existing.package.version == package.version, existing.package.architecture == package.architecture,
+               existing.package.sourceRepo?.rawURL == package.sourceRepo?.rawURL,
+               existing.package.filename == package.filename, existing.package.localImportID == package.localImportID {
+                DispatchQueue.main.async { completion?() }
+                return
+            }
+            do {
+                let job = try PreparationJob(package, mode: mode)
+                self.remove(package: package.package)
+                self.preparationJobs.append(job)
+                self.notifyPreparation()
+                DispatchQueue.main.async { completion?() }
+            } catch {
+                DispatchQueue.main.async { TabBarController.singleton?.displayError(error.localizedDescription) }
+            }
+        }
+    }
+
+    func availableConversionModes(for package: Package) -> [PackageConversionMode] { modes(for: package) }
+
+    func setPreparationMode(_ mode: PackageConversionMode, for package: Package) {
+        Self.aptQueue.async {
+            guard !self.queueRunning, self.modes(for: package).contains(mode),
+                  let job = self.preparationJobs.first(where: { $0.package === package }),
+                  job.mode != mode else { return }
+            if let prepared = job.prepared { self.releaseConversion(prepared) }
+            job.prepared = nil
+            job.diagnostic = nil
+            job.mode = mode
+            job.stage = "Queue_WaitingConversion"
+            self.notifyPreparation()
+        }
+    }
+
+    func cancelPreparation() {
+        readPreparation {
+            preparation.cancel()
+            for job in preparationJobs where job.prepared == nil && job.diagnostic == nil {
+                job.stage = "Queue_WaitingConversion"
+                job.progress = nil
+            }
+        }
+    }
+
+    // Resolve exactly the selection that was confirmed. Any change to a visible operation
+    // returns the revised plan to the existing Confirm flow (including essential removals).
+    struct Plan: Equatable {
+        let operations: Set<[String]>
+        let sources: Set<[String]>
+
+        init(installs: [DownloadPackage], upgrades: [DownloadPackage], removals: [DownloadPackage], pending: [PreparationRow]) {
+            var ops = Set<[String]>()
+            var origins = Set<[String]>()
+            for (kind, items) in [("install", installs), ("upgrade", upgrades), ("remove", removals)] {
+                for item in items {
+                    let package = item.package
+                    let operation = [kind, package.package, package.version, package.sourceRepo?.rawURL ?? ""]
+                    ops.insert(operation)
+                    // Local APT staging may move an archive; its converted digest is stable.
+                    origins.insert(operation + [package.architecture ?? "", package.convertedSHA256 ?? package.localImportID?.uuidString ?? package.filename ?? ""])
+                }
+            }
+            for row in pending {
+                let p = row.package
+                ops.insert(["install", p.package, row.mode.outputVersion(for: p.version), ""])
+                origins.insert(["convert", p.package, p.version, p.architecture ?? "", p.sourceRepo?.rawURL ?? "",
+                                p.filename ?? "", p.localImportID?.uuidString ?? "", row.mode.argument])
+            }
+            operations = ops
+            sources = origins
+        }
+    }
+
+    func currentPlan() -> Plan {
+        readPreparation {
+            Plan(installs: Array(vars.installations.raw.union(vars.installdeps.raw)),
+                 upgrades: Array(vars.upgrades.raw), removals: Array(vars.uninstallations.raw.union(vars.uninstalldeps.raw)),
+                 pending: preparationRows)
+        }
+    }
+
+    func prepareConfirmedBatch(_ approved: Plan, completion: @escaping (Plan?, String) -> Void) {
+        Self.aptQueue.async {
+            guard self.currentPlan() == approved, self.queueRunning, !self.preparationJobs.isEmpty,
+                  let token = self.preparation.begin() else {
+                DispatchQueue.main.async { completion(nil, "") }
+                return
+            }
+
+            func finish() {
+                guard self.preparation.finish(token) else { return }
+                let log = self.takePreparationLog()
+                DispatchQueue.main.async { completion(nil, log) }
+            }
+
+            func fail(_ job: PreparationJob, stage: String, error: Swift.Error) {
+                job.stage = stage
+                job.progress = nil
+                job.diagnostic = error.localizedDescription
+                job.logs.append("\(job.package.name) — \(String(localizationKey: stage))\n\(error.localizedDescription)")
+                finish()
+            }
+
+            func advance() {
+                guard self.preparation.accepts(token) else { return }
+                guard let job = self.preparationJobs.first(where: { $0.prepared == nil }) else {
+                    guard self.currentPlan() == approved else { finish(); return }
+                    let jobs = self.preparationJobs
+                    if let invalid = jobs.first(where: { !self.modes(for: $0.package).contains($0.mode) }) {
+                        if let output = invalid.prepared { self.releaseConversion(output) }
+                        invalid.prepared = nil
+                        fail(invalid, stage: "Conversion_Unavailable", error: CocoaError(.featureUnsupported))
+                        return
+                    }
+                    for job in jobs {
+                        if let result = job.prepared { self.vars.installations.insert(DownloadPackage(package: result)) }
+                    }
+                    do {
+                        try self.recheckTotalOps()
+                    } catch {
+                        for job in jobs {
+                            if let result = job.prepared { self.vars.installations.remove(DownloadPackage(package: result)) }
+                        }
+                        if let job = jobs.first { fail(job, stage: "Queue_ResolveFailed", error: error) }
+                        return
+                    }
+                    let log = self.takePreparationLog()
+                    for job in jobs { job.prepared = nil } // Installation queue now owns the workspaces.
+                    self.preparationJobs.removeAll()
+                    let resolved = self.currentPlan()
+                    let ready = approved.operations == resolved.operations && self.vars.errors.isEmpty
+                    guard self.preparation.finish(token) else { return }
+                    DispatchQueue.main.async { completion(ready ? resolved : nil, log) }
+                    return
+                }
+                let package = job.package
+                let mode = job.mode
+                guard self.modes(for: package).contains(mode) else {
+                    fail(job, stage: "Conversion_Unavailable", error: CocoaError(.featureUnsupported))
+                    return
+                }
+                job.diagnostic = nil
+                job.progress = nil
+                job.stage = job.localSource == nil ? "Conversion_Downloading" : "Conversion_Working"
+                self.notifyPreparation()
+                self.fetchPackageForConversion(package, localSource: job.localSource?.input, progress: { fraction in
+                    Self.aptQueue.async {
+                        guard self.preparation.accepts(token), job.stage == "Conversion_Downloading", job.progress != fraction else { return }
+                        job.progress = fraction
+                        DispatchQueue.main.async { self.viewController.updatePreparationProgress(for: package) }
+                    }
+                }) { result in
+                    Self.aptQueue.async {
+                        guard self.preparation.accepts(token) else {
+                            if case .success(let workspace) = result { try? workspace.remove() }
+                            return
+                        }
+                        switch result {
+                        case .failure(let error):
+                            fail(job, stage: job.localSource == nil ? "Conversion_DownloadFailed" : "Conversion_ImportFailed", error: error)
+                        case .success(let workspace):
+                            job.stage = "Conversion_Working"
+                            job.progress = nil
+                            self.notifyPreparation()
+                            self.conversionWorker.async {
+                                var verified = false
+                                var toolLog = ""
+                                let output = Result { () -> Package in
+                                    if package.local_deb == nil { try self.validateRepositoryArchive(package: package, fileURL: workspace.input) }
+                                    verified = true
+                                    return try self.archiveConverter(workspace, package, mode, { toolLog = $0 }) {
+                                        Self.aptQueue.async {
+                                            guard self.preparation.accepts(token) else { return }
+                                            job.stage = "Conversion_Verifying"
+                                            self.notifyPreparation()
+                                        }
+                                    }
+                                }
+                                Self.aptQueue.async {
+                                    guard self.preparation.accepts(token) else { try? workspace.remove(); return }
+                                    if !toolLog.isEmpty { job.logs.append(package.name + "\n" + toolLog) }
+                                    switch output {
+                                    case .failure(let error):
+                                        if verified && job.localSource == nil {
+                                            try? FileManager.default.removeItem(at: workspace.output)
+                                            job.localSource = workspace
+                                        } else { try? workspace.remove() }
+                                        fail(job, stage: "Queue_ConversionFailed", error: error)
+                                    case .success(let converted):
+                                        guard self.modes(for: package).contains(mode) else {
+                                            try? workspace.remove()
+                                            fail(job, stage: "Conversion_Unavailable", error: CocoaError(.featureUnsupported))
+                                            return
+                                        }
+                                        converted.local_deb = workspace.output.path
+                                        converted.conversionWorkspace = workspace
+                                        job.prepared = converted
+                                        job.diagnostic = nil
+                                        job.stage = "Queue_Prepared"
+                                        try? FileManager.default.removeItem(at: workspace.input)
+                                        self.notifyPreparation()
+                                        advance()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            advance()
+        }
+    }
 
     private func modes(for package: Package) -> [PackageConversionMode] {
         let id = "patches-" + package.package
@@ -822,133 +1124,13 @@ final class DownloadManager {
                                              hasMatchingPatch: matched)
     }
 
-    private func beginConversion(_ package: Package, completion: (() -> Void)?) {
-        dispatchPrecondition(condition: .onQueue(.main))
-        func text(_ key: String) -> String { String(localizationKey: key) }
-        guard let window = UIApplication.shared.keyWindow else { return }
-        guard conversionCard == nil else {
-            let notice = UIAlertController(title: package.name, message: text("Conversion_Busy"), preferredStyle: .alert)
-            notice.addAction(UIAlertAction(title: text("OK"), style: .default))
-            SileoAppDelegate.presentController(notice)
-            return
-        }
-        let card = ConversionStatusCard(package: package, host: window)
-        conversionCard = card
-        var source: PackageConversionWorkspace?
-        func close() {
-            card.display("", working: false)
-            card.removeFromSuperview()
-            self.conversionCard = nil
-            if let source = source {
-                do { try source.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
-            }
-            source = nil
-        }
-        var cancelled = false
-        var currentStage = ""
-        func cancelWorking() {
-            cancelled = true
-            // Background workers own their input until their completion reaches the main queue.
-            source = nil
-            card.display(text("Conversion_Cancelling"), working: true)
-        }
-        func progress(_ message: String) {
-            currentStage = message
-            card.display(message, working: true)
-            card.action(text("Cancel"), cancelWorking)
-        }
-        func discard(_ workspace: PackageConversionWorkspace) {
-            do { try workspace.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
-        }
-        func failed(_ detail: String, mode: PackageConversionMode) {
-            card.displayFailure(stage: currentStage, detail: detail)
-            card.action(text("Conversion_Retry")) { run(mode) }
-            let options = self.modes(for: package)
-            if options.contains(where: { $0 != mode }) {
-                card.action(text("Conversion_Options")) {
-                    card.displayFailure(stage: currentStage, detail: detail)
-                    for choice in options { card.action(text(choice.label)) { run(choice) } }
-                    card.action(text("Cancel"), close)
-                }
-            }
-            card.action(text("Cancel"), close)
-        }
-        func run(_ mode: PackageConversionMode) {
-            guard !self.queueRunning, self.modes(for: package).contains(mode) else {
-                failed(text("Conversion_Unavailable"), mode: mode)
-                return
-            }
-            func transform(_ workspace: PackageConversionWorkspace) {
-                progress(text("Conversion_Working"))
-                DispatchQueue.global(qos: .userInitiated).async {
-                    do {
-                        if package.local_deb == nil {
-                            do { try self.validateRepositoryArchive(package: package, fileURL: workspace.input) }
-                            catch {
-                                DispatchQueue.main.async {
-                                    discard(workspace)
-                                    source = nil
-                                    if cancelled { close() } else { failed(error.localizedDescription, mode: mode) }
-                                }
-                                return
-                            }
-                        }
-                        let converted = try self.convertArchive(workspace, package: package, mode: mode) {
-                            DispatchQueue.main.async { if !cancelled { progress(text("Conversion_Verifying")) } }
-                        }
-                        DispatchQueue.main.async {
-                            guard !cancelled else { discard(workspace); close(); return }
-                            guard !self.queueRunning, self.modes(for: package).contains(mode) else {
-                                failed(text("Conversion_Unavailable"), mode: mode)
-                                return
-                            }
-                            converted.conversionWorkspace = workspace
-                            converted.local_deb = workspace.output.path
-                            self.add(package: converted, queue: .installations) {
-                                source = nil  // Queue owns the output now.
-                                do { try FileManager.default.removeItem(at: workspace.input) }
-                                catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
-                                completion?()
-                                card.display(text("Conversion_Queued"), working: false)
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7, execute: close)
-                            }
-                        }
-                    } catch {
-                        DispatchQueue.main.async {
-                            if cancelled { discard(workspace); close() } else { failed(error.localizedDescription, mode: mode) }
-                        }
-                    }
-                }
-            }
-            if let source = source { transform(source); return }
-            progress(text("Conversion_Downloading"))
-            self.fetchPackageForConversion(package) { result in
-                DispatchQueue.main.async {
-                    if cancelled {
-                        if case .success(let workspace) = result { discard(workspace) }
-                        close()
-                        return
-                    }
-                    switch result {
-                    case .failure(let error):
-                        currentStage = text(package.local_deb == nil ? "Conversion_DownloadFailed" : "Conversion_ImportFailed")
-                        failed(error.localizedDescription, mode: mode)
-                    case .success(let workspace): source = workspace; transform(workspace)
-                    }
-                }
-            }
-        }
-        if let mode = modes(for: package).first { run(mode) }
-        else { card.display(text("Conversion_Unavailable"), working: false); card.action(text("Cancel"), close) }
-    }
-
-    private func fetchPackageForConversion(_ package: Package,
+    private func fetchPackageForConversion(_ package: Package, localSource: URL?, progress: @escaping (Double?) -> Void,
         completion: @escaping (Result<PackageConversionWorkspace, Swift.Error>) -> Void) {
         func copy(_ url: URL) {
             completion(Result { try PackageConversionWorkspace(copying: url, under: FileManager.default.temporaryDirectory) })
         }
-        if let local = package.local_deb {
-            DispatchQueue.global(qos: .userInitiated).async { copy(URL(fileURLWithPath: local)) }
+        if let local = localSource {
+            DispatchQueue.global(qos: .userInitiated).async { copy(local) }
             return
         }
         guard let repo = package.sourceRepo, let filename = package.filename, let base = URL(string: repo.rawURL) else {
@@ -962,7 +1144,9 @@ final class DownloadManager {
             let remote = URL(string: filename)
             let url = overrideURL ?? (remote?.scheme == nil ? base.appendingPathComponent(filename) : remote)
             guard let url = url else { completion(.failure(URLError(.badURL))); return }
-            let task = RepoManager.shared.queue(from: url, progress: nil, success: { _, _, file in copy(file) },
+            let task = RepoManager.shared.queue(from: url, progress: { _, update in
+                progress(update.expected > 0 ? (Double(update.total) / Double(update.expected) * 100).rounded() / 100 : nil)
+            }, success: { _, _, file in copy(file) },
                                                 failure: { _, status, error in
                 if let error = error {
                     completion(.failure(error))
@@ -984,8 +1168,8 @@ final class DownloadManager {
         }
     }
 
-    private func convertArchive(_ workspace: PackageConversionWorkspace, package: Package, mode: PackageConversionMode,
-                                verifying: () -> Void) throws -> Package {
+    static func convertArchive(_ workspace: PackageConversionWorkspace, package: Package, mode: PackageConversionMode,
+                                captureLog: (String) -> Void, verifying: () -> Void) throws -> Package {
         func failure(_ message: String) -> NSError {
             NSError(domain: "Sileo.Conversion", code: 2, userInfo: [NSLocalizedDescriptionKey: message])
         }
@@ -1003,10 +1187,11 @@ final class DownloadManager {
         if FileManager.default.fileExists(atPath: workspace.output.path) { try FileManager.default.removeItem(at: workspace.output) }
         let (status, log, error) = spawn(command: jbroot("/usr/bin/bash"),
             args: ["bash", rootfs(script.path), rootfs(workspace.input.path), rootfs(workspace.output.path), mode.argument, package.package, package.version, package.architecture ?? ""])
-        guard status == 0 else {
-            let diagnostic = [error, log].map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        let diagnostic = [log, error].map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
                 .filter { !$0.isEmpty }.joined(separator: "\n\n")
-            throw failure(diagnostic + "\n[wait status: \(status)]")
+        captureLog(diagnostic)
+        guard status == 0 else {
+            throw failure(String(localizationKey: "Queue_ConversionFailed") + " (\(status))")
         }
         verifying()
         let output = try metadata(workspace.output)
@@ -1133,7 +1318,7 @@ final class DownloadManager {
                 
                 let restricted = ["apt.procurs.us", "ellekit.space"].contains(package.sourceRepo?.url?.host)
                 if explicitInstall && queue == .installations && Bootstrap.roothide && !restricted {
-                    DispatchQueue.main.async { self.beginConversion(package, completion: completion) }
+                    self.enqueueConversion(package, completion: completion)
                 } else {
                     DispatchQueue.main.async {
                         let alert = UIAlertController(title: String(localizationKey: "Not Updated"),
@@ -1222,6 +1407,7 @@ final class DownloadManager {
     }
 
     public func remove(downloadPackage: DownloadPackage, queue: DownloadManagerQueue) {
+        readPreparation { preparationJobs.removeAll { $0.package.package == downloadPackage.package.package } }
         if let existing = findDownloadPackage(package: downloadPackage.package), find(package: existing.package) == queue {
             releaseConversion(existing.package)
         }

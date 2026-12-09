@@ -207,7 +207,8 @@
 		E128186326BBFAA500D2553B /* DepictionWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C5D9E922D1A9270021BD89 /* DepictionWebView.swift */; };
 		E128186426BBFAA500D2553B /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB0367268BA4B00097CEE1 /* DownloadManager.swift */; };
 		994341AA565E4BE48860FC9C /* PackageConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267DE71AACC2471BA763FDE2 /* PackageConversion.swift */; };
-		DC2D495B5C0E4C299ECEF07A /* ConversionStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* ConversionStatusCard.swift */; };
+		0D8A8DAAD4264FAEA44271F0 /* QueuePreparationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D68634F4214EC4BF06DB2D /* QueuePreparationState.swift */; };
+		DC2D495B5C0E4C299ECEF07A /* QueuePhaseHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* QueuePhaseHeader.swift */; };
 		E128186526BBFAA500D2553B /* Download.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13AEE5A22F62B9D004BAA05 /* Download.swift */; };
 		E128186626BBFAA500D2553B /* PaymentPackageInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6F3D3324AA68A900E941F8 /* PaymentPackageInfo.swift */; };
 		E128186726BBFAA500D2553B /* CSTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F14F7D5B240A7E7800062310 /* CSTextView.swift */; };
@@ -698,10 +699,12 @@
 		E1EB0366268BA4690097CEE1 /* DownloadsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB0364268BA4690097CEE1 /* DownloadsTableViewController.swift */; };
 		E1EB0368268BA4B00097CEE1 /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB0367268BA4B00097CEE1 /* DownloadManager.swift */; };
 		EA50311E005C4B08B73B598D /* PackageConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267DE71AACC2471BA763FDE2 /* PackageConversion.swift */; };
-		79F5738AD08746E0959BE710 /* ConversionStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* ConversionStatusCard.swift */; };
+		724DDE2D3CFF400982B414BD /* QueuePreparationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D68634F4214EC4BF06DB2D /* QueuePreparationState.swift */; };
+		79F5738AD08746E0959BE710 /* QueuePhaseHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* QueuePhaseHeader.swift */; };
 		E1EB0369268BA4B00097CEE1 /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB0367268BA4B00097CEE1 /* DownloadManager.swift */; };
 		1400236FE8C940B09ACED7D1 /* PackageConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267DE71AACC2471BA763FDE2 /* PackageConversion.swift */; };
-		0642177640EC403D9A13C691 /* ConversionStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* ConversionStatusCard.swift */; };
+		C1021A27573F4E738C80AAB0 /* QueuePreparationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D68634F4214EC4BF06DB2D /* QueuePreparationState.swift */; };
+		0642177640EC403D9A13C691 /* QueuePhaseHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B26B9AD7E16429EA55352BF /* QueuePhaseHeader.swift */; };
 		E1EB036B268BA4C30097CEE1 /* DependencyResolverAccelerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB036A268BA4C30097CEE1 /* DependencyResolverAccelerator.swift */; };
 		E1EB036C268BA4C30097CEE1 /* DependencyResolverAccelerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB036A268BA4C30097CEE1 /* DependencyResolverAccelerator.swift */; };
 		E1F10B1E2663A60100DA726E /* SourcesTableViewFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F10B1D2663A60100DA726E /* SourcesTableViewFooter.swift */; };
@@ -1495,7 +1498,8 @@
 		E1EB0364268BA4690097CEE1 /* DownloadsTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DownloadsTableViewController.swift; sourceTree = "<group>"; };
 		E1EB0367268BA4B00097CEE1 /* DownloadManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
 		267DE71AACC2471BA763FDE2 /* PackageConversion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PackageConversion.swift; sourceTree = "<group>"; };
-		5B26B9AD7E16429EA55352BF /* ConversionStatusCard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConversionStatusCard.swift; sourceTree = "<group>"; };
+		28D68634F4214EC4BF06DB2D /* QueuePreparationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QueuePreparationState.swift; sourceTree = "<group>"; };
+		5B26B9AD7E16429EA55352BF /* QueuePhaseHeader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QueuePhaseHeader.swift; sourceTree = "<group>"; };
 		E1EB036A268BA4C30097CEE1 /* DependencyResolverAccelerator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DependencyResolverAccelerator.swift; sourceTree = "<group>"; };
 		E1F10B1D2663A60100DA726E /* SourcesTableViewFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourcesTableViewFooter.swift; sourceTree = "<group>"; };
 		E1F4B965288E8F3500E0C6E8 /* Data+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Data+Extensions.swift"; sourceTree = "<group>"; };
@@ -2791,7 +2795,8 @@
 			children = (
 				E1EB0367268BA4B00097CEE1 /* DownloadManager.swift */,
 				267DE71AACC2471BA763FDE2 /* PackageConversion.swift */,
-				5B26B9AD7E16429EA55352BF /* ConversionStatusCard.swift */,
+				28D68634F4214EC4BF06DB2D /* QueuePreparationState.swift */,
+				5B26B9AD7E16429EA55352BF /* QueuePhaseHeader.swift */,
 				F1705FED24CA15A2001596A0 /* DownloadOverrideProviding.swift */,
 			);
 			path = "Download Manager";
@@ -4135,7 +4140,8 @@
 				E128186326BBFAA500D2553B /* DepictionWebView.swift in Sources */,
 				E128186426BBFAA500D2553B /* DownloadManager.swift in Sources */,
 				994341AA565E4BE48860FC9C /* PackageConversion.swift in Sources */,
-				DC2D495B5C0E4C299ECEF07A /* ConversionStatusCard.swift in Sources */,
+				0D8A8DAAD4264FAEA44271F0 /* QueuePreparationState.swift in Sources */,
+				DC2D495B5C0E4C299ECEF07A /* QueuePhaseHeader.swift in Sources */,
 				E128186526BBFAA500D2553B /* Download.swift in Sources */,
 				E128186626BBFAA500D2553B /* PaymentPackageInfo.swift in Sources */,
 				E128186726BBFAA500D2553B /* CSTextView.swift in Sources */,
@@ -4353,7 +4359,8 @@
 				E14E4D6426DED58F002AE3B4 /* NativePackageViewController.swift in Sources */,
 				E1EB0369268BA4B00097CEE1 /* DownloadManager.swift in Sources */,
 				1400236FE8C940B09ACED7D1 /* PackageConversion.swift in Sources */,
-				0642177640EC403D9A13C691 /* ConversionStatusCard.swift in Sources */,
+				C1021A27573F4E738C80AAB0 /* QueuePreparationState.swift in Sources */,
+				0642177640EC403D9A13C691 /* QueuePhaseHeader.swift in Sources */,
 				F139D0C922EA9209007F5C0D /* DepictionTableButtonView.swift in Sources */,
 				E13488F429CC923F00B0A8D5 /* PackageProtocol.swift in Sources */,
 				F139D0B422EA9209007F5C0D /* DepictionTableTextView.swift in Sources */,
@@ -4546,7 +4553,8 @@
 				F1C5D9EA22D1A9270021BD89 /* DepictionWebView.swift in Sources */,
 				E1EB0368268BA4B00097CEE1 /* DownloadManager.swift in Sources */,
 				EA50311E005C4B08B73B598D /* PackageConversion.swift in Sources */,
-				79F5738AD08746E0959BE710 /* ConversionStatusCard.swift in Sources */,
+				724DDE2D3CFF400982B414BD /* QueuePreparationState.swift in Sources */,
+				79F5738AD08746E0959BE710 /* QueuePhaseHeader.swift in Sources */,
 				F13AEE5B22F62B9D004BAA05 /* Download.swift in Sources */,
 				FB6F3D3424AA68A900E941F8 /* PaymentPackageInfo.swift in Sources */,
 				F14F7D5C240A7E7800062310 /* CSTextView.swift in Sources */,

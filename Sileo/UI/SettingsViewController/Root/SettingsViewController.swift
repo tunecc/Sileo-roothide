@@ -221,6 +221,7 @@ extension SettingsViewController { // UITableViewDataSource
                 cell.defaultKey = "UpgradeAllAutoQueue"
             case 8:
                 cell.amyPogLabel.text = String(localizationKey: "Always_Show_Install_Log")
+                cell.fallback = false
                 cell.defaultKey = "AlwaysShowLog"
             case 9:
                 cell.amyPogLabel.text = String(localizationKey: "Auto_Confirm_Upgrade_All_Shortcut")

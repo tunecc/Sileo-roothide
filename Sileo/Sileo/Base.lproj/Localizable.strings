@@ -334,3 +334,33 @@
 "Conversion_DownloadHTTP" = "The repository returned HTTP %ld.";
 
 "Conversion_DownloadUnavailable" = "The package could not be downloaded.";
+
+"Queue_WaitingConversion" = "Waiting for conversion";
+
+"Queue_Prepared" = "Ready";
+
+"Queue_ConversionHeading" = "Package preparation";
+
+"Queue_ConversionFailed" = "Conversion failed";
+
+"Queue_ResolveFailed" = "Dependency resolution failed";
+
+"Queue_InstallFailed" = "Installation failed";
+
+"Queue_Completed" = "Installation complete";
+
+"Queue_Installing" = "Installing…";
+
+"Queue_UserspaceNow" = "Restart userspace";
+
+"Queue_UserspaceLater" = "Restart userspace later";
+
+"Queue_StepPrepare" = "Prepare";
+"Queue_StepDownload" = "Download";
+"Queue_StepConvert" = "Convert";
+"Queue_StepInstall" = "Install";
+"Queue_StepFinish" = "Finish";
+"Queue_StepCurrent" = "Current";
+"Queue_StepDone" = "Complete";
+"Queue_StepPending" = "Pending";
+"Queue_StepFailed" = "Failed";

@@ -48,7 +48,13 @@ final class Package: PackageProtocol {
     public var installDate: Date?
     var conversionWorkspace: PackageConversionWorkspace?
     var convertedSHA256: String?
-    public var local_deb: String?
+    // Staging changes the path. A new import, even from the same path, is a new selection.
+    private(set) var localImportID: UUID?
+    public var local_deb: String? {
+        didSet {
+            if local_deb != nil && localImportID == nil { localImportID = UUID() }
+        }
+    }
     
     public var filename: String?
     public var size: String?

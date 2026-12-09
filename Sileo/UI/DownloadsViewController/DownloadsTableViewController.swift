@@ -15,6 +15,7 @@ class DownloadsTableViewController: SileoViewController {
     @IBOutlet private var clearButton: UIButton? //clear queue button
     @IBOutlet private var confirmButton: UIButton?
     @IBOutlet private var footerViewHeight: NSLayoutConstraint?
+    @IBOutlet private var tableTop: NSLayoutConstraint?
     @IBOutlet private var tableView: UITableView?
     
     @IBOutlet private var detailsView: UIView?
@@ -37,6 +38,16 @@ class DownloadsTableViewController: SileoViewController {
     private var uninstalldeps: [DownloadPackage] = []
     private var errors: ContiguousArray<APTBrokenPackage> = []
     
+    private var preparationRows: [DownloadManager.PreparationRow] = []
+    private var approvedInstallPlan: DownloadManager.Plan?
+    private var displayedPlan: DownloadManager.Plan {
+        DownloadManager.Plan(installs: installations + installdeps, upgrades: upgrades,
+                             removals: uninstallations + uninstalldeps, pending: preparationRows)
+    }
+    private var preparationAttempt: UUID?
+    private var mixedBatch = false
+    private var batchDiagnostics = ""
+    private let batchHeader = QueuePhaseHeader()
     private var actions = [Action]()
     
     private var isFired = false
@@ -106,6 +117,7 @@ class DownloadsTableViewController: SileoViewController {
             self.tableView?.contentInset = UIEdgeInsets(top: 43, left: 0, bottom: 0, right: 0)
         }
         
+        tableView?.allowsSelectionDuringEditing = true
         confirmButton?.layer.cornerRadius = 10
         
         confirmButton?.setTitle(String(localizationKey: "Queue_Confirm_Button"), for: .normal)
@@ -146,6 +158,28 @@ class DownloadsTableViewController: SileoViewController {
                 return
         }
         
+        // Keep the scroll viewport below LNPopupController's floating close control,
+        // including after scrolling and when the popup changes presentation style.
+        let batchVisible = tableView.tableHeaderView === batchHeader
+        var reservedTop: CGFloat = 0
+        if batchVisible {
+            reservedTop = view.safeAreaInsets.top
+            if let button = TabBarController.singleton?.popupContentView.popupCloseButton,
+               let window = view.window, button.window === window {
+                let frame = button.convert(button.bounds, to: view)
+                if view.bounds.intersects(frame) { reservedTop = max(reservedTop, ceil(frame.maxY) + 4) }
+            }
+        }
+        if tableTop?.constant != reservedTop { tableTop?.constant = reservedTop }
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            let inset: CGFloat = batchVisible ? 0 : 43
+            if tableView.contentInset.top != inset { tableView.contentInset.top = inset }
+        }
+
+        if tableView.tableHeaderView === batchHeader &&
+            (batchHeader.bounds.width != tableView.bounds.width || batchHeader.displayedCategory != traitCollection.preferredContentSizeCategory) {
+            updateBatchHeader()
+        }
         statusBarView.frame = CGRect(origin: .zero, size: CGSize(width: self.view.bounds.width, height: tableView.safeAreaInsets.top))
         
         clearButton.tintColor = confirmButton.tintColor
@@ -174,6 +208,11 @@ class DownloadsTableViewController: SileoViewController {
             let uninstalldeps = manager.vars.uninstalldeps.raw.sorted(by: { $0.package.name.lowercased() < $1.package.name.lowercased() })
             let errors = manager.vars.errors.raw
             
+            self.preparationRows = manager.preparationRows
+            if preparationRows.isEmpty && !(installations + upgrades + installdeps).contains(where: { $0.package.convertedSHA256 != nil }) && !manager.queueRunning {
+                mixedBatch = false
+                batchDiagnostics = ""
+            }
             self.upgrades = upgrades
             self.installations = installations
             self.uninstallations = uninstallations
@@ -181,6 +220,7 @@ class DownloadsTableViewController: SileoViewController {
             self.uninstalldeps = uninstalldeps
             self.errors = ContiguousArray<APTBrokenPackage>(errors)
         }
+        updateBatchHeader()
         self.tableView?.reloadData()
         self.reloadControlsOnly()
     }
@@ -201,7 +241,7 @@ class DownloadsTableViewController: SileoViewController {
         if isFinishedInstalling {
             clearButton?.isHidden = true
             confirmButton?.isHidden = true
-            showDetailsButton?.isHidden = false
+            showDetailsButton?.isHidden = mixedBatch && !hasErrored
             completeButton?.isHidden = false
             completeLaterButton?.isHidden = false
             if completeLaterButton?.alpha == 0 {
@@ -228,7 +268,7 @@ class DownloadsTableViewController: SileoViewController {
             completeLaterButton?.isHidden = true
         }
         let manager = DownloadManager.shared
-        if manager.operationCount() > 0 && !manager.queueRunning && manager.vars.errors.isEmpty {
+        if manager.operationCount() > 0 && !manager.queueRunning && (manager.vars.errors.isEmpty || !preparationRows.isEmpty) {
             FRUIView.animate(withDuration: 0.25) {
                 self.footerViewHeight?.constant = 128
                 self.footerView?.alpha = 1
@@ -249,7 +289,7 @@ class DownloadsTableViewController: SileoViewController {
                 self.footerView?.alpha = 0
             }
         }
-        if manager.vars.errors.isEmpty {
+        if manager.vars.errors.isEmpty || !preparationRows.isEmpty {
             self.confirmButton?.isEnabled = true
             self.confirmButton?.alpha = 1
         } else {
@@ -258,9 +298,108 @@ class DownloadsTableViewController: SileoViewController {
         }
     }
     
+    func updatePreparationProgress(for package: Package) {
+        guard let index = preparationRows.firstIndex(where: { $0.package === package }),
+              let row = DownloadManager.shared.preparationRows.first(where: { $0.package === package })
+        else { return }
+        preparationRows[index] = row
+        if let cell = tableView?.cellForRow(at: IndexPath(row: index, section: 4)) {
+            configurePreparationCell(cell, row: row)
+        }
+    }
+
+    private func configurePreparationCell(_ cell: UITableViewCell, row: DownloadManager.PreparationRow) {
+        cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
+        cell.textLabel?.adjustsFontForContentSizeCategory = true
+        cell.textLabel?.text = row.package.name
+        cell.imageView?.image = row.package.defaultIcon
+        cell.imageView?.layer.cornerRadius = 8
+        cell.imageView?.clipsToBounds = true
+        cell.detailTextLabel?.font = .preferredFont(forTextStyle: .footnote)
+        cell.detailTextLabel?.adjustsFontForContentSizeCategory = true
+        cell.detailTextLabel?.numberOfLines = 0
+        var text = String(localizationKey: row.stage)
+        if let fraction = row.progress { text += " · " + NumberFormatter.localizedString(from: NSNumber(value: fraction), number: .percent) }
+        if let error = row.diagnostic { text += " · " + String(error.prefix(while: { !$0.isNewline }).prefix(160)) }
+        cell.detailTextLabel?.text = text
+        cell.detailTextLabel?.textColor = row.diagnostic == nil ? cell.tintColor : Dusk.errorColor
+        cell.accessoryType = row.stage == "Queue_Prepared" ? .checkmark : .disclosureIndicator
+        cell.editingAccessoryType = cell.accessoryType
+        cell.accessibilityLabel = row.package.name + ", " + text
+    }
+
+    private func presentDiagnostic(_ log: String) {
+        let alert = UIAlertController(title: String(localizationKey: "Show_Install_Details"), message: log, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Conversion_CopyLog"), style: .default) { _ in UIPasteboard.general.string = log })
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Close"), style: .cancel))
+        present(alert, animated: true)
+    }
+
+    private func updateBatchHeader() {
+        guard let table = tableView else { return }
+        guard !preparationRows.isEmpty || mixedBatch else {
+            if table.tableHeaderView === batchHeader { table.tableHeaderView = nil }
+            return
+        }
+        let active = preparationRows.first { $0.diagnostic != nil } ?? preparationRows.first { $0.stage != "Queue_Prepared" }
+        let phase: QueuePhaseHeader.Step
+        let stage: String
+        var failed = false
+        var completed = Set<QueuePhaseHeader.Step>()
+        let ordinaryDownloads = (installations + upgrades + installdeps).filter { $0.package.local_deb == nil }
+        let outstanding = ordinaryDownloads.filter { DownloadManager.shared.queuedDownload(package: $0.package.package)?.success != true }
+        if isFinishedInstalling {
+            phase = hasErrored ? .install : .finish
+            failed = hasErrored
+            stage = failed ? "Queue_InstallFailed" : "Queue_Completed"
+            completed = failed ? [.prepare, .download, .convert] : Set(QueuePhaseHeader.Step.allCases)
+        } else if isInstalling {
+            phase = .install
+            stage = "Queue_Installing"
+            completed = [.prepare, .download, .convert]
+        } else {
+            if let row = active {
+                stage = row.stage
+                failed = row.diagnostic != nil
+                switch stage {
+                case "Conversion_Downloading", "Conversion_DownloadFailed": phase = .download
+                case "Queue_WaitingConversion", "Conversion_ImportFailed", "Conversion_Unavailable": phase = .prepare
+                default: phase = .convert
+                }
+            } else if isDownloading {
+                failed = outstanding.contains { DownloadManager.shared.queuedDownload(package: $0.package.package)?.failureReason != nil }
+                phase = outstanding.isEmpty ? .prepare : .download
+                stage = outstanding.isEmpty ? "Queue_Prepared" : (failed ? "Conversion_DownloadFailed" : "Conversion_Downloading")
+            } else {
+                phase = .prepare
+                stage = "Queue_Prepared"
+            }
+            if phase != .prepare { completed.insert(.prepare) }
+            // Downloads and conversions interleave across packages. A later active stage
+            // alone cannot tell us that every archive in the batch has been downloaded.
+            if phase != .download && (phase != .prepare || active == nil) && outstanding.isEmpty &&
+                !preparationRows.contains(where: { $0.needsDownload }) { completed.insert(.download) }
+            if active == nil { completed.insert(.convert) }
+        }
+        let count = preparationRows.count
+        let position = active.flatMap { row in preparationRows.firstIndex { $0.package === row.package } }
+        let oldSize = batchHeader.bounds.size
+        batchHeader.display(title: String(localizationKey: stage), current: phase, completed: completed, failed: failed,
+                            count: phase == .convert ? position.map { "\($0 + 1) / \(count)" } ?? "" : "",
+                            width: table.bounds.width, running: isDownloading || isInstalling)
+        if table.tableHeaderView !== batchHeader || oldSize != batchHeader.bounds.size {
+            table.tableHeaderView = batchHeader
+        }
+    }
+
     private func checkReady() {
         let manager = DownloadManager.shared
-        if manager.operationCount() > 0 && manager.verifyComplete() && manager.queueRunning && manager.vars.errors.isEmpty {
+        if !isInstalling, preparationAttempt == nil, manager.queueRunning,
+           let approved = approvedInstallPlan, manager.currentPlan() != approved {
+            cancelDownload(nil)
+            return
+        }
+        if preparationAttempt == nil && manager.operationCount() > 0 && manager.verifyComplete() && manager.queueRunning && manager.vars.errors.isEmpty {
             isDownloading = false
             cancelDownload?.isHidden = true
             FRUIView.animate(withDuration: 0.25) {
@@ -299,6 +438,7 @@ class DownloadsTableViewController: SileoViewController {
             }
         }
         
+        if mixedBatch && (download.success || download.failureReason != nil) { updateBatchHeader() }
         self.checkReady()
     }
     
@@ -312,6 +452,9 @@ class DownloadsTableViewController: SileoViewController {
             return //UIKit bug: https://stackoverflow.com/questions/37916952/ios-why-does-hidden-button-still-receive-tap-events/37918283#37918283
         }
         
+        preparationAttempt = nil
+        approvedInstallPlan = nil
+        DownloadManager.shared.cancelPreparation()
         isInstalling = false
         isDownloading = false
         isFinishedInstalling = false
@@ -331,6 +474,11 @@ class DownloadsTableViewController: SileoViewController {
     
     @IBAction private func cancelQueued(_ sender: Any?) {
         NSLog("SileoLog: cancelQueued")
+        mixedBatch = false
+        batchDiagnostics = ""
+        preparationAttempt = nil
+        approvedInstallPlan = nil
+        DownloadManager.shared.cancelPreparation()
         isInstalling = false
         isDownloading = false
         isFinishedInstalling = false
@@ -355,8 +503,10 @@ class DownloadsTableViewController: SileoViewController {
     
     @IBAction public func confirmQueued(_ sender: Any?) {
         NSLog("SileoLog: confirmQueued(\(sender))")
+        guard !DownloadManager.shared.queueRunning else { return }
         if sender != nil {
             let actions = uninstallations + uninstalldeps
+            let shown = displayedPlan
             let essentialPackages = actions.map { $0.package }.filter { DownloadManager.shared.isEssential($0) }
             if essentialPackages.isEmpty {
                 return confirmQueued(nil)
@@ -370,12 +520,15 @@ class DownloadsTableViewController: SileoViewController {
                 alert.dismiss(animated: true)
             }))
             alert.addAction(UIAlertAction(title: String(localizationKey: "Dangerous_Repo.Last_Chance.Continue"), style: .destructive, handler: { _ in
+                guard self.displayedPlan == shown else { self.reloadData(); return }
                 self.confirmQueued(nil)
             }))
             self.present(alert, animated: true, completion: nil)
             return
         }
         
+        let shown = displayedPlan
+        guard shown == DownloadManager.shared.currentPlan() else { reloadData(); return }
         isDownloading = true
         
         DownloadManager.shared.aptRunning = false
@@ -384,12 +537,45 @@ class DownloadsTableViewController: SileoViewController {
         DownloadManager.shared.currentDownloads = 0
         NotificationCenter.default.post(name: DownloadManager.lockStateChangeNotification, object: nil)
         
-        NSLog("SileoLog: startMoreDownloads (confirmQueued)")
-        DownloadManager.shared.startDownloads()
+        let manager = DownloadManager.shared
+        if !preparationRows.isEmpty {
+            mixedBatch = true
+            let attempt = UUID()
+            preparationAttempt = attempt
+            manager.prepareConfirmedBatch(shown) { [weak self] plan, log in
+                guard let self = self, self.preparationAttempt == attempt else { return }
+                if !log.isEmpty {
+                    if !self.batchDiagnostics.isEmpty { self.batchDiagnostics += "\n" }
+                    self.batchDiagnostics += log
+                }
+                if plan == nil || manager.currentPlan() != plan {
+                    self.preparationAttempt = nil
+                    manager.queueRunning = false
+                    self.isDownloading = false
+                    self.tableView?.setEditing(true, animated: true)
+                    NotificationCenter.default.post(name: DownloadManager.lockStateChangeNotification, object: nil)
+                    self.reloadData()
+                    if UserDefaults.standard.bool(forKey: "AlwaysShowLog"), !log.isEmpty {
+                        self.presentDiagnostic(self.batchDiagnostics)
+                    }
+                } else {
+                    // Refresh cached table operations before checkReady may dispatch to APT.
+                    self.reloadData()
+                    self.approvedInstallPlan = plan
+                    self.preparationAttempt = nil
+                    manager.startDownloads()
+                    self.checkReady()
+                }
+                TabBarController.singleton?.updatePopup()
+            }
+        } else {
+            approvedInstallPlan = mixedBatch ? shown : nil
+            manager.startDownloads()
+        }
         TabBarController.singleton?.updatePopup()
         self.reloadData()
         self.checkReady()
-        
+
         tableView?.setEditing(false, animated: true)
         for cell in tableView?.visibleCells ?? [] {
             if let cell = cell as? DownloadsTableViewCell {
@@ -409,13 +595,14 @@ class DownloadsTableViewController: SileoViewController {
             return
         }
         isInstalling = true
+        updateBatchHeader()
         var earlyBreak = false
         if UIApplication.shared.applicationState == .background || UIApplication.shared.applicationState == .inactive, let completion = backgroundCallback {
             earlyBreak = true
             completion()
         }
         
-        detailsAttributedString = NSMutableAttributedString(string: "")
+        detailsAttributedString = NSMutableAttributedString(string: batchDiagnostics.isEmpty ? "" : batchDiagnostics + "\n")
         let installs = installations + upgrades + installdeps
         if UserDefaults.standard.bool(forKey: "CanisterIngest", fallback: false) {
             CanisterResolver.shared.ingest(packages: installs.map { $0.package })
@@ -464,6 +651,9 @@ class DownloadsTableViewController: SileoViewController {
     }
     
     private func queueCompleted() {
+        approvedInstallPlan = nil
+        mixedBatch = false
+        batchDiagnostics = ""
         isInstalling = false
         isFinishedInstalling = false
         returnButtonAction = .back
@@ -599,7 +789,9 @@ class DownloadsTableViewController: SileoViewController {
                 
                 self.detailsTextView?.attributedText = self.transform(attributedString: detailsAttributedString)
                 
-                self.detailsTextView?.scrollRangeToVisible(NSRange(location: detailsAttributedString.string.count - 1, length: 1))
+                if detailsAttributedString.length > 0 {
+                    self.detailsTextView?.scrollRangeToVisible(NSRange(location: detailsAttributedString.length - 1, length: 1))
+                }
             }
         }, completionCallback: { status, finish, refresh in
             NSLog("SileoLog: apt completionCallback \(status) \(finish) \(refresh)")
@@ -618,6 +810,7 @@ class DownloadsTableViewController: SileoViewController {
                 _ = self.actions.map { $0.progressCounter = 7 }
                 self.tableView?.reloadData()
                 
+                if self.mixedBatch { self.hasErrored = status != 0 }
                 self.returnButtonAction = finish
                 self.refreshSileo = refresh
                 self.updateCompleteButton()
@@ -626,15 +819,19 @@ class DownloadsTableViewController: SileoViewController {
                 self.completeLaterButton?.alpha = shouldShow(finish) ? 1 : 0
                 
                 self.isFinishedInstalling = true
+                self.updateBatchHeader()
+                self.tableView?.reloadData()
                 self.reloadControlsOnly()
                 
                 TabBarController.singleton?.updatePopup()
                 
-                if UserDefaults.standard.bool(forKey: "AlwaysShowLog") || self.hasErrored {
-                    self.showDetails(nil)
+                if UserDefaults.standard.bool(forKey: "AlwaysShowLog") || (!self.mixedBatch && self.hasErrored) {
+                    if self.hasErrored && self.mixedBatch {
+                        self.presentDiagnostic(self.detailsAttributedString?.string ?? self.batchDiagnostics)
+                    } else { self.showDetails(nil) }
                 }
                 else
-                if (UserDefaults.standard.bool(forKey: "AutoComplete") && !self.hasErrored) // || !(TabBarController.singleton?.popupIsPresented ?? false)
+                if (UserDefaults.standard.bool(forKey: "AutoComplete") && !self.hasErrored && !self.mixedBatch) // || !(TabBarController.singleton?.popupIsPresented ?? false)
                 {
                     self.completeButtonTapped(nil)
                 }
@@ -661,8 +858,13 @@ class DownloadsTableViewController: SileoViewController {
             completeButton?.setTitle(String(localizationKey: "After_Install_Respring"), for: .normal)
             completeLaterButton?.setTitle(String(localizationKey: "After_Install_Respring_Later"), for: .normal)
         case .reboot, .usreboot:
-            completeButton?.setTitle(String(localizationKey: "After_Install_Reboot"), for: .normal)
-            completeLaterButton?.setTitle(String(localizationKey: "After_Install_Reboot_Later"), for: .normal)
+            if mixedBatch {
+                completeButton?.setTitle(String(localizationKey: "Queue_UserspaceNow"), for: .normal)
+                completeLaterButton?.setTitle(String(localizationKey: "Queue_UserspaceLater"), for: .normal)
+            } else {
+                completeButton?.setTitle(String(localizationKey: "After_Install_Reboot"), for: .normal)
+                completeLaterButton?.setTitle(String(localizationKey: "After_Install_Reboot_Later"), for: .normal)
+            }
         }
         
         if refreshSileo {
@@ -672,6 +874,10 @@ class DownloadsTableViewController: SileoViewController {
     }
     
     @IBAction private func showDetails(_ sender: Any?) {
+        if mixedBatch && isFinishedInstalling && hasErrored, sender != nil {
+            presentDiagnostic(detailsAttributedString?.string ?? batchDiagnostics)
+            return
+        }
         guard let detailsView = self.detailsView else {
             return
         }
@@ -711,7 +917,9 @@ extension DownloadsTableViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if mixedBatch && isFinishedInstalling { return 0 }
         switch section {
+        case 4: return preparationRows.count
         case 0:
             return installations.count + installdeps.count
         case 1:
@@ -730,6 +938,7 @@ extension DownloadsTableViewController: UITableViewDataSource {
             return nil
         }
         switch section {
+        case 4: return String(localizationKey: "Queue_ConversionHeading")
         case 0:
             return String(localizationKey: "Queued_Install_Heading")
         case 1:
@@ -789,10 +998,17 @@ extension DownloadsTableViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        58
+        indexPath.section == 4 ? UITableView.automaticDimension : 58
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.section == 4 {
+            let row = preparationRows[indexPath.row]
+            let cell = tableView.dequeueReusableCell(withIdentifier: "PendingConversion") ??
+                UITableViewCell(style: .subtitle, reuseIdentifier: "PendingConversion")
+            configurePreparationCell(cell, row: row)
+            return cell
+        }
         let cellIdentifier = "DownloadsTableViewCell"
         // swiftlint:disable force_cast
         let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath) as! DownloadsTableViewCell
@@ -845,6 +1061,7 @@ extension DownloadsTableViewController: UITableViewDataSource {
 
 extension DownloadsTableViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        if indexPath.section == 4 { return !isInstalling && !isDownloading }
         if indexPath.section == 3 || isInstalling || isDownloading {
             return false
         }
@@ -867,6 +1084,11 @@ extension DownloadsTableViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
+            if indexPath.section == 4 {
+                DownloadManager.shared.remove(package: preparationRows[indexPath.row].package.package)
+                DownloadManager.shared.reloadData(recheckPackages: true)
+                return
+            }
             var queue: DownloadManagerQueue = .none
             var array: [DownloadPackage] = []
             switch indexPath.section {
@@ -899,6 +1121,22 @@ extension DownloadsTableViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        guard indexPath.section == 4, !isDownloading else { return }
+        let row = preparationRows[indexPath.row]
+        let menu = UIAlertController(title: row.package.name, message: String(localizationKey: row.stage), preferredStyle: .alert)
+        if row.diagnostic != nil {
+            menu.addAction(UIAlertAction(title: String(localizationKey: "Conversion_Retry"), style: .default) { _ in self.confirmQueued(self.confirmButton) })
+            let log = batchDiagnostics
+            menu.addAction(UIAlertAction(title: String(localizationKey: "Show_Install_Details"), style: .default) { _ in self.presentDiagnostic(log) })
+            menu.addAction(UIAlertAction(title: String(localizationKey: "Conversion_CopyLog"), style: .default) { _ in UIPasteboard.general.string = log })
+        }
+        for mode in DownloadManager.shared.availableConversionModes(for: row.package) {
+            menu.addAction(UIAlertAction(title: String(localizationKey: mode.label), style: .default) { _ in
+                DownloadManager.shared.setPreparationMode(mode, for: row.package)
+            })
+        }
+        menu.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel))
+        present(menu, animated: true)
     }
 }
 

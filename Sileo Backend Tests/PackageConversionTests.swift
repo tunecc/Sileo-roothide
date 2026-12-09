@@ -1,4 +1,5 @@
 import XCTest
+import Network
 @testable import Sileo
 
 final class PackageConversionTests: XCTestCase {
@@ -33,6 +34,172 @@ final class PackageConversionTests: XCTestCase {
         try second.remove()
     }
 
+    func testPendingConversionsDeduplicateAndBlockTheInstallBarrier() {
+        let manager = DownloadManager()
+        let first = Package(package: "fixture.one", version: "1.0")
+        let second = Package(package: "fixture.two", version: "1.0")
+        first.architecture = DPKGArchitecture.Architecture.rootful.rawValue
+        second.architecture = first.architecture
+        let queued = expectation(description: "All selections observed")
+        queued.expectedFulfillmentCount = 3
+        for package in [first, first, second] {
+            manager.enqueueConversion(package) { queued.fulfill() }
+        }
+        wait(for: [queued], timeout: 5)
+        XCTAssertEqual(manager.operationCount(), 2)
+        XCTAssertEqual(manager.preparationRows.map { $0.stage }, ["Queue_WaitingConversion", "Queue_WaitingConversion"])
+        XCTAssertTrue(manager.vars.installations.isEmpty)
+        XCTAssertFalse(manager.verifyComplete())
+        manager.remove(package: first.package)
+        XCTAssertEqual(manager.preparationRows.map { $0.package.package }, [second.package])
+        XCTAssertEqual(manager.find(package: first), .none)
+    }
+
+    func testBatchRetryKeepsReadyOutputAndOwnedImportedInputs() throws {
+        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: parent) }
+        var calls = [String]()
+        let manager = DownloadManager { workspace, package, _, log, verify in
+            calls.append(package.package)
+            log("fixture converter " + package.package)
+            if calls.count == 2 { throw CocoaError(.fileWriteUnknown) }
+            try FileManager.default.copyItem(at: workspace.input, to: workspace.output)
+            verify()
+            let converted = Package(package: package.package, version: package.version)
+            converted.architecture = DPKGArchitecture.Architecture.roothide.rawValue
+            converted.convertedSHA256 = workspace.output.hash(ofType: .sha256)
+            return converted
+        }
+        let queued = expectation(description: "both imported and queued")
+        queued.expectedFulfillmentCount = 2
+        for id in ["fixture.one", "fixture.two"] {
+            let file = parent.appendingPathComponent(id + ".deb")
+            try Data(id.utf8).write(to: file)
+            let package = Package(package: id, version: "1")
+            package.local_deb = file.path
+            package.architecture = DPKGArchitecture.Architecture.rootful.rawValue
+            manager.enqueueConversion(package) {
+                try? FileManager.default.removeItem(at: file)
+                queued.fulfill()
+            }
+        }
+        wait(for: [queued], timeout: 5)
+        manager.queueRunning = true
+        let failed = expectation(description: "failed attempt holds batch")
+        manager.prepareConfirmedBatch(manager.currentPlan()) { plan, log in
+            XCTAssertNil(plan)
+            XCTAssertTrue(log.contains("fixture converter fixture.two"))
+            XCTAssertEqual(manager.preparationRows.map { $0.stage }, ["Queue_Prepared", "Queue_ConversionFailed"])
+            XCTAssertTrue(manager.vars.installations.isEmpty)
+            failed.fulfill()
+        }
+        wait(for: [failed], timeout: 5)
+        let retry = expectation(description: "only failed item retried")
+        manager.prepareConfirmedBatch(manager.currentPlan()) { plan, log in
+            XCTAssertFalse(log.contains("fixture converter fixture.one"))
+            XCTAssertTrue(log.contains("fixture converter fixture.two"))
+            XCTAssertNotNil(plan)
+            XCTAssertEqual(calls, ["fixture.one", "fixture.two", "fixture.two"])
+            XCTAssertEqual(manager.vars.installations.count, 2)
+            XCTAssertEqual(manager.preparationCount, 0)
+            XCTAssertFalse(manager.verifyComplete(), "APT still requires normal archive verification")
+            retry.fulfill()
+        }
+        wait(for: [retry], timeout: 5)
+        manager.removeAllItems()
+    }
+
+    func testNativeLocalArchiveIdentitySurvivesStagingButChangesOnReimport() {
+        func selection(_ package: Package) -> DownloadManager.Plan {
+            DownloadManager.Plan(installs: [DownloadPackage(package: package)], upgrades: [], removals: [], pending: [])
+        }
+        let original = Package(package: "fixture.native", version: "1")
+        original.local_deb = "/imports/fixture.deb"
+        let approved = selection(original)
+        original.local_deb = "/apt/cache/fixture_1.deb"
+        XCTAssertEqual(approved, selection(original))
+        let replacement = Package(package: original.package, version: original.version)
+        replacement.local_deb = "/imports/fixture.deb"
+        XCTAssertNotEqual(approved, selection(replacement))
+    }
+
+    func testOrdinaryQueueWaitsForVerifiedDownload() {
+        let manager = DownloadManager()
+        let package = Package(package: "fixture.native", version: "1")
+        manager.vars.installations.insert(DownloadPackage(package: package))
+        let download = Download(package: package, session: 1)
+        manager.vars.queuedDownloads[package.package] = download
+        XCTAssertEqual(manager.preparationCount, 0)
+        XCTAssertFalse(manager.verifyComplete())
+        download.success = true
+        XCTAssertTrue(manager.verifyComplete())
+    }
+
+    func testHTTP404StopsPreparationAndIncludesStatusInDiagnostic() throws {
+        let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
+        let queue = DispatchQueue(label: "test.loopback.404")
+        let params = NWParameters.tcp
+        params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        let listener = try NWListener(using: params)
+        defer { listener.cancel() }
+        let listening = expectation(description: "Loopback HTTP fixture is ready")
+        listener.stateUpdateHandler = { if case .ready = $0 { listening.fulfill() } }
+        listener.newConnectionHandler = { connection in
+            connection.start(queue: queue)
+            connection.receive(minimumIncompleteLength: 1, maximumLength: 8192) { _, _, _, _ in
+                let reply = Data("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".utf8)
+                connection.send(content: reply, completion: .contentProcessed { _ in connection.cancel() })
+            }
+        }
+        listener.start(queue: queue)
+        wait(for: [listening], timeout: 5)
+        let port = try XCTUnwrap(listener.port)
+        let manager = DownloadManager { _, _, _, _, _ in
+            XCTFail("A missing archive must never be converted")
+            throw CocoaError(.fileNoSuchFile)
+        }
+        let package = Package(package: "fixture.missing", version: "1")
+        package.sourceFile = repo.rawEntry
+        package.architecture = DPKGArchitecture.Architecture.rootful.rawValue
+        package.filename = "http://127.0.0.1:\(port.rawValue)/missing.deb"
+        let queued = expectation(description: "selected")
+        manager.enqueueConversion(package) { queued.fulfill() }
+        wait(for: [queued], timeout: 5)
+        manager.queueRunning = true
+        let failed = expectation(description: "404 reaches queue")
+        manager.prepareConfirmedBatch(manager.currentPlan()) { plan, log in
+            XCTAssertNil(plan)
+            XCTAssertTrue(log.contains("404"), log)
+            XCTAssertEqual(manager.preparationRows.first?.stage, "Conversion_DownloadFailed")
+            XCTAssertFalse(manager.verifyComplete())
+            failed.fulfill()
+        }
+        wait(for: [failed], timeout: 10)
+    }
+
+    func testEditedSelectionCannotUsePreviousConfirmation() {
+        let manager = DownloadManager { _, _, _, _, _ in
+            XCTFail("An edited selection must never start conversion")
+            throw CocoaError(.userCancelled)
+        }
+        let p = Package(package: "fixture.changed", version: "1")
+        p.architecture = DPKGArchitecture.Architecture.rootful.rawValue
+        let added = expectation(description: "pending selection")
+        manager.enqueueConversion(p) { added.fulfill() }
+        wait(for: [added], timeout: 5)
+        let shown = manager.currentPlan()
+        manager.remove(package: p.package)
+        manager.queueRunning = true
+        let stopped = expectation(description: "completion even when the last item disappeared")
+        manager.prepareConfirmedBatch(shown) { plan, _ in
+            XCTAssertNil(plan)
+            XCTAssertTrue(manager.vars.installations.isEmpty)
+            stopped.fulfill()
+        }
+        wait(for: [stopped], timeout: 5)
+    }
+
     func testFailedImportCleansUpJobDirectory() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
@@ -47,27 +214,70 @@ import UIKit
 
 extension PackageConversionTests {
     @MainActor
-    func testConversionCardReplacesRetryActionsWithCurrentStage() {
-        let host = UIView(frame: CGRect(x: 0, y: 0, width: 390, height: 700))
-        let package = Package(package: "test.conversion", version: "1.0")
-        let card = ConversionStatusCard(package: package, host: host)
-        let log = String(repeating: "preparing package\n", count: 200) + "signing failed"
-        card.displayFailure(stage: "Conversion failed", detail: log)
-        let details = card.arrangedSubviews.compactMap { $0 as? UITextView }.first
-        XCTAssertEqual(details?.text, log)
-        XCTAssertEqual(details?.isHidden, false)
-        card.display("Retry available", working: false)
-        XCTAssertEqual(details?.isHidden, true)
-        var retries = 0
-        card.action("Retry") { retries += 1 }
-        let actions = card.arrangedSubviews.last as? UIStackView
-        (actions?.arrangedSubviews.first as? UIButton)?.sendActions(for: .touchUpInside)
-        XCTAssertEqual(retries, 1)
-        card.display("Checking converted package…", working: true)
-        XCTAssertTrue(actions?.arrangedSubviews.isEmpty == true)
-        host.layoutIfNeeded()
-        XCTAssertGreaterThan(card.bounds.height, 0)
-        XCTAssertGreaterThan(card.bounds.width, 0)
+    func testQueueActivityStartsWhenHeaderEntersWindowAndStopsOnFailure() throws {
+        guard !UIAccessibility.isReduceMotionEnabled else { throw XCTSkip("Motion disabled") }
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 200))
+        window.rootViewController = UIViewController()
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let header = QueuePhaseHeader()
+        func movingArcs(_ layer: CALayer) -> Int {
+            let moving = layer is CAShapeLayer && !(layer.animationKeys() ?? []).isEmpty
+            return (moving ? 1 : 0) + (layer.sublayers ?? []).map(movingArcs).reduce(0, +)
+        }
+        header.display(title: "Downloading", current: .download, completed: [.prepare], failed: false, count: "", width: 390)
+        window.rootViewController?.view.addSubview(header)
+        XCTAssertEqual(movingArcs(header.layer), 1)
+        header.display(title: "Failed", current: .download, completed: [.prepare], failed: true, count: "", width: 390)
+        XCTAssertEqual(movingArcs(header.layer), 0)
+    }
+
+    @MainActor
+    func testQueueHeaderUsesReadableStatusAndAdaptsToWidth() {
+        let header = QueuePhaseHeader()
+        header.display(title: "Converting", current: .convert, completed: [.prepare], failed: false, count: "2 / 3", width: 320)
+        let names = QueuePhaseHeader.Step.allCases.map { $0.name }
+        func descendants(_ view: UIView) -> [UIView] {
+            view.subviews + view.subviews.flatMap(descendants)
+        }
+        let captions = descendants(header).compactMap { ($0 as? UILabel)?.text }
+        XCTAssertEqual(captions.filter { names.contains($0) }, names)
+        XCTAssertTrue(header.accessibilityValue?.contains(QueuePhaseHeader.Step.download.name + ", " + String(localizationKey: "Queue_StepPending")) == true)
+        XCTAssertEqual(header.accessibilityLabel, "Converting, 2 / 3")
+        XCTAssertGreaterThan(header.bounds.height, 44)
+        header.display(title: "Install failed", current: .install, completed: [.prepare, .download, .convert], failed: true, count: "", width: 320)
+        XCTAssertTrue(header.accessibilityValue?.contains(QueuePhaseHeader.Step.install.name + ", " + String(localizationKey: "Queue_StepFailed")) == true)
+        XCTAssertTrue(header.accessibilityValue?.contains(QueuePhaseHeader.Step.finish.name + ", " + String(localizationKey: "Queue_StepPending")) == true)
+        header.display(title: "Installed", current: .finish, completed: Set(QueuePhaseHeader.Step.allCases), failed: false, count: "", width: 390)
+        XCTAssertEqual(header.accessibilityLabel, "Installed")
+        XCTAssertEqual(header.bounds.width, 390)
+        if #available(iOS 13, *) {
+            for style in [UIUserInterfaceStyle.light, .dark] {
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 160))
+                let controller = UIViewController()
+                window.overrideUserInterfaceStyle = style
+                window.rootViewController = controller
+                window.isHidden = false
+                defer { window.isHidden = true }
+                let header = QueuePhaseHeader()
+                controller.view.addSubview(header)
+                window.layoutIfNeeded()
+                XCTAssertEqual(header.traitCollection.userInterfaceStyle, style)
+                header.display(title: String(localizationKey: "Conversion_Working"), current: .convert, completed: [.prepare, .download], failed: false, count: "1 / 2", width: 320)
+                header.backgroundColor = .systemBackground
+                header.setNeedsLayout()
+                header.layoutIfNeeded()
+                let image = UIGraphicsImageRenderer(bounds: header.bounds).image { ctx in
+                    header.traitCollection.performAsCurrent {
+                        header.layer.render(in: ctx.cgContext)
+                    }
+                }
+                let attachment = XCTAttachment(image: image)
+                attachment.name = style == .dark ? "queue-header-dark" : "queue-header-light"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
     }
 }
 #endif
