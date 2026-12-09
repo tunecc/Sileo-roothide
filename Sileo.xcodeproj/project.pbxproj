@@ -413,6 +413,7 @@
 		372E378E78D44AF1AB87D71E /* PackageConversionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B1E8C1B83D47199796198B /* PackageConversionTests.swift */; };
 		E58C0E6415B041D59FE567E8 /* PackageArchiveExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2A974F5B9E4F8380A348B0 /* PackageArchiveExportTests.swift */; };
 		83801E87D6F4408CADFCB2F2 /* InstalledFileManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF82CB6F040A4359949D4BF2 /* InstalledFileManagerTests.swift */; };
+		5723FE88E7C547599785381F /* PackageContentsTreeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A6890DB30C47EA9A96E27F /* PackageContentsTreeTests.swift */; };
 		A84F000729CC86DE00A4C907 /* UpdateBlockManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84F000629CC86DE00A4C906 /* UpdateBlockManagerTests.swift */; };
 		E13488ED29CC877000B0A8D5 /* ThemesSectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370531DF282059BB00B67743 /* ThemesSectionViewController.swift */; };
 		E13488F329CC923F00B0A8D5 /* PackageProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13488F229CC923F00B0A8D5 /* PackageProtocol.swift */; };
@@ -1372,6 +1373,7 @@
 		04B1E8C1B83D47199796198B /* PackageConversionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageConversionTests.swift; sourceTree = "<group>"; };
 		BA2A974F5B9E4F8380A348B0 /* PackageArchiveExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageArchiveExportTests.swift; sourceTree = "<group>"; };
 		CF82CB6F040A4359949D4BF2 /* InstalledFileManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledFileManagerTests.swift; sourceTree = "<group>"; };
+		13A6890DB30C47EA9A96E27F /* PackageContentsTreeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageContentsTreeTests.swift; sourceTree = "<group>"; };
 		A84F000629CC86DE00A4C906 /* UpdateBlockManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateBlockManagerTests.swift; sourceTree = "<group>"; };
 		E13488F229CC923F00B0A8D5 /* PackageProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageProtocol.swift; sourceTree = "<group>"; };
 		E13BD7752645E1AA006A5EF2 /* Nightly~ipad@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Nightly~ipad@2x.png"; sourceTree = "<group>"; };
@@ -2187,6 +2189,7 @@
 				04B1E8C1B83D47199796198B /* PackageConversionTests.swift */,
 				BA2A974F5B9E4F8380A348B0 /* PackageArchiveExportTests.swift */,
 				CF82CB6F040A4359949D4BF2 /* InstalledFileManagerTests.swift */,
+				13A6890DB30C47EA9A96E27F /* PackageContentsTreeTests.swift */,
 				A84F000629CC86DE00A4C906 /* UpdateBlockManagerTests.swift */,
 			);
 			path = "Sileo Backend Tests";
@@ -4280,6 +4283,7 @@
 				372E378E78D44AF1AB87D71E /* PackageConversionTests.swift in Sources */,
 				E58C0E6415B041D59FE567E8 /* PackageArchiveExportTests.swift in Sources */,
 				83801E87D6F4408CADFCB2F2 /* InstalledFileManagerTests.swift in Sources */,
+				5723FE88E7C547599785381F /* PackageContentsTreeTests.swift in Sources */,
 				A84F000729CC86DE00A4C907 /* UpdateBlockManagerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

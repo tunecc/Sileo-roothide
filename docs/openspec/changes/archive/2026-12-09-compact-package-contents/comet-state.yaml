@@ -1,0 +1,1938 @@
+# comet-execution: managed-run
+change_id: bf25ccf5-1a5b-4fa7-8c10-7566d989846d
+workflow: tweak
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: a1288a0324fc54cc74989d79e29471ba8c959588
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: d8203138f4d6c8e8c62d64a52e0fa94f4c15e61e2a7ad884a9fb7403297b5364
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: compact-package-contents
+    revision: 1
+    workflow:
+      id: comet-classic-tweak
+      version: "2"
+      hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+    definitionHashes:
+      '["comet-classic-tweak","2"]': d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+    initialStateHash: e06a8eb253e20cfd5cecebf0349757b19d8c10a6ab730bbe987182fbeb3395be
+    input:
+      change: compact-package-contents
+      changeDir: docs/openspec/changes/compact-package-contents
+      workspaceBaseline:
+        ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: a1288a0324fc54cc74989d79e29471ba8c959588
+      boundBranch: main
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 9
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: tweak
+    status: running
+    sequence: 18
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-18c92829cc2ab2c01eb031723cefb9c49e18f4eff17ddd3abc607bce775c564b
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:1
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs: {}
+        inputHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+        outcome:
+          actionId: compact-package-contents:1
+          attempt: 1
+          claimToken: portable-18c92829cc2ab2c01eb031723cefb9c49e18f4eff17ddd3abc607bce775c564b
+          inputHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+          outcomeId: 1d62a2a6-b638-4dc1-aa35-a36b65b343de
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/compact-package-contents
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: dcaa3d819c4ed4c6ad45a3c9893fd942f12f87b00f028514f7349e1cc40ba91b
+            outcomeId: 1d62a2a6-b638-4dc1-aa35-a36b65b343de
+        reconciliations: []
+        ref: comet-tweak
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: compact-package-contents
+          token: portable-1622d8bab5f8c333f44312513c423aafd3ab490b4f480191d4e1ed4d8f66ee85
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:3
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+            tweak.open.evidence:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+        inputHash: 1867dcefc0c9bde517649b314777b20e9d7408fe940fb69929d46ba9451aa2fa
+        outcome:
+          actionId: compact-package-contents:3
+          attempt: 1
+          claimToken: portable-1622d8bab5f8c333f44312513c423aafd3ab490b4f480191d4e1ed4d8f66ee85
+          inputHash: 1867dcefc0c9bde517649b314777b20e9d7408fe940fb69929d46ba9451aa2fa
+          outcomeId: c1a7ed75-7bcf-45e6-824d-fd726b9c89a4
+          output:
+            checks:
+              - name: Installed contents and file manager tests
+                note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                  order and branch guides, folding, logical byte sizes,
+                  zero-byte files, empty directories, missing paths, manager
+                  priority and URL encoding.
+                result: passed
+              - name: Light and dark UI
+                note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                  had no size; Example.dylib showed 2.4 MB and Example.plist
+                  showed 386 B.
+                result: passed
+              - name: Repository validation
+                note: The isolated change passed OpenSpec strict validation and git diff
+                  --check.
+                result: passed
+              - name: Release device build
+                note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 99728cd5c3e6907a996b61b0db1753992670cfabc057af34f55beed085945517
+            outcomeId: c1a7ed75-7bcf-45e6-824d-fd726b9c89a4
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-7e43928f7a3dcb6fdb29c0bfa1c8dae14e2549d5f20c8a4cfea65bb758d4fc54
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:4
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+            tweak.open.evidence:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+        inputHash: 97d3f68bfb2db4f9b23e2c3cdb4e9ad0988dcdfe3f385d2a9eb31daac4bb5d82
+        outcome:
+          actionId: compact-package-contents:4
+          attempt: 1
+          claimToken: portable-7e43928f7a3dcb6fdb29c0bfa1c8dae14e2549d5f20c8a4cfea65bb758d4fc54
+          inputHash: 97d3f68bfb2db4f9b23e2c3cdb4e9ad0988dcdfe3f385d2a9eb31daac4bb5d82
+          outcomeId: a3407b72-f801-42d4-b913-c83db01cfc57
+          output:
+            checks:
+              - name: Installed contents and file manager tests
+                note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                  order and branch guides, folding, logical byte sizes,
+                  zero-byte files, empty directories, missing paths, manager
+                  priority and URL encoding.
+                result: passed
+              - name: Light and dark UI
+                note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                  had no size; Example.dylib showed 2.4 MB and Example.plist
+                  showed 386 B.
+                result: passed
+              - name: Repository validation
+                note: The isolated change passed OpenSpec strict validation and git diff
+                  --check.
+                result: passed
+              - name: Release device build
+                note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b4385a0066512d6bf8c8a6a826fe84ae355a9744a4d5ba5f9f2342b91467639e
+            outcomeId: a3407b72-f801-42d4-b913-c83db01cfc57
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        id: compact-package-contents:6
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+            tweak.open.evidence:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+            tweak.verify.report.evidence:
+              contentHash: 97d3f68bfb2db4f9b23e2c3cdb4e9ad0988dcdfe3f385d2a9eb31daac4bb5d82
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: 3a26313b305777e4bf712e82f7c49130fc98e19356798ea5c89b1abfd943cdd6
+        protocolVersion: 1
+        reason: 命令 reopen-verification 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: cancelled
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-561f48c63e4826cb076da400e3e90e76c3f72f6ccc2706d3d98dd50d75603791
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:7
+        input:
+          activation:
+            expectedRevision: 9
+            fromPhase: archive
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs: {}
+        inputHash: 832fe8ce74e1497f9b51ee714de524e50c68248ee3563abcc399e3e926652d68
+        outcome:
+          actionId: compact-package-contents:7
+          attempt: 1
+          claimToken: portable-561f48c63e4826cb076da400e3e90e76c3f72f6ccc2706d3d98dd50d75603791
+          inputHash: 832fe8ce74e1497f9b51ee714de524e50c68248ee3563abcc399e3e926652d68
+          outcomeId: 0e347b68-ad1b-4261-9ff3-403aed06ad8d
+          output:
+            event: verify-fail
+            reason: The user reported insufficient tree-guide contrast on iPhone in both
+              light and dark themes.
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 416fbed4c3aa6b84862818220204b91b2dbe86823de72fcfecc0c8f14541879f
+            outcomeId: 0e347b68-ad1b-4261-9ff3-403aed06ad8d
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: compact-package-contents
+          token: portable-bc7a0ea32538ac5873dc3eedf13fb1b5dfa672ac59821ee6fd4c7157f842906b
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:8
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.verify.run:
+              event: verify-fail
+              reason: The user reported insufficient tree-guide contrast on iPhone in both
+                light and dark themes.
+        inputHash: 35b9d3816c0e7a562ce4fad44e7acaf9651f3c95a0fc6ef4454739f2c4b871d4
+        outcome:
+          actionId: compact-package-contents:8
+          attempt: 1
+          claimToken: portable-bc7a0ea32538ac5873dc3eedf13fb1b5dfa672ac59821ee6fd4c7157f842906b
+          inputHash: 35b9d3816c0e7a562ce4fad44e7acaf9651f3c95a0fc6ef4454739f2c4b871d4
+          outcomeId: f22681ef-f956-488d-b022-8d25b7510f07
+          output:
+            checks:
+              - name: Installed contents and file manager tests
+                note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                  order and branch guides, folding, logical byte sizes,
+                  zero-byte files, empty directories, missing paths, manager
+                  priority and URL encoding.
+                result: passed
+              - name: Light and dark UI
+                note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                  had no size; Example.dylib showed 2.4 MB and Example.plist
+                  showed 386 B.
+                result: passed
+              - name: Repository validation
+                note: The isolated change passed OpenSpec strict validation and git diff
+                  --check.
+                result: passed
+              - name: Release device build
+                note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                result: passed
+              - name: Guide contrast
+                note: Compared matching branch pixels in both simulator appearances. The guides
+                  use 60% label opacity, up from 20%.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 29edcb861c353eb4f3bbd42d017a7ce6a0966ee339749c50dbdb045469aa18e1
+            outcomeId: f22681ef-f956-488d-b022-8d25b7510f07
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-043b062bec43f0e98d16557a6b75345b43225cf2b441534ea0c4e2527d4052bb
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:9
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: build-complete
+            tweak.verify.run:
+              event: verify-fail
+              reason: The user reported insufficient tree-guide contrast on iPhone in both
+                light and dark themes.
+        inputHash: 7fc896d48e456aa6be72f60d77a1583fd2bb844440ece2a41f2698571cf2d71e
+        outcome:
+          actionId: compact-package-contents:9
+          attempt: 1
+          claimToken: portable-043b062bec43f0e98d16557a6b75345b43225cf2b441534ea0c4e2527d4052bb
+          inputHash: 7fc896d48e456aa6be72f60d77a1583fd2bb844440ece2a41f2698571cf2d71e
+          outcomeId: e1980f19-5d3d-4837-babd-c2fcd9f85edd
+          output:
+            checks:
+              - name: Installed contents and file manager tests
+                note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                  order and branch guides, folding, logical byte sizes,
+                  zero-byte files, empty directories, missing paths, manager
+                  priority and URL encoding.
+                result: passed
+              - name: Light and dark UI
+                note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                  had no size; Example.dylib showed 2.4 MB and Example.plist
+                  showed 386 B.
+                result: passed
+              - name: Repository validation
+                note: The isolated change passed OpenSpec strict validation and git diff
+                  --check.
+                result: passed
+              - name: Release device build
+                note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                result: passed
+              - name: Guide contrast
+                note: Compared matching branch pixels in both simulator appearances. The guides
+                  use 60% label opacity, up from 20%.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 874131af657e87e69b6e3a1b7e1132b1c2ac96c540d2994c65d8eee5953dcc40
+            outcomeId: e1980f19-5d3d-4837-babd-c2fcd9f85edd
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        id: compact-package-contents:11
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: build-complete
+            tweak.verify.report.evidence:
+              contentHash: 7fc896d48e456aa6be72f60d77a1583fd2bb844440ece2a41f2698571cf2d71e
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: 2c78cb96e80277bf01be0662d17790f81924c51608ca5804a187f555e3718792
+        protocolVersion: 1
+        reason: 命令 reopen-verification 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: cancelled
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-29a54f748fc7125fa47f89c2af01561ca55780f177dc59ca5f40304ded53ec20
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:12
+        input:
+          activation:
+            expectedRevision: 17
+            fromPhase: archive
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs: {}
+        inputHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+        outcome:
+          actionId: compact-package-contents:12
+          attempt: 1
+          claimToken: portable-29a54f748fc7125fa47f89c2af01561ca55780f177dc59ca5f40304ded53ec20
+          inputHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+          outcomeId: 99ab7d74-47a6-4127-b04e-086632fa7710
+          output:
+            checks:
+              - name: Installed contents and file manager tests
+                note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                  order and branch guides, folding, logical byte sizes,
+                  zero-byte files, empty directories, missing paths, manager
+                  priority and URL encoding.
+                result: passed
+              - name: Light and dark UI
+                note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                  had no size; Example.dylib showed 2.4 MB and Example.plist
+                  showed 386 B.
+                result: passed
+              - name: Repository validation
+                note: The isolated change passed OpenSpec strict validation and git diff
+                  --check.
+                result: passed
+              - name: Release device build
+                note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                result: passed
+              - name: Guide contrast
+                note: Compared matching branch pixels in both simulator appearances. The guides
+                  use 60% label opacity, up from 20%.
+                result: passed
+              - name: Physical iPhone acceptance
+                note: The user accepted the updated tree appearance on Sileo
+                  2.5.1-15+conversion.15 and requested archival.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 31f231e74dad2469dd66b9e5bebdf03742bc49a2fc3e3c6bc7392acda1da87e2
+            outcomeId: 99ab7d74-47a6-4127-b04e-086632fa7710
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-3a1bb594fcabfb884a28f0752e76cc3dc54a3130a0e6ef2033d8a8168b336816
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:14
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.verify.report.evidence:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: 5ffc17502d360ae55951a144aa1fd27c7a3109b7255e741729ae01443e48973e
+        outcome:
+          actionId: compact-package-contents:14
+          attempt: 1
+          claimToken: portable-3a1bb594fcabfb884a28f0752e76cc3dc54a3130a0e6ef2033d8a8168b336816
+          inputHash: 5ffc17502d360ae55951a144aa1fd27c7a3109b7255e741729ae01443e48973e
+          outcomeId: 9c2ac6d8-ad99-4e0d-956e-fa1bc387489f
+          output:
+            summary: Archive the user-accepted compact installed-file tree with sizes and
+              improved branch contrast and commit locally on main.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 44a5e434dd706b92d36107572475c2104ecac2bdcd98e1d2864e51260d7fea73
+            outcomeId: 9c2ac6d8-ad99-4e0d-956e-fa1bc387489f
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-1744489bf90c9cc27dded3386460c6c9b4a28ad644c969a9a81cc4b105b95c61
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:16
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+            tweak.archive.prepare:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+            tweak.verify.report.evidence:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: f4eec4df3d62023140bc02391f5c4e4e6dc0d2b065aed3f793b61ba3e9c85f7f
+        outcome:
+          actionId: compact-package-contents:16
+          attempt: 1
+          claimToken: portable-1744489bf90c9cc27dded3386460c6c9b4a28ad644c969a9a81cc4b105b95c61
+          inputHash: f4eec4df3d62023140bc02391f5c4e4e6dc0d2b065aed3f793b61ba3e9c85f7f
+          outcomeId: 1ea0cc8c-87da-4fa9-ba27-1a594045d293
+          output:
+            baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageContentsTreeTests.swift
+              - Sileo.xcodeproj/project.pbxproj
+              - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+              - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+              - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 03c7ec40313367b23bb199739a54337c34830cbfefedf7444d032c7b7fbe4b0d
+            outcomeId: 1ea0cc8c-87da-4fa9-ba27-1a594045d293
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-6205a13d59348f263cf16ee08d65c7b608d4a2438d7ac296a181397a450b101c
+        executionOrigin:
+          workflow:
+            hash: d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638
+            id: comet-classic-tweak
+            version: "2"
+        id: compact-package-contents:17
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+            tweak.archive.preflight:
+              baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageContentsTreeTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+            tweak.verify.report.evidence:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: 701031d09ae38db44ead4122d546ed7246feaac54df48f57fd7a1f7431b8e2e9
+        outcome:
+          actionId: compact-package-contents:17
+          artifacts: []
+          attempt: 1
+          claimToken: portable-6205a13d59348f263cf16ee08d65c7b608d4a2438d7ac296a181397a450b101c
+          inputHash: 701031d09ae38db44ead4122d546ed7246feaac54df48f57fd7a1f7431b8e2e9
+          outcomeId: 4611de99-17e1-4655-b513-cbe06b0f62af
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-compact-package-contents
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b6836a54d7f325e3f53d92771e31a4bad209d6434dbcc8d13f154d0a702edc89
+            outcomeId: 4611de99-17e1-4655-b513-cbe06b0f62af
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: succeeded
+        stepId: tweak.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: compact-package-contents:18
+        input:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+            tweak.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-compact-package-contents
+            tweak.archive.preflight:
+              baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageContentsTreeTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+            tweak.verify.report.evidence:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        inputHash: b4f4f52ab2a1f2130de905efb51fa92cbf4932484e1dd9e2b570205a7a24057a
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: compact-package-contents
+        status: pending
+        stepId: tweak.archive.deliver
+        type: invoke_skill
+    commands:
+      - id: 50dba28fa44936dccafa0938a98b87b9e51f4bc17e0fee7c5d7c065f353c1eab
+        name: reopen-verification
+        inputHash: 8f0d107919661070f7e9832a3e77f7da5d195f205eca9d7c60e906791cfd588e
+        actionId: compact-package-contents:7
+      - id: eb7070999c6a1146d0f3e75cf17ec74ba59efd3302bb46e0e1c8ee79452b00f4
+        name: reopen-verification
+        inputHash: 33c952165058658b5db23eefd4d9fc6f3f2a34be6b0e07b0f29eca253d45c3aa
+        actionId: compact-package-contents:12
+    actionContexts:
+      compact-package-contents:1:
+        results: {}
+        sequence: 1
+      compact-package-contents:11:
+        results:
+          tweak.build.execute:
+            sequence: 8
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: build-complete
+          tweak.verify.report.evidence:
+            sequence: 10
+            value:
+              contentHash: 7fc896d48e456aa6be72f60d77a1583fd2bb844440ece2a41f2698571cf2d71e
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 9
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 11
+      compact-package-contents:12:
+        results: {}
+        sequence: 12
+      compact-package-contents:14:
+        results:
+          tweak.verify.report.evidence:
+            sequence: 13
+            value:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 14
+      compact-package-contents:16:
+        results:
+          tweak.archive.confirm:
+            sequence: 15
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+          tweak.archive.prepare:
+            sequence: 14
+            value:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+          tweak.verify.report.evidence:
+            sequence: 13
+            value:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 16
+      compact-package-contents:17:
+        results:
+          tweak.archive.confirm:
+            sequence: 15
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+          tweak.archive.preflight:
+            sequence: 16
+            value:
+              baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageContentsTreeTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 14
+            value:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+          tweak.verify.report.evidence:
+            sequence: 13
+            value:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 17
+      compact-package-contents:18:
+        results:
+          tweak.archive.confirm:
+            sequence: 15
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: compact-package-contents
+                  changeDir: docs/openspec/changes/compact-package-contents
+                  workspaceBaseline:
+                    ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive the user-accepted compact installed-file tree with sizes and
+                      improved branch contrast and commit locally on main.
+                    targetBranch: main
+          tweak.archive.execute:
+            sequence: 17
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-compact-package-contents
+          tweak.archive.preflight:
+            sequence: 16
+            value:
+              baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageContentsTreeTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+                - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 14
+            value:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+          tweak.verify.report.evidence:
+            sequence: 13
+            value:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 18
+      compact-package-contents:3:
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+        sequence: 3
+      compact-package-contents:4:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+        sequence: 4
+      compact-package-contents:6:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 97d3f68bfb2db4f9b23e2c3cdb4e9ad0988dcdfe3f385d2a9eb31daac4bb5d82
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        sequence: 6
+      compact-package-contents:7:
+        results: {}
+        sequence: 7
+      compact-package-contents:8:
+        results:
+          tweak.verify.run:
+            sequence: 7
+            value:
+              event: verify-fail
+              reason: The user reported insufficient tree-guide contrast on iPhone in both
+                light and dark themes.
+        sequence: 8
+      compact-package-contents:9:
+        results:
+          tweak.build.execute:
+            sequence: 8
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: build-complete
+          tweak.verify.run:
+            sequence: 7
+            value:
+              event: verify-fail
+              reason: The user reported insufficient tree-guide contrast on iPhone in both
+                light and dark themes.
+        sequence: 9
+    waits:
+      - id: compact-package-contents:15
+        stepId: tweak.archive.confirm
+        sequence: 15
+        status: resolved
+        proposal:
+          input:
+            change: compact-package-contents
+            changeDir: docs/openspec/changes/compact-package-contents
+            workspaceBaseline:
+              ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+          outputs:
+            tweak.archive.prepare:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+        proposalHash: 44c5e045c76dbd319c8a6972dae7e55b33baf258d2eaa9af2f54b4777a664530
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          tweak.archive.prepare:
+            sequence: 14
+            value:
+              summary: Archive the user-accepted compact installed-file tree with sizes and
+                improved branch contrast and commit locally on main.
+              targetBranch: main
+          tweak.verify.report.evidence:
+            sequence: 13
+            value:
+              contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+              ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        decision:
+          id: classic-archive-44c5e045c76dbd319c8a6972dae7e55b33baf258d2eaa9af2f54b4777a664530-local
+          choice: local
+          proposalHash: 44c5e045c76dbd319c8a6972dae7e55b33baf258d2eaa9af2f54b4777a664530
+    evidenceWaits:
+      - id: compact-package-contents:2
+        stepId: tweak.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+        receipt:
+          ref: docs/openspec/changes/compact-package-contents
+          contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+          submissionId: 6e59a76d-9dc1-43de-8db5-88e943c79d0c
+      - id: compact-package-contents:5
+        stepId: tweak.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/compact-package-contents
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+              ref: docs/openspec/changes/compact-package-contents
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          contentHash: 97d3f68bfb2db4f9b23e2c3cdb4e9ad0988dcdfe3f385d2a9eb31daac4bb5d82
+          submissionId: 88aa52c4-f9ce-4aba-a660-a41bcc59ba8b
+      - id: compact-package-contents:10
+        stepId: tweak.verify.report.evidence
+        sequence: 10
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.build.execute:
+            sequence: 8
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: build-complete
+          tweak.verify.run:
+            sequence: 9
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          contentHash: 7fc896d48e456aa6be72f60d77a1583fd2bb844440ece2a41f2698571cf2d71e
+          submissionId: 927d67a5-d4d1-43ff-9985-777c7d65717f
+      - id: compact-package-contents:13
+        stepId: tweak.verify.report.evidence
+        sequence: 13
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.verify.run:
+            sequence: 12
+            value:
+              checks:
+                - name: Installed contents and file manager tests
+                  note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                    order and branch guides, folding, logical byte sizes,
+                    zero-byte files, empty directories, missing paths, manager
+                    priority and URL encoding.
+                  result: passed
+                - name: Light and dark UI
+                  note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                    had no size; Example.dylib showed 2.4 MB and Example.plist
+                    showed 386 B.
+                  result: passed
+                - name: Repository validation
+                  note: The isolated change passed OpenSpec strict validation and git diff
+                    --check.
+                  result: passed
+                - name: Release device build
+                  note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+                  result: passed
+                - name: Guide contrast
+                  note: Compared matching branch pixels in both simulator appearances. The guides
+                    use 60% label opacity, up from 20%.
+                  result: passed
+                - name: Physical iPhone acceptance
+                  note: The user accepted the updated tree appearance on Sileo
+                    2.5.1-15+conversion.15 and requested archival.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+          contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+          submissionId: ae1aea93-b3d3-4567-a426-c4e60d475c0f
+    ready: []
+    joins: {}
+    outputs:
+      tweak.archive.confirm:
+        sequence: 15
+        value:
+          choice: local
+          proposal:
+            input:
+              change: compact-package-contents
+              changeDir: docs/openspec/changes/compact-package-contents
+              workspaceBaseline:
+                ref: 2d6e907a-019f-4202-8f91-16e34ff9cc86
+            outputs:
+              tweak.archive.prepare:
+                summary: Archive the user-accepted compact installed-file tree with sizes and
+                  improved branch contrast and commit locally on main.
+                targetBranch: main
+      tweak.archive.execute:
+        sequence: 17
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-compact-package-contents
+      tweak.archive.preflight:
+        sequence: 16
+        value:
+          baseCommit: a1288a0324fc54cc74989d79e29471ba8c959588
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageContentsTreeTests.swift
+            - Sileo.xcodeproj/project.pbxproj
+            - Sileo/UI/PackageViewController/InstalledContentsViewController/FileNode.swift
+            - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsTableViewCell.swift
+            - Sileo/UI/PackageViewController/InstalledContentsViewController/InstalledContentsViewController.swift
+          targetBranch: main
+          verifiedBranch: main
+      tweak.archive.prepare:
+        sequence: 14
+        value:
+          summary: Archive the user-accepted compact installed-file tree with sizes and
+            improved branch contrast and commit locally on main.
+          targetBranch: main
+      tweak.build.execute:
+        sequence: 8
+        value:
+          checks:
+            - name: Installed contents and file manager tests
+              note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                order and branch guides, folding, logical byte sizes, zero-byte
+                files, empty directories, missing paths, manager priority and
+                URL encoding.
+              result: passed
+            - name: Light and dark UI
+              note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                had no size; Example.dylib showed 2.4 MB and Example.plist
+                showed 386 B.
+              result: passed
+            - name: Repository validation
+              note: The isolated change passed OpenSpec strict validation and git diff
+                --check.
+              result: passed
+            - name: Release device build
+              note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+              result: passed
+            - name: Guide contrast
+              note: Compared matching branch pixels in both simulator appearances. The guides
+                use 60% label opacity, up from 20%.
+              result: passed
+          event: build-complete
+      tweak.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/compact-package-contents
+      tweak.open.evidence:
+        sequence: 2
+        value:
+          contentHash: aa68f8ff029050229e6d6e4c824c0624684552b89077f1689a78c5125697ad5f
+          ref: docs/openspec/changes/compact-package-contents
+      tweak.verify.report.evidence:
+        sequence: 13
+        value:
+          contentHash: 5eaead6b9bc7d1e5c5770e7167047dd8dc67f03a615411b13308366726ce2ea2
+          ref: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+      tweak.verify.run:
+        sequence: 12
+        value:
+          checks:
+            - name: Installed contents and file manager tests
+              note: Five iPhone 16 Pro simulator tests passed. Covered omitted parents, row
+                order and branch guides, folding, logical byte sizes, zero-byte
+                files, empty directories, missing paths, manager priority and
+                URL encoding.
+              result: passed
+            - name: Light and dark UI
+              note: Rendered both Sileo appearances with real fixture files. DynamicLibraries/
+                had no size; Example.dylib showed 2.4 MB and Example.plist
+                showed 386 B.
+              result: passed
+            - name: Repository validation
+              note: The isolated change passed OpenSpec strict validation and git diff
+                --check.
+              result: passed
+            - name: Release device build
+              note: Sileo built successfully for generic iOS arm64 with code signing disabled.
+              result: passed
+            - name: Guide contrast
+              note: Compared matching branch pixels in both simulator appearances. The guides
+                use 60% label opacity, up from 20%.
+              result: passed
+            - name: Physical iPhone acceptance
+              note: The user accepted the updated tree appearance on Sileo
+                2.5.1-15+conversion.15 and requested archival.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-compact-package-contents-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 28
+  sourceHash: 395f667785a7c60c4f33ff94ea31483fcfee38c3950939249c37a69d071925dc
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 9

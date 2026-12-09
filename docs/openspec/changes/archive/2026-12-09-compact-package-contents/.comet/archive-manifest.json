@@ -1,0 +1,37 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-tweak",
+      "version": "2",
+      "hash": "d1e067bc00ca13395dbc6f701565417c3e227f17a57df025dd73ebda905e2638"
+    },
+    "runId": "compact-package-contents",
+    "actionId": "compact-package-contents:17",
+    "attempt": 1,
+    "inputHash": "701031d09ae38db44ead4122d546ed7246feaac54df48f57fd7a1f7431b8e2e9",
+    "claimToken": "portable-6205a13d59348f263cf16ee08d65c7b608d4a2438d7ac296a181397a450b101c"
+  },
+  "activeRef": "docs/openspec/changes/compact-package-contents",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-compact-package-contents",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-compact-package-contents/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/design.md",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/specs/package-contents-tree/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-compact-package-contents/walkthrough.html",
+    "docs/openspec/specs/package-contents-tree/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/compact-package-contents/.comet/archive-requirements.json",
+    "docs/openspec/changes/compact-package-contents/.openspec.yaml",
+    "docs/openspec/changes/compact-package-contents/design.md",
+    "docs/openspec/changes/compact-package-contents/proposal.md",
+    "docs/openspec/changes/compact-package-contents/specs/package-contents-tree/spec.md",
+    "docs/openspec/changes/compact-package-contents/tasks.md",
+    "docs/openspec/changes/compact-package-contents/walkthrough.html"
+  ]
+}

@@ -1,0 +1,3 @@
+- [x] Implement the expanded tree, compact rows, branches and path actions.
+- [x] Read installed metadata and display file sizes with directory, zero and unavailable cases.
+- [x] Verify tree structure, toggling, file metadata and presentation in the simulator.
