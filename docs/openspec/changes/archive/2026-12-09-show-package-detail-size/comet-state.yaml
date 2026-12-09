@@ -26,7 +26,7 @@ archived: true
 bound_branch: main
 run_checkpoint:
   schema: comet.workflow-run-checkpoint.v1
-  hash: e4e30f6bd8b6d8497b5a2a737d1f763c8382c3880edfdd25f377c18ae1cf0f63
+  hash: 9092e1e2582047cb4f7612c7d2ab8508a3d74c0c423be4b8ae318c84c10acbfa
   run:
     protocolVersion: 1
     schemaVersion: 1
@@ -35,9 +35,9 @@ run_checkpoint:
     workflow:
       id: comet-classic-tweak
       version: "2"
-      hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+      hash: 666f97600ab312de0ad9be3eb6c1e7cc263f808d59beabe400f262501681ce46
     definitionHashes:
-      '["comet-classic-tweak","2"]': 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+      '["comet-classic-tweak","2"]': 666f97600ab312de0ad9be3eb6c1e7cc263f808d59beabe400f262501681ce46
     initialStateHash: a6a4aec866257ed6ed674a2d64a0cf8e707355f67476beaf986553156eef4f29
     input:
       change: show-package-detail-size
@@ -76,7 +76,7 @@ run_checkpoint:
       verifyResult: pass
       workflow: tweak
     status: running
-    sequence: 10
+    sequence: 13
     actions:
       - attempt: 1
         claim:
@@ -671,6 +671,161 @@ run_checkpoint:
               verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
         inputHash: a61ca877d811fbfba974d08c1a887c6ca77d48b3c32568f74209d0c38645d7a0
         protocolVersion: 1
+        reason: 命令 repair-delivery 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: cancelled
+        stepId: tweak.archive.deliver
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-check
+          token: portable-025d7cdf1abb108186551e8a8523009f57a9d027a70858fd9c4fd01acfa45bfd
+        executionOrigin:
+          workflow:
+            hash: 666f97600ab312de0ad9be3eb6c1e7cc263f808d59beabe400f262501681ce46
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:11
+        input:
+          activation:
+            deliveryRepair:
+              archiveActionId: show-package-detail-size:9
+              checkActionId: show-package-detail-size:8
+              checkpointHash: 9f11358ac19ae1af247f08156655deb46ce1fcacb63822ff113e4b4046fa16f3
+              reports:
+                checks:
+                  - name: Simulator and conversion regressions
+                    note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                    result: passed
+                  - name: Shipped package
+                    note: conversion.24 package metadata checked, helper layout and entitlements
+                      verified.
+                    result: passed
+                  - name: Device acceptance
+                    note: User confirmed successful WCRefine conversion and requested archiving and
+                      local commit.
+                    result: passed
+            expectedRevision: 16
+            fromPhase: archive
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs: {}
+        inputHash: 01b4f6a980e7693d512fd9489803f6d7fc7b5716896c8d1d99f2407bf780ca83
+        outcome:
+          actionId: show-package-detail-size:11
+          attempt: 1
+          claimToken: portable-025d7cdf1abb108186551e8a8523009f57a9d027a70858fd9c4fd01acfa45bfd
+          inputHash: 01b4f6a980e7693d512fd9489803f6d7fc7b5716896c8d1d99f2407bf780ca83
+          outcomeId: show-package-detail-size:11:1:executor-result
+          output:
+            checks:
+              - name: Simulator and conversion regressions
+                note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                result: passed
+              - name: Shipped package
+                note: conversion.24 package metadata checked, helper layout and entitlements
+                  verified.
+                result: passed
+              - name: Device acceptance
+                note: User confirmed successful WCRefine conversion and requested archiving and
+                  local commit.
+                result: passed
+            deliveryPaths:
+              - Sileo Backend Tests/check_conversion_tool_layout.sh
+              - Sileo Backend Tests/test_conversion_engine.py
+              - Sileo/Contrib/RootHidePatcher/patch.sh
+              - Sileo/UI/PackageViewController/PackageViewController.xib
+              - Tools/PackageArchive/depends
+              - Tools/PackageArchive/install.sh
+              - Tools/PackageArchive/optional-xar.py
+              - Tools/PackageArchive/plist-to-xml.m
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d8c7a21ed04d47099ac86901b12cb31c0e51a70df0ea2571aa8b5ac6e0ee26d5
+            outcomeId: show-package-detail-size:11:1:executor-result
+        reconciliations: []
+        ref: classic-check
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.delivery.check
+        type: call_tool
+      - attempt: 1
+        id: show-package-detail-size:13
+        input:
+          activation:
+            deliveryRepairCheckId: show-package-detail-size:11
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.delivery.check:
+              checks:
+                - name: Simulator and conversion regressions
+                  note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                  result: passed
+                - name: Shipped package
+                  note: conversion.24 package metadata checked, helper layout and entitlements
+                    verified.
+                  result: passed
+                - name: Device acceptance
+                  note: User confirmed successful WCRefine conversion and requested archiving and
+                    local commit.
+                  result: passed
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+            tweak.delivery.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.delivery.check:
+                    checks:
+                      - name: Simulator and conversion regressions
+                        note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                        result: passed
+                      - name: Shipped package
+                        note: conversion.24 package metadata checked, helper layout and entitlements
+                          verified.
+                        result: passed
+                      - name: Device acceptance
+                        note: User confirmed successful WCRefine conversion and requested archiving and
+                          local commit.
+                        result: passed
+                    deliveryPaths:
+                      - Sileo Backend Tests/check_conversion_tool_layout.sh
+                      - Sileo Backend Tests/test_conversion_engine.py
+                      - Sileo/Contrib/RootHidePatcher/patch.sh
+                      - Sileo/UI/PackageViewController/PackageViewController.xib
+                      - Tools/PackageArchive/depends
+                      - Tools/PackageArchive/install.sh
+                      - Tools/PackageArchive/optional-xar.py
+                      - Tools/PackageArchive/plist-to-xml.m
+        inputHash: 4b84ec9f42f029bde0ad0adfcbb74462fc4c9c983a6ef0c33d064874fe7f0852
+        protocolVersion: 1
         receipts: []
         reconciliations: []
         ref: comet-archive
@@ -680,6 +835,11 @@ run_checkpoint:
         status: pending
         stepId: tweak.archive.deliver
         type: invoke_skill
+    commands:
+      - id: 18cba8054916a60c2b85d0396486520d32e4519cb502224714a5920f8a9995af
+        name: repair-delivery
+        inputHash: e0e5c00f9b335241466b7bbe8bfca2b786864c3d1acb33ac06613492c0af77f2
+        actionId: show-package-detail-size:11
     actionContexts:
       show-package-detail-size:1:
         results: {}
@@ -785,6 +945,69 @@ run_checkpoint:
               event: verification-ready
               verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
         sequence: 10
+      show-package-detail-size:11:
+        results: {}
+        sequence: 11
+      show-package-detail-size:13:
+        results:
+          tweak.delivery.check:
+            sequence: 11
+            value:
+              checks:
+                - name: Simulator and conversion regressions
+                  note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                  result: passed
+                - name: Shipped package
+                  note: conversion.24 package metadata checked, helper layout and entitlements
+                    verified.
+                  result: passed
+                - name: Device acceptance
+                  note: User confirmed successful WCRefine conversion and requested archiving and
+                    local commit.
+                  result: passed
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+          tweak.delivery.confirm:
+            sequence: 12
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.delivery.check:
+                    checks:
+                      - name: Simulator and conversion regressions
+                        note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                        result: passed
+                      - name: Shipped package
+                        note: conversion.24 package metadata checked, helper layout and entitlements
+                          verified.
+                        result: passed
+                      - name: Device acceptance
+                        note: User confirmed successful WCRefine conversion and requested archiving and
+                          local commit.
+                        result: passed
+                    deliveryPaths:
+                      - Sileo Backend Tests/check_conversion_tool_layout.sh
+                      - Sileo Backend Tests/test_conversion_engine.py
+                      - Sileo/Contrib/RootHidePatcher/patch.sh
+                      - Sileo/UI/PackageViewController/PackageViewController.xib
+                      - Tools/PackageArchive/depends
+                      - Tools/PackageArchive/install.sh
+                      - Tools/PackageArchive/optional-xar.py
+                      - Tools/PackageArchive/plist-to-xml.m
+        sequence: 13
       show-package-detail-size:3:
         results:
           tweak.open:
@@ -1159,6 +1382,72 @@ run_checkpoint:
           id: classic-archive-a53ddda61831d68dd1f3dcbbf00464ec8e21e4d0bd4396c9fae087071c206ac8-local
           choice: local
           proposalHash: a53ddda61831d68dd1f3dcbbf00464ec8e21e4d0bd4396c9fae087071c206ac8
+      - id: show-package-detail-size:12
+        stepId: tweak.delivery.confirm
+        sequence: 12
+        status: resolved
+        proposal:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.delivery.check:
+              checks:
+                - name: Simulator and conversion regressions
+                  note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                  result: passed
+                - name: Shipped package
+                  note: conversion.24 package metadata checked, helper layout and entitlements
+                    verified.
+                  result: passed
+                - name: Device acceptance
+                  note: User confirmed successful WCRefine conversion and requested archiving and
+                    local commit.
+                  result: passed
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+        proposalHash: b9f04c953ed650d32793795ab9d3ffedadd59709bb40179aa30d4cc1f5bf3ff3
+        choices:
+          - approved
+          - later
+        results:
+          tweak.delivery.check:
+            sequence: 11
+            value:
+              checks:
+                - name: Simulator and conversion regressions
+                  note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                  result: passed
+                - name: Shipped package
+                  note: conversion.24 package metadata checked, helper layout and entitlements
+                    verified.
+                  result: passed
+                - name: Device acceptance
+                  note: User confirmed successful WCRefine conversion and requested archiving and
+                    local commit.
+                  result: passed
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+        decision:
+          id: classic-delivery-repair-show-package-detail-size:12-b9f04c953ed650d32793795ab9d3ffedadd59709bb40179aa30d4cc1f5bf3ff3-approved
+          choice: approved
+          proposalHash: b9f04c953ed650d32793795ab9d3ffedadd59709bb40179aa30d4cc1f5bf3ff3
     evidenceWaits:
       - id: show-package-detail-size:2
         stepId: tweak.open.evidence
@@ -1301,6 +1590,63 @@ run_checkpoint:
               note: OpenSpec strict validation and git diff --check passed.
               result: passed
           event: build-complete
+      tweak.delivery.check:
+        sequence: 11
+        value:
+          checks:
+            - name: Simulator and conversion regressions
+              note: 15 simulator tests and 8 conversion tests passed during local delivery.
+              result: passed
+            - name: Shipped package
+              note: conversion.24 package metadata checked, helper layout and entitlements
+                verified.
+              result: passed
+            - name: Device acceptance
+              note: User confirmed successful WCRefine conversion and requested archiving and
+                local commit.
+              result: passed
+          deliveryPaths:
+            - Sileo Backend Tests/check_conversion_tool_layout.sh
+            - Sileo Backend Tests/test_conversion_engine.py
+            - Sileo/Contrib/RootHidePatcher/patch.sh
+            - Sileo/UI/PackageViewController/PackageViewController.xib
+            - Tools/PackageArchive/depends
+            - Tools/PackageArchive/install.sh
+            - Tools/PackageArchive/optional-xar.py
+            - Tools/PackageArchive/plist-to-xml.m
+      tweak.delivery.confirm:
+        sequence: 12
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: show-package-detail-size
+              changeDir: docs/openspec/changes/show-package-detail-size
+              workspaceBaseline:
+                ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+            outputs:
+              tweak.delivery.check:
+                checks:
+                  - name: Simulator and conversion regressions
+                    note: 15 simulator tests and 8 conversion tests passed during local delivery.
+                    result: passed
+                  - name: Shipped package
+                    note: conversion.24 package metadata checked, helper layout and entitlements
+                      verified.
+                    result: passed
+                  - name: Device acceptance
+                    note: User confirmed successful WCRefine conversion and requested archiving and
+                      local commit.
+                    result: passed
+                deliveryPaths:
+                  - Sileo Backend Tests/check_conversion_tool_layout.sh
+                  - Sileo Backend Tests/test_conversion_engine.py
+                  - Sileo/Contrib/RootHidePatcher/patch.sh
+                  - Sileo/UI/PackageViewController/PackageViewController.xib
+                  - Tools/PackageArchive/depends
+                  - Tools/PackageArchive/install.sh
+                  - Tools/PackageArchive/optional-xar.py
+                  - Tools/PackageArchive/plist-to-xml.m
       tweak.open:
         sequence: 1
         value:
@@ -1339,8 +1685,8 @@ run_checkpoint:
           verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
     children: []
     lineage: []
-  sourceRevision: 16
-  sourceHash: 68ac223ab51ff194e42c2a21d6ad06ec612551ffb8c6e19d927b76fbd9098b78
+  sourceRevision: 20
+  sourceHash: 78c3add7e941183d283a6a07f2eb99c6137a1f255687a323ef62d0275d0ccb58
 direct_override: null
 handoff_context: null
 handoff_hash: null
