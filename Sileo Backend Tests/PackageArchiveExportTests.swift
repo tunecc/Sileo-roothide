@@ -130,6 +130,149 @@ extension PackageArchiveExportTests {
     }
 
     @MainActor
+    func testDetailLongPressGroupsEligibleActionsWithoutStartingTransactions() throws {
+        let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
+        let package = Package(package: "fixture.detail.actions", version: "1.0")
+        package.filename = "pool/menu.deb"
+        package.sourceFile = repo.rawEntry
+        let button = PackageQueueButton()
+        button.package = package
+        button.downloadArchive = { _, _ in XCTFail("Opening the menu must not download") }
+        button.enableDetailMenu { nil }
+        XCTAssertNotNil(button.menu)
+        XCTAssertFalse(button.showsMenuAsPrimaryAction)
+        let translation = UIMenu(title: "Translation fixture", children: [])
+        func titles() -> [String] {
+            button.detailActions(for: package, translation: translation)
+                .compactMap { $0 as? UIMenu }.flatMap { $0.children.map(\.title) }
+        }
+        XCTAssertTrue(titles().contains("Translation fixture"))
+        XCTAssertTrue(titles().contains(String(localizationKey: "View Package Info")))
+        XCTAssertTrue(titles().contains(String(localizationKey: "Download Package")))
+        XCTAssertFalse(titles().contains(String(localizationKey: "Package_Uninstall_Action")))
+        package.commercial = true
+        XCTAssertFalse(titles().contains(String(localizationKey: "Download Package")))
+    }
+
+    @MainActor
+    func testTranslationLanguageMenuShowsSelection() {
+        let controller = DetailTranslationController()
+        let sourceMenu = controller.languageMenu(source: true)
+        XCTAssertEqual(sourceMenu.subtitle, String(localizationKey: "Detect Language"))
+        XCTAssertEqual((sourceMenu.children.first as? UIAction)?.state, .on)
+        let target = SystemTranslator.preferredTarget
+        XCTAssertEqual(controller.languageMenu(source: false).subtitle,
+                       Locale.current.localizedString(forIdentifier: target.identifier) ?? target.identifier)
+        let offered = ["zh_TW", "zh_CN", "en_US"].map(Locale.init(identifier:))
+        let simplified = controller.languageOptions(offered, source: false, chosen: Locale(identifier: "zh-Hans"))
+        XCTAssertEqual(simplified.filter { $0.state == .on }.map(\.title),
+                       [Locale.current.localizedString(forIdentifier: "zh_CN") ?? "zh_CN"])
+        let traditional = controller.languageOptions(offered, source: true, chosen: Locale(identifier: "zh-Hant"))
+        XCTAssertEqual(traditional.filter { $0.state == .on }.map(\.title),
+                       [Locale.current.localizedString(forIdentifier: "zh_TW") ?? "zh_TW"])
+        XCTAssertTrue(controller.languageOptions(offered, source: true, chosen: nil).allSatisfy { $0.state == .off })
+    }
+
+    @MainActor
+    func testTargetLanguagePersistsAcrossPackageControllers() throws {
+        let suite = UUID().uuidString
+        defer { UserDefaults.standard.removePersistentDomain(forName: suite) }
+        let settings = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let controller = DetailTranslationController(defaults: settings)
+        let host = UIViewController()
+        controller.host = host
+        let french = Locale(identifier: "fr_FR")
+        let action = try XCTUnwrap(controller.languageOptions([french], source: false, chosen: nil).first)
+        UIButton(primaryAction: action).sendActions(for: .primaryActionTriggered)
+        let reopened = DetailTranslationController(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
+        reopened.replaceSource(["class": "DepictionLabelView", "text": "Bonjour"], package: Package(package: "other", version: "1"))
+        XCTAssertEqual(reopened.languageMenu(source: false).subtitle,
+                       Locale.current.localizedString(forIdentifier: french.identifier) ?? french.identifier)
+        XCTAssertEqual(reopened.languageMenu(source: true).subtitle, String(localizationKey: "Detect Language"))
+    }
+
+    @MainActor
+    func testDetailMarkdownKeepsOriginalTouchSurfaceAndLinkDestination() throws {
+        let host = PackageViewController()
+        let url = "https://example.org/details"
+        let view = try XCTUnwrap(DepictionMarkdownView(dictionary: ["markdown": "[Read](\(url))"],
+                                                       viewController: host, tintColor: .blue, isActionable: false))
+        XCTAssertFalse(view.textView.subviews.contains { $0 is UITextView })
+        XCTAssertFalse(view.textView.renderView.isHidden)
+        let text = try XCTUnwrap(view.textView.renderView.attributedText)
+        XCTAssertTrue(text.string.contains("Read"))
+        let target = text.attribute(.link, at: 0, effectiveRange: nil)
+        XCTAssertEqual((target as? URL)?.absoluteString ?? target as? String, url)
+    }
+
+    @MainActor
+    func testBilingualHeadingReservesHeightForBothLanguages() throws {
+        let owner = UIViewController()
+        func height(_ title: String) throws -> CGFloat {
+            let view = try XCTUnwrap(DepictionHeaderView(dictionary: ["title": title], viewController: owner,
+                                                         tintColor: .blue, isActionable: false))
+            return view.depictionHeight(width: 280)
+        }
+        XCTAssertGreaterThan(try height("Overview\n概览"), try height("Overview"))
+    }
+
+    @MainActor
+    func testArchiveVersionsKeepTheSameVersionFromDifferentSources() throws {
+        let repos = RepoManager.shared.activeRepoList()
+        let first = try XCTUnwrap(repos.first)
+        let second = try XCTUnwrap(repos.first { $0.rawEntry != first.rawEntry })
+        func build(_ repo: Repo, _ version: String) -> Package {
+            let package = Package(package: "fixture.cross-source", version: version)
+            package.sourceFile = repo.rawEntry
+            package.filename = "pool/fixture.deb"
+            return package
+        }
+        let displayed = build(second, "2.0")
+        let other = build(first, "2.0")
+        let button = PackageQueueButton()
+        button.package = displayed
+        button.downloadArchive = { _, _ in XCTFail("Collecting versions cannot download") }
+        let versions = button.archiveVersions(for: displayed, candidates: [other, displayed, build(first, "1.9"), other])
+        XCTAssertEqual(versions.sections.count, 2)
+        XCTAssertEqual(versions.sections.flatMap(\.packages).count, 3)
+        XCTAssertTrue(versions.sections.first?.packages.first === displayed)
+        XCTAssertTrue(versions.sections.flatMap(\.packages).contains { $0 === other })
+        XCTAssertNil(versions.singleVersion)
+        let sheet = try XCTUnwrap(button.chooseArchiveVersion(versions))
+        let picker = try XCTUnwrap(sheet.topViewController as? PackageVersionPicker)
+        if #available(iOS 16, *) {
+            XCTAssertEqual(sheet.sheetPresentationController?.detents.map(\.identifier), [.medium, .large])
+        }
+        picker.loadViewIfNeeded()
+        XCTAssertEqual(picker.tableView(picker.tableView, cellForRowAt: IndexPath(row: 0, section: 0)).accessoryType, .checkmark)
+        XCTAssertEqual(picker.tableView(picker.tableView, cellForRowAt: IndexPath(row: 0, section: 1)).accessoryType, .none)
+        var picked: Package?
+        button.downloadArchive = { package, _ in picked = package }
+        let single = button.archiveVersions(for: displayed, candidates: [other, displayed])
+        XCTAssertNil(button.chooseArchiveVersion(single))
+        XCTAssertTrue(picked === displayed)
+
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let previous = scene.windows.first { $0.isKeyWindow }
+        defer { window.isHidden = true; previous?.makeKey() }
+        let host = UIViewController()
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        let opened = expectation(description: "Open source picker")
+        host.present(sheet, animated: false) { opened.fulfill() }
+        wait(for: [opened], timeout: 3)
+        let selected = expectation(description: "Receive exact build after dismissal")
+        button.downloadArchive = { package, _ in
+            XCTAssertTrue(package === other)
+            XCTAssertNil(host.presentedViewController)
+            selected.fulfill()
+        }
+        picker.tableView(picker.tableView, didSelectRowAt: IndexPath(row: 0, section: 1))
+        wait(for: [selected], timeout: 3)
+    }
+
+    @MainActor
     func testInstalledDetailResolvesDistinctDownloadVersions() throws {
         let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
         let installed = Package(package: "fixture.installed.export", version: "0.8")
@@ -146,11 +289,14 @@ extension PackageArchiveExportTests {
         }
         let old = archive("1.9"), latest = archive("1.10")
         let versions = button.archiveVersions(for: installed, candidates: [old, latest, archive("1.9"), installed])
-        XCTAssertEqual(versions.map { $0.version }, ["1.10", "1.9"])
+        XCTAssertEqual(versions.sections.flatMap(\.packages).map { $0.version }, ["1.10", "1.9"])
         let menu = try XCTUnwrap(button.chooseArchiveVersion(versions))
-        XCTAssertEqual(menu.actions.dropLast().map { $0.title }, ["1.10", "1.9"])
+        let table = try XCTUnwrap(menu.topViewController as? PackageVersionPicker)
+        table.loadViewIfNeeded()
+        XCTAssertEqual(table.tableView(table.tableView, numberOfRowsInSection: 0), 2)
+        XCTAssertEqual(table.tableView(table.tableView, cellForRowAt: IndexPath(row: 0, section: 0)).textLabel?.text, "1.10")
         XCTAssertNil(downloaded)
-        XCTAssertNil(button.chooseArchiveVersion([]))
+        XCTAssertNil(button.chooseArchiveVersion(button.archiveVersions(for: installed, candidates: [])))
         XCTAssertNil(downloaded)
         let single = button.archiveVersions(for: installed, candidates: [latest, archive("1.10")])
         XCTAssertNil(button.chooseArchiveVersion(single))

@@ -39,6 +39,15 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     private var navBarShareButtonItem: UIBarButtonItem?
     private var navBarDownloadButtonItem: UIBarButtonItem?
 
+    private var translationStorage: AnyObject?
+    @available(iOS 15, *)
+    private var translation: DetailTranslationController {
+        if let existing = translationStorage as? DetailTranslationController { return existing }
+        let controller = DetailTranslationController()
+        translationStorage = controller
+        return controller
+    }
+    private var depictionRevision = UUID()
     private var depictionView: DepictionBaseView?
     private var depictionFooterView: DepictionBaseView?
 
@@ -63,20 +72,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     private var allowNavbarUpdates = false
     private var currentNavBarOpacity = CGFloat(0)
     
-    private func parseNativeDepiction(_ data: Data, host: String, failureCallback: (() -> Void)?) {
-        guard let rawJSON = try? JSONSerialization.jsonObject(with: data, options: []),
-              let rawDepict = rawJSON as? [String: Any]
-        else {
-            failureCallback?()
-            return
-        }
-        if !Thread.isMainThread {
-            DispatchQueue.main.async { [weak self] in
-                self?.parseNativeDepiction(data, host: host, failureCallback: failureCallback)
-            }
-            return
-        }
-        
+    private func renderDepiction(_ rawDepict: [String: Any]) {
         if let rawTintColor = rawDepict["tintColor"] as? String, let tintColor = UIColor(css: rawTintColor) {
             self.depictionFooterView?.tintColor = tintColor
             self.downloadButton.tintColor = tintColor
@@ -170,6 +166,13 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             self?.downloadArchive(package, from: sender)
         }
         navBarDownloadButton.downloadArchive = downloadButton.downloadArchive
+        if #available(iOS 15, *) {
+            translation.host = self
+            translation.render = { [weak self] in self?.renderDepiction($0) }
+            for button in [downloadButton!, navBarDownloadButton] {
+                button.enableDetailMenu { [weak self] in self?.translation.menu() }
+            }
+        }
 
         let shareButton = UIButton(type: .custom)
         shareButton.setImage(UIImage(named: "More"), for: .normal)
@@ -236,6 +239,8 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             self.view.layoutIfNeeded()
         }
         
+        depictionRevision = UUID()
+        if #available(iOS 15, *) { translation.cancel() }
         depictionView?.removeFromSuperview()
         depictionView = nil
         
@@ -344,14 +349,21 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             self.depictionView = depictionView
         }
 
+        if #available(iOS 15, *) { translation.replaceSource(rawDepiction, package: package) }
+
         if !package.fromStatusFile,
             let depiction = package.sileoDepiction {
             let urlRequest = URLManager.urlRequest(depiction)
+            let revision = depictionRevision
             EvanderNetworking.request(request: urlRequest, type: Data.self) { [weak self] success, _, _, data in
-                guard success,
-                      let data = data,
-                      let `self` = self else { return }
-                self.parseNativeDepiction(data, host: depiction.host ?? "", failureCallback: nil)
+                guard success, let data = data,
+                      let json = try? JSONSerialization.jsonObject(with: data),
+                      let page = json as? [String: Any] else { return }
+                DispatchQueue.main.async {
+                    guard let self = self, self.depictionRevision == revision, self.package === package else { return }
+                    self.renderDepiction(page)
+                    if #available(iOS 15, *) { self.translation.replaceSource(page, package: package) }
+                }
             }
         }
 
@@ -504,6 +516,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         if isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true {
+            if #available(iOS 15, *) { translation.cancel() }
             archiveExport?.cancel()
             archiveExport = nil
         }

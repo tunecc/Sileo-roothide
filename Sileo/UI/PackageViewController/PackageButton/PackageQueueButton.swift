@@ -60,6 +60,103 @@ class PackageQueueButton: PackageButton {
         
         let longPressGesture = UILongPressGestureRecognizer(target: self, action: #selector(PackageQueueButton.showVersionPrompt(_:)))
         self.addGestureRecognizer(longPressGesture)
+        versionGesture = longPressGesture
+    }
+
+    private weak var versionGesture: UILongPressGestureRecognizer?
+
+    @available(iOS 15, *)
+    func enableDetailMenu(translation: @escaping () -> UIMenu?) {
+        versionGesture?.isEnabled = false
+        showsMenuAsPrimaryAction = false
+        menu = UIMenu(children: [UIDeferredMenuElement.uncached { [weak self] complete in
+            guard let self = self, let package = self.package, package.isProvisional != true else { complete([]); return }
+            complete(self.detailActions(for: package, translation: translation()))
+        }])
+    }
+
+    @available(iOS 15, *)
+    func detailActions(for package: Package, translation: UIMenu?) -> [UIMenuElement] {
+        let installed = PackageListManager.shared.installedPackage(identifier: package.package)
+        let candidates = RepoManager.shared.activeRepoList().flatMap { $0.allVersions(identifier: package.package, ignoreArch: true) }
+        let choices = installVersions(for: package, candidates: candidates)
+        let archives = archiveVersions(for: package, candidates: [package] + candidates)
+        func action(_ key: String, _ icon: String, destructive: Bool = false, _ perform: @escaping (PackageQueueButton) -> Void) -> UIAction {
+            UIAction(title: String(localizationKey: key), image: UIImage(systemName: icon),
+                     attributes: destructive ? .destructive : []) { [weak self] _ in
+                guard let self = self, self.package === package else { return }
+                perform(self)
+            }
+        }
+        var transactions = [UIMenuElement]()
+        if !DownloadManager.shared.queueRunning, DownloadManager.shared.find(package: package.package) == .none {
+            if !choices.sections.isEmpty {
+                transactions.append(action("Select Version", "list.bullet") { button in
+                    button.presentInstallVersions(for: package, choices: choices)
+                })
+            }
+            if let installed = installed {
+                func eligible(_ candidate: Package) -> Bool {
+                    guard candidate.version == installed.version, candidate.architecture == installed.architecture,
+                          canDownloadArchive(candidate), let repo = candidate.sourceRepo else { return false }
+                    let paid = candidate.commercial || repo.newestPackage(identifier: candidate.package)?.commercial == true
+                    return !paid || (package.sourceRepo === repo && hasPurchased)
+                }
+                let builds = candidates.filter(eligible)
+                let reinstall = builds.map { candidate in
+                    let title = builds.count == 1 ? String(localizationKey: "Package_Reinstall_Action") :
+                        (candidate.sourceRepo?.displayName ?? candidate.sourceFile ?? candidate.version)
+                    return UIAction(title: title, image: UIImage(systemName: "arrow.clockwise")) { [weak self] _ in
+                        guard let self = self, self.package === package, eligible(candidate),
+                              PackageListManager.shared.installedPackage(identifier: package.package)?.version == candidate.version,
+                              DownloadManager.shared.find(package: package.package) == .none else { return }
+                        self.requestQueuePackage(package: candidate, queue: .installations, detailPackage: package)
+                    }
+                }
+                if reinstall.count == 1 { transactions.append(contentsOf: reinstall) }
+                else if !reinstall.isEmpty {
+                    transactions.append(UIMenu(title: String(localizationKey: "Package_Reinstall_Action"),
+                                               image: UIImage(systemName: "arrow.clockwise"), children: reinstall))
+                }
+                transactions.append(action("Package_Uninstall_Action", "trash", destructive: true) { button in
+                    guard PackageListManager.shared.installedPackage(identifier: package.package) != nil,
+                          DownloadManager.shared.find(package: package.package) == .none else { return }
+                    button.requestQueuePackage(package: package, queue: .uninstallations, detailPackage: package)
+                })
+            }
+        }
+        var reading = [UIMenuElement]()
+        if let translation = translation { reading.append(translation) }
+        reading.append(action("View Package Info", "info.circle") { button in
+            let reader = UIViewController()
+            reader.title = String(localizationKey: "View Package Info")
+            let text = UITextView()
+            text.isEditable = false
+            text.font = .monospacedSystemFont(ofSize: 13, weight: .regular)
+            text.textContainerInset = UIEdgeInsets(top: 16, left: 12, bottom: 16, right: 12)
+            text.text = package.rawControl.keys.sorted().map { key in "\(key): \(package.rawControl[key] ?? "")" }.joined(separator: "\n")
+            reader.view = text
+            button.viewControllerForPresentation?.show(reader, sender: button)
+        })
+        var tools = [UIMenuElement]()
+        let blocked = UpdateBlockManager.shared.rule(for: package.package) != nil
+        let rules = blockItems(for: package).map { item in
+            UIAction(title: item.title, image: item.image) { [weak self] _ in
+                guard let self = self, self.package === package,
+                      let current = self.blockItems(for: package).first(where: { $0.title == item.title }) else { return }
+                current.handler()
+            }
+        }
+        if blocked { tools.append(contentsOf: rules) }
+        else if !rules.isEmpty {
+            tools.append(UIMenu(title: String(localizationKey: "Block Updates"), image: UIImage(systemName: "hand.raised"), children: rules))
+        }
+        if !archives.sections.isEmpty {
+            tools.append(action("Download Package", "arrow.down.circle") { button in
+                if let sheet = button.chooseArchiveVersion(archives) { button.viewControllerForPresentation?.present(sheet, animated: true) }
+            })
+        }
+        return [transactions, reading, tools].filter { !$0.isEmpty }.map { UIMenu(options: .displayInline, children: $0) }
     }
 
     @objc func showVersionPrompt(_ sender: Any?) {
@@ -68,6 +165,11 @@ class PackageQueueButton: PackageButton {
         }
         let gesture = sender as? UILongPressGestureRecognizer
         if let gesture = gesture, gesture.state != .began { return }
+        if downloadArchive != nil, #available(iOS 15, *) {
+            let candidates = RepoManager.shared.activeRepoList().flatMap { $0.allVersions(identifier: package.package, ignoreArch: true) }
+            presentInstallVersions(for: package, choices: installVersions(for: package, candidates: candidates))
+            return
+        }
         let canExport = gesture != nil && downloadArchive != nil
         var allPackages: [Package] = []
         
@@ -95,14 +197,14 @@ class PackageQueueButton: PackageButton {
 
     func versionMenu(package: Package, versions: [Package], canExport: Bool) -> UIAlertController? {
         var candidates = versions
-        if canExport, package.fromStatusFile || PackageListManager.shared.installedPackage(identifier: package.package) != nil {
+        if canExport {
             candidates = RepoManager.shared.activeRepoList().flatMap { $0.allVersions(identifier: package.package, ignoreArch: true) }
         }
-        let archives = canExport ? archiveVersions(for: package, candidates: [package] + candidates) : []
-        let versionPrompt = UIAlertController(title: archives.isEmpty ? String(localizationKey: "Select Version") : package.name,
-                                              message: archives.isEmpty ? String(localizationKey: "Select the version of the package to install") : nil,
+        let archives = archiveVersions(for: package, candidates: canExport ? [package] + candidates : [])
+        let versionPrompt = UIAlertController(title: archives.sections.isEmpty ? String(localizationKey: "Select Version") : package.name,
+                                              message: archives.sections.isEmpty ? String(localizationKey: "Select the version of the package to install") : nil,
                                               preferredStyle: .actionSheet)
-        if !archives.isEmpty {
+        if !archives.sections.isEmpty {
             versionPrompt.addAction(UIAlertAction(title: String(localizationKey: "Download Package"), style: .default) { [weak self, weak versionPrompt] _ in
                 self?.afterDismissal(of: versionPrompt) {
                     guard let self = self, self.package === package,
@@ -132,39 +234,41 @@ class PackageQueueButton: PackageButton {
         return versionPrompt
     }
 
-    func archiveVersions(for displayed: Package, candidates: [Package]) -> [Package] {
-        var distinct: [String: Package] = [:]
-        for candidate in candidates where canDownloadArchive(candidate) {
-            if let current = distinct[candidate.version] {
-                // Prefer the detail page's source when two repositories offer the same version.
-                let preferredSource = displayed.sourceRepo
-                if current.sourceRepo === preferredSource { continue }
-                if candidate.sourceRepo !== preferredSource && !preferredPackage(old: current, new: candidate) { continue }
-            }
-            distinct[candidate.version] = candidate
+    private func installVersions(for displayed: Package, candidates: [Package]) -> PackageVersionList {
+        let packages = ([displayed] + candidates).filter { candidate in
+            if candidate === displayed, displayed.local_deb != nil { return true }
+            guard !candidate.fromStatusFile, let repo = candidate.sourceRepo else { return false }
+            return !repo.isDisabled
         }
-        return distinct.values.sorted { DpkgWrapper.isVersion($0.version, greaterThan: $1.version) }
+        return PackageVersionList(displayed: displayed, candidates: packages)
     }
 
-    func chooseArchiveVersion(_ versions: [Package]) -> UIAlertController? {
-        guard let first = versions.first, let displayed = package else { return nil }
-        if versions.count == 1 {
-            if canDownloadArchive(first) { downloadArchive?(first, self) }
+    private func presentInstallVersions(for displayed: Package, choices: PackageVersionList) {
+        guard transactionAvailable(for: displayed), !choices.sections.isEmpty else { return }
+        let picker = PackageVersionPicker(title: String(localizationKey: "Choose Install Version"), displayed: displayed, choices: choices) { [weak self] candidate in
+            guard let self = self, self.package === displayed,
+                  candidate.local_deb != nil || candidate.sourceRepo?.isDisabled == false else { return }
+            self.requestQueuePackage(package: candidate, queue: .installations, detailPackage: displayed)
+        }
+        viewControllerForPresentation?.present(picker.sheet(), animated: true)
+    }
+
+    func archiveVersions(for displayed: Package, candidates: [Package]) -> PackageVersionList {
+        PackageVersionList(displayed: displayed, candidates: candidates.filter(canDownloadArchive))
+    }
+
+    func chooseArchiveVersion(_ versions: PackageVersionList) -> UINavigationController? {
+        guard let displayed = package, !versions.sections.isEmpty else { return nil }
+        let select: (Package) -> Void = { [weak self] candidate in
+            guard let self = self, self.package === displayed, self.canDownloadArchive(candidate) else { return }
+            self.downloadArchive?(candidate, self)
+        }
+        if let single = versions.singleVersion {
+            select(single)
             return nil
         }
-        let picker = UIAlertController(title: String(localizationKey: "Download Package"),
-                                       message: String(localizationKey: "Archive_Select_Version"), preferredStyle: .actionSheet)
-        for version in versions {
-            picker.addAction(UIAlertAction(title: version.version, style: .default) { [weak self, weak picker] _ in
-                self?.afterDismissal(of: picker) {
-                    guard let self = self, self.package === displayed, self.canDownloadArchive(version) else { return }
-                    self.downloadArchive?(version, self)
-                }
-            })
-        }
-        picker.addAction(UIAlertAction(title: String(localizationKey: "Package_Cancel_Action"), style: .cancel))
-        picker.popoverPresentationController?.sourceView = self
-        return picker
+        return PackageVersionPicker(title: String(localizationKey: "Choose Download Version"),
+                                    displayed: displayed, choices: versions, onPick: select).sheet()
     }
 
     private func afterDismissal(of sheet: UIAlertController?, perform action: @escaping () -> Void) {
@@ -251,7 +355,7 @@ class PackageQueueButton: PackageButton {
             self.isProminent = true
         }
         
-        self.isEnabled = !DownloadManager.shared.queueRunning
+        self.isEnabled = versionGesture?.isEnabled == false || !DownloadManager.shared.queueRunning
     }
     
     func updateButton(title: String) {
@@ -333,6 +437,11 @@ class PackageQueueButton: PackageButton {
         }
         actionItems.append(copyBundleIDAction)
 
+        return actionItems + blockItems(for: package)
+    }
+
+    private func blockItems(for package: Package) -> [CSActionItem] {
+        var actionItems = [CSActionItem]()
         // App-layer update block (not dpkg hold)
         if PackageListManager.shared.installedPackage(identifier: package.package) != nil {
             if UpdateBlockManager.shared.rule(for: package.package) != nil {
@@ -481,15 +590,22 @@ class PackageQueueButton: PackageButton {
     }
     
     @objc func buttonTapped(_ sender: Any?) {
+        guard !DownloadManager.shared.queueRunning else { return }
         guard let package = self.package else {
             return
         }
         self.handleButtonPress(package)
     }
     
-    private func queuePackage(_ package: Package, _ queue: DownloadManagerQueue)
+    private func transactionAvailable(for detailPackage: Package?) -> Bool {
+        guard !DownloadManager.shared.queueRunning else { return false }
+        guard let detailPackage = detailPackage else { return true }
+        return package === detailPackage && DownloadManager.shared.find(package: detailPackage.package) == .none
+    }
+
+    private func queuePackage(_ package: Package, _ queue: DownloadManagerQueue, detailPackage: Package?)
     {
-        if DownloadManager.shared.queueRunning { return }
+        guard transactionAvailable(for: detailPackage) else { return }
         DownloadManager.shared.add(package: package, queue: queue, explicitInstall: true) {
             DownloadManager.shared.reloadData(recheckPackages: true)
         }
@@ -503,11 +619,11 @@ class PackageQueueButton: PackageButton {
         return paymentInfo.purchased && paymentInfo.available
     }
     
-    private func requestQueuePackage(package: Package, queue: DownloadManagerQueue)
+    private func requestQueuePackage(package: Package, queue: DownloadManagerQueue, detailPackage: Package? = nil)
     {
         NSLog("SileoLog: requestQueuePackage \(package.package)=\(package.version) commercial=\(package.commercial) \(package.sourceRepo):\(package.sourceRepo?.rawURL) purchased=\(self.hasPurchased) queue=\(queue.rawValue)")
         
-        if DownloadManager.shared.queueRunning { return }
+        guard transactionAvailable(for: detailPackage) else { return }
         
         //some repos(eg:Chariz) only set the latest packages as cydia::commercial
         guard let mainPackage = self.package else {
@@ -515,8 +631,13 @@ class PackageQueueButton: PackageButton {
         }
         
         //local deb?
-        guard let repo = package.sourceRepo, mainPackage.commercial, !self.hasPurchased, queue != .uninstallations else {
-            return queuePackage(package, queue)
+        guard let repo = package.sourceRepo, queue != .uninstallations else {
+            return queuePackage(package, queue, detailPackage: detailPackage)
+        }
+        let sameSource = mainPackage.sourceRepo === repo
+        let commercial = package.commercial || (sameSource && mainPackage.commercial) || repo.newestPackage(identifier: package.package)?.commercial == true
+        guard commercial, !(sameSource && hasPurchased) else {
+            return queuePackage(package, queue, detailPackage: detailPackage)
         }
         
         PaymentManager.shared.getPaymentProvider(for: repo) { error, provider in
@@ -531,16 +652,17 @@ class PackageQueueButton: PackageButton {
 
             if !provider.isAuthenticated {
                 return self.authenticate(provider: provider, package: package, completion: {
-                    self.requestQueuePackage(package: package, queue: queue)
+                    self.requestQueuePackage(package: package, queue: queue, detailPackage: detailPackage)
                 })
             }
             
             self.updatePurchaseStatus(provider, package) { purchased in
+                guard self.transactionAvailable(for: detailPackage) else { return }
                 if purchased {
                     NSLog("SileoLog: updatePurchaseStatus add(package=\(package))")
-                    self.queuePackage(package, queue)
+                    self.queuePackage(package, queue, detailPackage: detailPackage)
                 } else {
-                    self.initatePurchase(provider: provider, package: package, queue: queue)
+                    self.initatePurchase(provider: provider, package: package, queue: queue, detailPackage: detailPackage)
                 }
             }
         }
@@ -559,19 +681,19 @@ class PackageQueueButton: PackageButton {
                                   title: String(localizationKey: "Purchase_Auth_Complete_Fail.Title", type: .error))
             }
             
-            self.paymentInfo = info
+            if self.package?.package == package.package, self.package?.sourceRepo === package.sourceRepo { self.paymentInfo = info }
             
             completion?(info.purchased)
             return
         }
     }
     
-    private func initatePurchase(provider: PaymentProvider, package: Package, queue: DownloadManagerQueue) {
+    private func initatePurchase(provider: PaymentProvider, package: Package, queue: DownloadManagerQueue, detailPackage: Package?) {
         provider.initiatePurchase(forPackageIdentifier: package.package) { error, status, actionURL in
             if let error = error {
                 if error.shouldInvalidate {
                     self.authenticate(provider: provider, package: package, completion: {
-                        self.requestQueuePackage(package: package, queue: queue)
+                        self.requestQueuePackage(package: package, queue: queue, detailPackage: detailPackage)
                     })
                     return
                 }
@@ -579,10 +701,10 @@ class PackageQueueButton: PackageButton {
             }
             if status == .immediateSuccess {
                 //it's necessary to check the purchase status again?
-                //return return self.requestQueuePackage(package: package, queue: queue)
+                //return return self.requestQueuePackage(package: package, queue: queue, detailPackage: detailPackage)
                 
                 self.updatePurchaseStatus(provider, package, nil) //update button info
-                return self.queuePackage(package, queue)
+                return self.queuePackage(package, queue, detailPackage: detailPackage)
             }
             else if status == .actionRequired {
                 DispatchQueue.main.async {
@@ -593,10 +715,10 @@ class PackageQueueButton: PackageButton {
                         }
                         if success {
                             //it's necessary to check the purchase status again?
-                            //return return self.requestQueuePackage(package: package, queue: queue)
+                            //return return self.requestQueuePackage(package: package, queue: queue, detailPackage: detailPackage)
                             
                             self.updatePurchaseStatus(provider, package, nil) //update button info
-                            return self.queuePackage(package, queue)
+                            return self.queuePackage(package, queue, detailPackage: detailPackage)
                         }
                     }
                 }

@@ -1,0 +1,2360 @@
+# comet-execution: managed-run
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: autonomous
+build_pause: null
+subagent_dispatch: null
+tdd_mode: tdd
+review_mode: standard
+isolation: current
+bound_branch: main
+verify_mode: null
+auto_transition: true
+base_ref: eb9ba6cda133b4e11a546439823078a73ce7030b
+design_doc: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/design.md
+plan: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+direct_override: false
+handoff_context: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/proposal.md
+handoff_hash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+classic_profile: null
+classic_migration: null
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: ec0d676a1e7ee5a9333b7ef3148eabefbdc0948b2b6caf48b274ca18127008ad
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: package-detail-action-menu
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: f70a14581fec377fb68a5fec2480b73d8b02c2cc16c054d90fe6f4050da25c1b
+    input:
+      change: package-detail-action-menu
+      changeDir: docs/openspec/changes/package-detail-action-menu
+      workspaceBaseline:
+        ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: eb9ba6cda133b4e11a546439823078a73ce7030b
+      boundBranch: main
+      branchStatus: pending
+      buildMode: autonomous
+      buildPause: null
+      checkEpoch: 6
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/proposal.md
+      handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: tdd
+      verificationReport: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 20
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-fec3f0671f47927fa8a9d8e220108686ddf24df4ada6b6a0c3fd7f7ee7084ad5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:1
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+        outcome:
+          actionId: package-detail-action-menu:1
+          attempt: 1
+          claimToken: portable-fec3f0671f47927fa8a9d8e220108686ddf24df4ada6b6a0c3fd7f7ee7084ad5
+          inputHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+          outcomeId: 1faea1bc-6e60-42a0-8646-15242645e727
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3b7f3c7bae674f98d1c6481d91858afaa40de951f97371109143737eaf0a4d26
+            outcomeId: 1faea1bc-6e60-42a0-8646-15242645e727
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-18e371f505ed39c5edd6f8cc1fa1ba79fc2fd7a1f120fd5c631c5e41d4ec60d2
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:4
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 7d6970f18cab42956aa5d51b712ce411ab7fca2878e37eccad0f3e94b1efa1b3
+        outcome:
+          actionId: package-detail-action-menu:4
+          attempt: 1
+          claimToken: portable-18e371f505ed39c5edd6f8cc1fa1ba79fc2fd7a1f120fd5c631c5e41d4ec60d2
+          inputHash: 7d6970f18cab42956aa5d51b712ce411ab7fca2878e37eccad0f3e94b1efa1b3
+          outcomeId: package-detail-action-menu:4:1:executor-result
+          output:
+            contentHash: 7d6970f18cab42956aa5d51b712ce411ab7fca2878e37eccad0f3e94b1efa1b3
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2ca09c9f58aeadd9f0729983c7c907a821326c5579af892e1b7880e02e3a0883
+            outcomeId: package-detail-action-menu:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-c6b7f623dba4b66b6e2370396919a905085036952d489e022e761ceae196e566
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:5
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+        outcome:
+          actionId: package-detail-action-menu:5
+          attempt: 1
+          claimToken: portable-c6b7f623dba4b66b6e2370396919a905085036952d489e022e761ceae196e566
+          inputHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+          outcomeId: 5bbf156c-3d95-4461-a55c-df1135b8a454
+          output:
+            handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+            handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+            proposal: >-
+              # Candidate technical design
+
+
+              Share one on-demand UIKit menu between the header and navigation
+              buttons on the detail page. Scope the interaction to those two
+              instances of PackageQueueButton. Resolve the current package,
+              installation, purchase and queue state when opening the menu and
+              again before a mutation. Dispatch transaction, update-block and
+              export actions to their existing handlers. Present sorted control
+              metadata read-only.
+
+
+              Retain an original depiction snapshot in PackageViewController for
+              both the local description and the asynchronously loaded native
+              depiction. Transform eligible visible prose, preserving Markdown
+              structure, links and actions. Key each translation request to the
+              package, depiction revision, reading mode and language pair.
+              Cancel or discard results on navigation, language changes and
+              replacement of the local snapshot. Render bilingual text next to
+              its corresponding source. Long-press selection uses the native
+              text editing menu wherever available, including selectable web
+              content.
+
+
+              Use the Apple service route employed by Irisin on supported
+              devices. Detect supported pairs and retry with device-only
+              translation if the system-preferred request fails. The packaged
+              Sileo app would need the translation entitlement in its existing
+              signing input. Limit that entitlement to the app. Retain
+              applicable MIT notices. Verify the signed package, translation
+              service access, selection and page restoration on the target
+              iPhone. Network routing and installed models depend on the system.
+              No spec patch.
+            requirementsEvidence:
+              ref: docs/openspec/changes/package-detail-action-menu
+            sourceEvidence:
+              ref: docs/openspec/changes/package-detail-action-menu
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 843551b725eab60624a82539a28c59a45f74adef7fed103fef22fe5fa38ff4c2
+            outcomeId: 5bbf156c-3d95-4461-a55c-df1135b8a454
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-9e1ea173ffe759568ba4b23af6cece7cdfe1c95380d179958f07d28d5f7a1543
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:7
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+        outcome:
+          actionId: package-detail-action-menu:7
+          attempt: 1
+          claimToken: portable-9e1ea173ffe759568ba4b23af6cece7cdfe1c95380d179958f07d28d5f7a1543
+          inputHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+          outcomeId: fd198101-85b7-42ab-bc52-89e0a376327b
+          output:
+            designDoc: docs/openspec/changes/package-detail-action-menu/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 5302128d674cc6e51ee6d68fe7d8e267df23416919867343b6831b12c9068342
+            outcomeId: fd198101-85b7-42ab-bc52-89e0a376327b
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-fca4486f887de15139f17f6da57e8b9a7e3f52571a89fa04720808ded75e5925
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:9
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 2cc676aea5d83a5ae37f1610e0525177022a16892bd87f690ce20f774c33919c
+        outcome:
+          actionId: package-detail-action-menu:9
+          attempt: 1
+          claimToken: portable-fca4486f887de15139f17f6da57e8b9a7e3f52571a89fa04720808ded75e5925
+          inputHash: 2cc676aea5d83a5ae37f1610e0525177022a16892bd87f690ce20f774c33919c
+          outcomeId: e483adfd-9a3f-4b48-b3b7-d96754d2ca02
+          output:
+            boundBranch: main
+            buildMode: autonomous
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: tdd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7191fb3f520e669af750e834530d9fee42f03b31ab0d5357aa5a90a25700d8ee
+            outcomeId: e483adfd-9a3f-4b48-b3b7-d96754d2ca02
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d2d689fb480a420d73728105a5a3cfaa2aa61c47041fa0f86b33a434b2f1d570
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:11
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+        outcome:
+          actionId: package-detail-action-menu:11
+          attempt: 1
+          claimToken: portable-d2d689fb480a420d73728105a5a3cfaa2aa61c47041fa0f86b33a434b2f1d570
+          inputHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+          outcomeId: 9249b01a-4ce3-41d9-97d4-7de1c6d9a0ca
+          output:
+            designEvidence:
+              contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+              ref: docs/openspec/changes/package-detail-action-menu/design.md
+            plan: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+            planEvidence:
+              contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+              ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 0ad20fdb6419bf5b3fb652098cd55a28ebafaf29245a96f1cd4812e0c1e1c8b8
+            outcomeId: 9249b01a-4ce3-41d9-97d4-7de1c6d9a0ca
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: detail-menu-build
+          token: portable-18d918efdc5bb96a4a5c662becfed2c7e17ab3d5eda51a2bdb21a728feba1d41
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:13
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 7d63a59d55002cd38745bd1e9b9444e611fbb98d616d3acd8b5c74f98e477ab0
+        outcome:
+          actionId: package-detail-action-menu:13
+          attempt: 1
+          claimToken: portable-18d918efdc5bb96a4a5c662becfed2c7e17ab3d5eda51a2bdb21a728feba1d41
+          inputHash: 7d63a59d55002cd38745bd1e9b9444e611fbb98d616d3acd8b5c74f98e477ab0
+          outcomeId: 492c77e8-b49d-49d3-9b83-b965fd745364
+          output:
+            checks:
+              - name: Release .20
+                note: Signed iPhone Release built and installed. Package database confirmed
+                  conversion.20 and Sileo launched.
+                result: passed
+              - name: Simulator regressions
+                note: 12 tests passed, including restored Markdown touch surface and link
+                  destination. Standalone translation/cache check passed.
+                result: passed
+              - name: HammerIt device acceptance
+                note: User confirmed the previous interaction works again and requested archive.
+                result: passed
+              - name: OpenSpec validation and git diff --check
+                note: Strict validation and whitespace check passed.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 38efe26cd8257bb50ec31a76a0752d03e77c216f7f78a752be95bd1c4f20f11f
+            outcomeId: 492c77e8-b49d-49d3-9b83-b965fd745364
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-605f79ca269d0035d579e7742c77bd17990560983d1837729e81042705285e67
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:14
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 2a48808f8f80157369a287fa58f4c708f2186fc46cf1d2c5200ec238cc56f018
+        outcome:
+          actionId: package-detail-action-menu:14
+          attempt: 1
+          claimToken: portable-605f79ca269d0035d579e7742c77bd17990560983d1837729e81042705285e67
+          inputHash: 2a48808f8f80157369a287fa58f4c708f2186fc46cf1d2c5200ec238cc56f018
+          outcomeId: f570b328-a89f-461c-9b43-107caca49337
+          output:
+            checks:
+              - name: Release .20
+                note: Signed iPhone Release built and installed. Package database confirmed
+                  conversion.20 and Sileo launched.
+                result: passed
+              - name: Simulator regressions
+                note: 12 tests passed, including restored Markdown touch surface and link
+                  destination. Standalone translation/cache check passed.
+                result: passed
+              - name: HammerIt device acceptance
+                note: User confirmed the previous interaction works again and requested archive.
+                result: passed
+              - name: OpenSpec validation and git diff --check
+                note: Strict validation and whitespace check passed.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 31f78143665e5683399826d4b81bacfb9f87ce97c63eea5c1f5dcaec3dcc05c5
+            outcomeId: f570b328-a89f-461c-9b43-107caca49337
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-4a57ba1e0152d8276920c6e8d73f976d5be7fb885ef2465110dc463f76f6c52f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:16
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: c158ae3466d41f6d1c199f9416e72adb2d691ba5344a04810843759dda7f256b
+        outcome:
+          actionId: package-detail-action-menu:16
+          attempt: 1
+          claimToken: portable-4a57ba1e0152d8276920c6e8d73f976d5be7fb885ef2465110dc463f76f6c52f
+          inputHash: c158ae3466d41f6d1c199f9416e72adb2d691ba5344a04810843759dda7f256b
+          outcomeId: 2e02ae5a-d03c-4b56-ae1e-cae8bbf42f1a
+          output:
+            summary: Archive device-tested conversion.20 and commit locally.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8f6686c48134e02723f8268fafed8f9478105ee80dac366f3108703bb9e22271
+            outcomeId: 2e02ae5a-d03c-4b56-ae1e-cae8bbf42f1a
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-1a19f61965e7c8a0e96ae75e501c03e59cf140c4ca6a241dddf0609f7bc55231
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:18
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 3cbae322a9cd795c1663f476db443bdb14804199fd921ce411e9678e97e8b7cb
+        outcome:
+          actionId: package-detail-action-menu:18
+          attempt: 1
+          claimToken: portable-1a19f61965e7c8a0e96ae75e501c03e59cf140c4ca6a241dddf0609f7bc55231
+          inputHash: 3cbae322a9cd795c1663f476db443bdb14804199fd921ce411e9678e97e8b7cb
+          outcomeId: 5daf8f95-50e5-41ad-8d3d-74ffae8c0a8c
+          output:
+            baseCommit: eb9ba6cda133b4e11a546439823078a73ce7030b
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageArchiveExportTests.swift
+              - Sileo Backend Tests/check_detail_translation.swift
+              - Sileo.xcodeproj/project.pbxproj
+              - Sileo/Entitlements.entitlements
+              - Sileo/Sileo/Base.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+              - Sileo/UI/PackageViewController/DepictionTranslation.swift
+              - Sileo/UI/PackageViewController/DepictionView/DepictionHeaderView/DepictionHeaderView.swift
+              - Sileo/UI/PackageViewController/DepictionView/DepictionLabelView/DepictionLabelView.swift
+              - Sileo/UI/PackageViewController/DepictionView/DepictionSubheaderView/DepictionSubheaderView.swift
+              - Sileo/UI/PackageViewController/DetailTranslationController.swift
+              - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              - Sileo/UI/PackageViewController/PackageButton/PackageVersionPicker.swift
+              - Sileo/UI/PackageViewController/PackageViewController.swift
+              - Sileo/UI/PackageViewController/SystemTranslator.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e9ba66267e07ef7c176e90711a9a12262b32883e52ba27aed910293b84cb6ccf
+            outcomeId: 5daf8f95-50e5-41ad-8d3d-74ffae8c0a8c
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-77a08efd9e442c900a7cdffa616fa01c0fb96217605df06ec9ac21cec3fb04ee
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: package-detail-action-menu:19
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: eacb0c3d7238aa3e147fcb449a80c982e4748030af50cca9a1e43e8b172b81d5
+        outcome:
+          actionId: package-detail-action-menu:19
+          artifacts: []
+          attempt: 1
+          claimToken: portable-77a08efd9e442c900a7cdffa616fa01c0fb96217605df06ec9ac21cec3fb04ee
+          inputHash: eacb0c3d7238aa3e147fcb449a80c982e4748030af50cca9a1e43e8b172b81d5
+          outcomeId: e2336416-cd9e-419c-87a5-e0b2d2936219
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3e2b7d95da11a818729e453e7d3f107dacdd68b6e10b9aceba2d55d813d02ece
+            outcomeId: e2336416-cd9e-419c-87a5-e0b2d2936219
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: package-detail-action-menu:20
+        input:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs: {}
+        inputHash: 7340cc364fec93853e68e07dae91494500ea9a9e417bec9999ebead0bb173de7
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: package-detail-action-menu
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      package-detail-action-menu:1:
+        results: {}
+        sequence: 1
+      package-detail-action-menu:11:
+        results: {}
+        sequence: 11
+      package-detail-action-menu:13:
+        results: {}
+        sequence: 13
+      package-detail-action-menu:14:
+        results: {}
+        sequence: 14
+      package-detail-action-menu:16:
+        results: {}
+        sequence: 16
+      package-detail-action-menu:18:
+        results: {}
+        sequence: 18
+      package-detail-action-menu:19:
+        results: {}
+        sequence: 19
+      package-detail-action-menu:20:
+        results: {}
+        sequence: 20
+      package-detail-action-menu:4:
+        results: {}
+        sequence: 4
+      package-detail-action-menu:5:
+        results: {}
+        sequence: 5
+      package-detail-action-menu:7:
+        results: {}
+        sequence: 7
+      package-detail-action-menu:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: package-detail-action-menu:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+              ref: docs/openspec/changes/package-detail-action-menu
+        proposalHash: e3238428b8c9507934dfd446658537e4103f6f7dd9d3fdc2567fa601dbd1ae6f
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+          choice: approved
+          proposalHash: e3238428b8c9507934dfd446658537e4103f6f7dd9d3fdc2567fa601dbd1ae6f
+      - id: package-detail-action-menu:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+              handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+              proposal: >-
+                # Candidate technical design
+
+
+                Share one on-demand UIKit menu between the header and navigation
+                buttons on the detail page. Scope the interaction to those two
+                instances of PackageQueueButton. Resolve the current package,
+                installation, purchase and queue state when opening the menu and
+                again before a mutation. Dispatch transaction, update-block and
+                export actions to their existing handlers. Present sorted
+                control metadata read-only.
+
+
+                Retain an original depiction snapshot in PackageViewController
+                for both the local description and the asynchronously loaded
+                native depiction. Transform eligible visible prose, preserving
+                Markdown structure, links and actions. Key each translation
+                request to the package, depiction revision, reading mode and
+                language pair. Cancel or discard results on navigation, language
+                changes and replacement of the local snapshot. Render bilingual
+                text next to its corresponding source. Long-press selection uses
+                the native text editing menu wherever available, including
+                selectable web content.
+
+
+                Use the Apple service route employed by Irisin on supported
+                devices. Detect supported pairs and retry with device-only
+                translation if the system-preferred request fails. The packaged
+                Sileo app would need the translation entitlement in its existing
+                signing input. Limit that entitlement to the app. Retain
+                applicable MIT notices. Verify the signed package, translation
+                service access, selection and page restoration on the target
+                iPhone. Network routing and installed models depend on the
+                system. No spec patch.
+              requirementsEvidence:
+                ref: docs/openspec/changes/package-detail-action-menu
+              sourceEvidence:
+                ref: docs/openspec/changes/package-detail-action-menu
+        proposalHash: ed67bf45af01200ac3ec97bdb6bd531346bc832da50c86c4bd68152862a88464
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-ed67bf45af01200ac3ec97bdb6bd531346bc832da50c86c4bd68152862a88464-approved
+          choice: approved
+          proposalHash: ed67bf45af01200ac3ec97bdb6bd531346bc832da50c86c4bd68152862a88464
+      - id: package-detail-action-menu:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+        proposalHash: 2469ff27892b5c71db9df1d87ce40a06e765d07ee95499f9c2b12d0cf601fc20
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-build-2469ff27892b5c71db9df1d87ce40a06e765d07ee95499f9c2b12d0cf601fc20-approved
+          choice: approved
+          proposalHash: 2469ff27892b5c71db9df1d87ce40a06e765d07ee95499f9c2b12d0cf601fc20
+      - id: package-detail-action-menu:17
+        stepId: full.archive.confirm
+        sequence: 17
+        status: resolved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.archive.prepare:
+              summary: Archive device-tested conversion.20 and commit locally.
+              targetBranch: main
+        proposalHash: 978aa82250488cfb20271bafc76b70f2f59b739783981351a69ae2b3337b9464
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-978aa82250488cfb20271bafc76b70f2f59b739783981351a69ae2b3337b9464-local
+          choice: local
+          proposalHash: 978aa82250488cfb20271bafc76b70f2f59b739783981351a69ae2b3337b9464
+    evidenceWaits:
+      - id: package-detail-action-menu:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/package-detail-action-menu
+          contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+          submissionId: 0f484682-f026-48bd-a804-f8e8e1077cf6
+      - id: package-detail-action-menu:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/package-detail-action-menu/design.md
+          contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+          submissionId: 14e04155-0b37-44db-bec4-d3029947b7f4
+      - id: package-detail-action-menu:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+          contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+          submissionId: 2fabc566-c575-47e6-b53e-29674ab0a42e
+      - id: package-detail-action-menu:15
+        stepId: full.verify.report.evidence
+        sequence: 15
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+          contentHash: 2a48808f8f80157369a287fa58f4c708f2186fc46cf1d2c5200ec238cc56f018
+          submissionId: ee0748ff-ab52-4c4c-b1a2-9336f93ad0f3
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 31
+  sourceHash: 9562cda39b8e538286d82cf7161ab6c06358d1855972dddcb74edc87a21a5ef6
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+              ref: docs/openspec/changes/package-detail-action-menu
+      - contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+        ref: docs/openspec/changes/package-detail-action-menu
+      - contentHash: 7d6970f18cab42956aa5d51b712ce411ab7fca2878e37eccad0f3e94b1efa1b3
+      - choice: approved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+              handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+              proposal: >-
+                # Candidate technical design
+
+
+                Share one on-demand UIKit menu between the header and navigation
+                buttons on the detail page. Scope the interaction to those two
+                instances of PackageQueueButton. Resolve the current package,
+                installation, purchase and queue state when opening the menu and
+                again before a mutation. Dispatch transaction, update-block and
+                export actions to their existing handlers. Present sorted
+                control metadata read-only.
+
+
+                Retain an original depiction snapshot in PackageViewController
+                for both the local description and the asynchronously loaded
+                native depiction. Transform eligible visible prose, preserving
+                Markdown structure, links and actions. Key each translation
+                request to the package, depiction revision, reading mode and
+                language pair. Cancel or discard results on navigation, language
+                changes and replacement of the local snapshot. Render bilingual
+                text next to its corresponding source. Long-press selection uses
+                the native text editing menu wherever available, including
+                selectable web content.
+
+
+                Use the Apple service route employed by Irisin on supported
+                devices. Detect supported pairs and retry with device-only
+                translation if the system-preferred request fails. The packaged
+                Sileo app would need the translation entitlement in its existing
+                signing input. Limit that entitlement to the app. Retain
+                applicable MIT notices. Verify the signed package, translation
+                service access, selection and page restoration on the target
+                iPhone. Network routing and installed models depend on the
+                system. No spec patch.
+              requirementsEvidence:
+                ref: docs/openspec/changes/package-detail-action-menu
+              sourceEvidence:
+                ref: docs/openspec/changes/package-detail-action-menu
+      - handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+        handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+        proposal: >-
+          # Candidate technical design
+
+
+          Share one on-demand UIKit menu between the header and navigation
+          buttons on the detail page. Scope the interaction to those two
+          instances of PackageQueueButton. Resolve the current package,
+          installation, purchase and queue state when opening the menu and again
+          before a mutation. Dispatch transaction, update-block and export
+          actions to their existing handlers. Present sorted control metadata
+          read-only.
+
+
+          Retain an original depiction snapshot in PackageViewController for
+          both the local description and the asynchronously loaded native
+          depiction. Transform eligible visible prose, preserving Markdown
+          structure, links and actions. Key each translation request to the
+          package, depiction revision, reading mode and language pair. Cancel or
+          discard results on navigation, language changes and replacement of the
+          local snapshot. Render bilingual text next to its corresponding
+          source. Long-press selection uses the native text editing menu
+          wherever available, including selectable web content.
+
+
+          Use the Apple service route employed by Irisin on supported devices.
+          Detect supported pairs and retry with device-only translation if the
+          system-preferred request fails. The packaged Sileo app would need the
+          translation entitlement in its existing signing input. Limit that
+          entitlement to the app. Retain applicable MIT notices. Verify the
+          signed package, translation service access, selection and page
+          restoration on the target iPhone. Network routing and installed models
+          depend on the system. No spec patch.
+        requirementsEvidence:
+          ref: docs/openspec/changes/package-detail-action-menu
+        sourceEvidence:
+          ref: docs/openspec/changes/package-detail-action-menu
+      - designDoc: docs/openspec/changes/package-detail-action-menu/design.md
+      - contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+        ref: docs/openspec/changes/package-detail-action-menu/design.md
+      - boundBranch: main
+        buildMode: autonomous
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: tdd
+      - choice: approved
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+      - designEvidence:
+          contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+          ref: docs/openspec/changes/package-detail-action-menu/design.md
+        plan: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+        planEvidence:
+          contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+          ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+      - contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+        ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+      - checks:
+          - name: Release .20
+            note: Signed iPhone Release built and installed. Package database confirmed
+              conversion.20 and Sileo launched.
+            result: passed
+          - name: Simulator regressions
+            note: 12 tests passed, including restored Markdown touch surface and link
+              destination. Standalone translation/cache check passed.
+            result: passed
+          - name: HammerIt device acceptance
+            note: User confirmed the previous interaction works again and requested archive.
+            result: passed
+          - name: OpenSpec validation and git diff --check
+            note: Strict validation and whitespace check passed.
+            result: passed
+        event: build-complete
+      - contentHash: 2a48808f8f80157369a287fa58f4c708f2186fc46cf1d2c5200ec238cc56f018
+        ref: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+      - checks:
+          - name: Release .20
+            note: Signed iPhone Release built and installed. Package database confirmed
+              conversion.20 and Sileo launched.
+            result: passed
+          - name: Simulator regressions
+            note: 12 tests passed, including restored Markdown touch surface and link
+              destination. Standalone translation/cache check passed.
+            result: passed
+          - name: HammerIt device acceptance
+            note: User confirmed the previous interaction works again and requested archive.
+            result: passed
+          - name: OpenSpec validation and git diff --check
+            note: Strict validation and whitespace check passed.
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+      - choice: local
+        proposal:
+          input:
+            change: package-detail-action-menu
+            changeDir: docs/openspec/changes/package-detail-action-menu
+            workspaceBaseline:
+              ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+          outputs:
+            full.archive.prepare:
+              summary: Archive device-tested conversion.20 and commit locally.
+              targetBranch: main
+      - summary: Archive device-tested conversion.20 and commit locally.
+        targetBranch: main
+      - baseCommit: eb9ba6cda133b4e11a546439823078a73ce7030b
+        deliveryAction: local
+        deliveryPaths:
+          - Sileo Backend Tests/PackageArchiveExportTests.swift
+          - Sileo Backend Tests/check_detail_translation.swift
+          - Sileo.xcodeproj/project.pbxproj
+          - Sileo/Entitlements.entitlements
+          - Sileo/Sileo/Base.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+          - Sileo/UI/PackageViewController/DepictionTranslation.swift
+          - Sileo/UI/PackageViewController/DepictionView/DepictionHeaderView/DepictionHeaderView.swift
+          - Sileo/UI/PackageViewController/DepictionView/DepictionLabelView/DepictionLabelView.swift
+          - Sileo/UI/PackageViewController/DepictionView/DepictionSubheaderView/DepictionSubheaderView.swift
+          - Sileo/UI/PackageViewController/DetailTranslationController.swift
+          - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+          - Sileo/UI/PackageViewController/PackageButton/PackageVersionPicker.swift
+          - Sileo/UI/PackageViewController/PackageViewController.swift
+          - Sileo/UI/PackageViewController/SystemTranslator.swift
+        targetBranch: main
+        verifiedBranch: main
+      - archiveDirectory: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu
+      - sequence: 9
+        value:
+          boundBranch: main
+          buildMode: autonomous
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: tdd
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: package-detail-action-menu
+              changeDir: docs/openspec/changes/package-detail-action-menu
+              workspaceBaseline:
+                ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+            outputs:
+              full.build.configure:
+                boundBranch: main
+                buildMode: autonomous
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: tdd
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: package-detail-action-menu
+              changeDir: docs/openspec/changes/package-detail-action-menu
+              workspaceBaseline:
+                ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+                handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+                proposal: >-
+                  # Candidate technical design
+
+
+                  Share one on-demand UIKit menu between the header and
+                  navigation buttons on the detail page. Scope the interaction
+                  to those two instances of PackageQueueButton. Resolve the
+                  current package, installation, purchase and queue state when
+                  opening the menu and again before a mutation. Dispatch
+                  transaction, update-block and export actions to their existing
+                  handlers. Present sorted control metadata read-only.
+
+
+                  Retain an original depiction snapshot in PackageViewController
+                  for both the local description and the asynchronously loaded
+                  native depiction. Transform eligible visible prose, preserving
+                  Markdown structure, links and actions. Key each translation
+                  request to the package, depiction revision, reading mode and
+                  language pair. Cancel or discard results on navigation,
+                  language changes and replacement of the local snapshot. Render
+                  bilingual text next to its corresponding source. Long-press
+                  selection uses the native text editing menu wherever
+                  available, including selectable web content.
+
+
+                  Use the Apple service route employed by Irisin on supported
+                  devices. Detect supported pairs and retry with device-only
+                  translation if the system-preferred request fails. The
+                  packaged Sileo app would need the translation entitlement in
+                  its existing signing input. Limit that entitlement to the app.
+                  Retain applicable MIT notices. Verify the signed package,
+                  translation service access, selection and page restoration on
+                  the target iPhone. Network routing and installed models depend
+                  on the system. No spec patch.
+                requirementsEvidence:
+                  ref: docs/openspec/changes/package-detail-action-menu
+                sourceEvidence:
+                  ref: docs/openspec/changes/package-detail-action-menu
+      - sequence: 7
+        value:
+          designDoc: docs/openspec/changes/package-detail-action-menu/design.md
+      - sequence: 8
+        value:
+          contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+          ref: docs/openspec/changes/package-detail-action-menu/design.md
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/package-detail-action-menu/proposal.md
+          handoffHash: 1e7b65b5ffd5965c58e03ec8de05109cc830e6dd64a166f7f04641b00f87ab87
+          proposal: >-
+            # Candidate technical design
+
+
+            Share one on-demand UIKit menu between the header and navigation
+            buttons on the detail page. Scope the interaction to those two
+            instances of PackageQueueButton. Resolve the current package,
+            installation, purchase and queue state when opening the menu and
+            again before a mutation. Dispatch transaction, update-block and
+            export actions to their existing handlers. Present sorted control
+            metadata read-only.
+
+
+            Retain an original depiction snapshot in PackageViewController for
+            both the local description and the asynchronously loaded native
+            depiction. Transform eligible visible prose, preserving Markdown
+            structure, links and actions. Key each translation request to the
+            package, depiction revision, reading mode and language pair. Cancel
+            or discard results on navigation, language changes and replacement
+            of the local snapshot. Render bilingual text next to its
+            corresponding source. Long-press selection uses the native text
+            editing menu wherever available, including selectable web content.
+
+
+            Use the Apple service route employed by Irisin on supported devices.
+            Detect supported pairs and retry with device-only translation if the
+            system-preferred request fails. The packaged Sileo app would need
+            the translation entitlement in its existing signing input. Limit
+            that entitlement to the app. Retain applicable MIT notices. Verify
+            the signed package, translation service access, selection and page
+            restoration on the target iPhone. Network routing and installed
+            models depend on the system. No spec patch.
+          requirementsEvidence:
+            ref: docs/openspec/changes/package-detail-action-menu
+          sourceEvidence:
+            ref: docs/openspec/changes/package-detail-action-menu
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: package-detail-action-menu
+              changeDir: docs/openspec/changes/package-detail-action-menu
+              workspaceBaseline:
+                ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+                ref: docs/openspec/changes/package-detail-action-menu
+      - sequence: 2
+        value:
+          contentHash: 32f462ca6a52fc7ec6a0630177caa9b1fd143e6670d31109a0af70d5cb1f4232
+          ref: docs/openspec/changes/package-detail-action-menu
+      - sequence: 4
+        value:
+          contentHash: 7d6970f18cab42956aa5d51b712ce411ab7fca2878e37eccad0f3e94b1efa1b3
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: d7d5075087352ff3f526bfeb0ef11d826b0d7303e496bbd25177ef91ac7a6f81
+            ref: docs/openspec/changes/package-detail-action-menu/design.md
+          plan: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+          planEvidence:
+            contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+            ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+      - sequence: 12
+        value:
+          contentHash: 75ca3f6482b7814eb61016631f6dc9905bac9600011300e07770fddec24a4856
+          ref: docs/superpowers/plans/2026-12-09-package-detail-action-menu.md
+      - sequence: 13
+        value:
+          checks:
+            - name: Release .20
+              note: Signed iPhone Release built and installed. Package database confirmed
+                conversion.20 and Sileo launched.
+              result: passed
+            - name: Simulator regressions
+              note: 12 tests passed, including restored Markdown touch surface and link
+                destination. Standalone translation/cache check passed.
+              result: passed
+            - name: HammerIt device acceptance
+              note: User confirmed the previous interaction works again and requested archive.
+              result: passed
+            - name: OpenSpec validation and git diff --check
+              note: Strict validation and whitespace check passed.
+              result: passed
+          event: build-complete
+      - sequence: 15
+        value:
+          contentHash: 2a48808f8f80157369a287fa58f4c708f2186fc46cf1d2c5200ec238cc56f018
+          ref: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+      - sequence: 14
+        value:
+          checks:
+            - name: Release .20
+              note: Signed iPhone Release built and installed. Package database confirmed
+                conversion.20 and Sileo launched.
+              result: passed
+            - name: Simulator regressions
+              note: 12 tests passed, including restored Markdown touch surface and link
+                destination. Standalone translation/cache check passed.
+              result: passed
+            - name: HammerIt device acceptance
+              note: User confirmed the previous interaction works again and requested archive.
+              result: passed
+            - name: OpenSpec validation and git diff --check
+              note: Strict validation and whitespace check passed.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-package-detail-action-menu-verify.md
+      - sequence: 17
+        value:
+          choice: local
+          proposal:
+            input:
+              change: package-detail-action-menu
+              changeDir: docs/openspec/changes/package-detail-action-menu
+              workspaceBaseline:
+                ref: 79c373ab-c1e9-4dfa-acbb-7aea621b2d4f
+            outputs:
+              full.archive.prepare:
+                summary: Archive device-tested conversion.20 and commit locally.
+                targetBranch: main
+      - sequence: 16
+        value:
+          summary: Archive device-tested conversion.20 and commit locally.
+          targetBranch: main
+      - sequence: 18
+        value:
+          baseCommit: eb9ba6cda133b4e11a546439823078a73ce7030b
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageArchiveExportTests.swift
+            - Sileo Backend Tests/check_detail_translation.swift
+            - Sileo.xcodeproj/project.pbxproj
+            - Sileo/Entitlements.entitlements
+            - Sileo/Sileo/Base.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+            - Sileo/UI/PackageViewController/DepictionTranslation.swift
+            - Sileo/UI/PackageViewController/DepictionView/DepictionHeaderView/DepictionHeaderView.swift
+            - Sileo/UI/PackageViewController/DepictionView/DepictionLabelView/DepictionLabelView.swift
+            - Sileo/UI/PackageViewController/DepictionView/DepictionSubheaderView/DepictionSubheaderView.swift
+            - Sileo/UI/PackageViewController/DetailTranslationController.swift
+            - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+            - Sileo/UI/PackageViewController/PackageButton/PackageVersionPicker.swift
+            - Sileo/UI/PackageViewController/PackageViewController.swift
+            - Sileo/UI/PackageViewController/SystemTranslator.swift
+          targetBranch: main
+          verifiedBranch: main
+      - sequence: 19
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-package-detail-action-menu
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 33
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 34
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 35
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 16
+        left: 38
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 41
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 36
+        height: 5
+      - key: full.archive.preflight
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: 44
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 39
+        right: 27
+        height: 2
+      - key: full.archive.prepare
+        value: 16
+        left: 45
+        right: 46
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 47
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 48
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 18
+        left: 50
+        right: 51
+        height: 2
+      - key: full.archive.prepare
+        value: 16
+        left: 52
+        right: 46
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 53
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 54
+        right: 36
+        height: 5
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 57
+        height: 2
+      - key: full.design.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 59
+        right: 60
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 62
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 61
+        right: 63
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 58
+        right: 64
+        height: 4
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 30
+        left: 66
+        right: 67
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 68
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 69
+        right: 64
+        height: 4
+      - key: full.build.execute
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 71
+        height: 2
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: 67
+        height: 2
+      - key: full.build.plan
+        value: 29
+        left: 72
+        right: 73
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 74
+        right: 64
+        height: 4
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 32
+        left: null
+        right: 77
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: 76
+        right: 78
+        height: 3
+      - key: full.open.confirm
+        value: 26
+        left: 61
+        right: 79
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 74
+        right: 80
+        height: 5
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 35
+        left: 82
+        right: 83
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 84
+        right: 71
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 85
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 86
+        right: 80
+        height: 5
+      - key: full.archive.preflight
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: 88
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 83
+        right: 71
+        height: 2
+      - key: full.archive.prepare
+        value: 35
+        left: 89
+        right: 90
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 91
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 92
+        right: 80
+        height: 5
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 37
+        left: 94
+        right: 95
+        height: 2
+      - key: full.archive.prepare
+        value: 35
+        left: 96
+        right: 90
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 97
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 98
+        right: 80
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: 100
+        right: 101
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 103
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 100
+        right: 104
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 106
+        right: 107
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 108
+        right: 104
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 110
+        right: 111
+        height: 2
+      - key: full.design.handoff
+        value: 24
+        left: 112
+        right: 107
+        height: 3
+      - key: full.open.confirm
+        value: 26
+        left: 113
+        right: 104
+        height: 4
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: 115
+        height: 2
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 118
+        right: 119
+        height: 2
+      - key: full.open
+        value: 25
+        left: 117
+        right: 120
+        height: 3
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 123
+        right: 124
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 122
+        right: 125
+        height: 3
+      - key: full.open
+        value: 25
+        left: 126
+        right: 120
+        height: 4
+      - key: full.archive.prepare
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 19
+        left: 128
+        right: 129
+        height: 2
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: 131
+        height: 2
+      - key: full.build.execute
+        value: 31
+        left: 130
+        right: 132
+        height: 3
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 32
+        left: 134
+        right: 135
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 118
+        right: 136
+        height: 3
+      - key: full.open
+        value: 25
+        left: 125
+        right: 137
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 133
+        right: 138
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 141
+        right: 142
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 144
+        right: 145
+        height: 2
+      - key: full.open
+        value: 25
+        left: 143
+        right: 146
+        height: 3
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 148
+        right: 149
+        height: 2
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 151
+        right: 152
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 150
+        right: 153
+        height: 3
+      - key: full.open
+        value: 25
+        left: 154
+        right: 146
+        height: 4
+      - key: full.build.execute
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: 156
+        right: 157
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 148
+        right: 158
+        height: 3
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: 160
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 144
+        right: 161
+        height: 3
+      - key: full.open
+        value: 25
+        left: 153
+        right: 162
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 159
+        right: 163
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 37
+      - 43
+      - 49
+      - 55
+      - 65
+      - 70
+      - 75
+      - 81
+      - 87
+      - 93
+      - 99
+      - 102
+      - 105
+      - 109
+      - 114
+      - 116
+      - 121
+      - 127
+      - 139
+      - 140
+      - 147
+      - 155
+      - 164
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actionContexts
+          - package-detail-action-menu:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - package-detail-action-menu:11
+          - results
+        map: 12
+      - path:
+          - actionContexts
+          - package-detail-action-menu:13
+          - results
+        map: 13
+      - path:
+          - actionContexts
+          - package-detail-action-menu:14
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - package-detail-action-menu:16
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - package-detail-action-menu:18
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - package-detail-action-menu:19
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - package-detail-action-menu:20
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - package-detail-action-menu:4
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - package-detail-action-menu:5
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - package-detail-action-menu:7
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - package-detail-action-menu:9
+          - results
+        map: 22
+      - path:
+          - outputs
+        map: 18
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 23
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 24
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 25
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 26
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 27
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 28
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 29
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 30
+  storageHash: 997a8fb632ef5225e45b0c87a631014935b0656415e7166aa085e37e0bc07525
+check_epoch: 6
+change_id: f957476b-1215-48b8-b5fb-dfb72ee166b7

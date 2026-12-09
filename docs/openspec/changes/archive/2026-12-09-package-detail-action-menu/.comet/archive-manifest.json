@@ -1,0 +1,52 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "package-detail-action-menu",
+    "actionId": "package-detail-action-menu:19",
+    "attempt": 1,
+    "inputHash": "eacb0c3d7238aa3e147fcb449a80c982e4748030af50cca9a1e43e8b172b81d5",
+    "claimToken": "portable-77a08efd9e442c900a7cdffa616fa01c0fb96217605df06ec9ac21cec3fb04ee"
+  },
+  "activeRef": "docs/openspec/changes/package-detail-action-menu",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.comet/build-checkpoint-input.json",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.comet/build-config.json",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.comet/release-checks.json",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/design.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/specs/depiction-translation/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/specs/package-detail-actions/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-package-detail-action-menu/walkthrough.html",
+    "docs/openspec/specs/depiction-translation/spec.md",
+    "docs/openspec/specs/package-archive-sharing/spec.md",
+    "docs/openspec/specs/package-detail-actions/spec.md",
+    "docs/superpowers/plans/2026-12-09-package-detail-action-menu.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/package-detail-action-menu/.comet/archive-requirements.json",
+    "docs/openspec/changes/package-detail-action-menu/.comet/build-checkpoint-input.json",
+    "docs/openspec/changes/package-detail-action-menu/.comet/build-config.json",
+    "docs/openspec/changes/package-detail-action-menu/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/package-detail-action-menu/.comet/release-checks.json",
+    "docs/openspec/changes/package-detail-action-menu/.openspec.yaml",
+    "docs/openspec/changes/package-detail-action-menu/design.md",
+    "docs/openspec/changes/package-detail-action-menu/proposal.md",
+    "docs/openspec/changes/package-detail-action-menu/specs/depiction-translation/spec.md",
+    "docs/openspec/changes/package-detail-action-menu/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/package-detail-action-menu/specs/package-detail-actions/spec.md",
+    "docs/openspec/changes/package-detail-action-menu/tasks.md",
+    "docs/openspec/changes/package-detail-action-menu/walkthrough.html"
+  ]
+}

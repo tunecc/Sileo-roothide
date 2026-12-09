@@ -366,3 +366,20 @@
 "Queue_StepDone" = "Complete";
 "Queue_StepPending" = "Pending";
 "Queue_StepFailed" = "Failed";
+
+"Translate" = "Translate";
+"Original" = "Original";
+"Translated" = "Translated";
+"Compared" = "Compared";
+"Translation Unavailable" = "Translation Unavailable";
+"Detect Language" = "Detect Language";
+"Source Language" = "Source Language";
+"Target Language" = "Target Language";
+"Nothing to Translate" = "Nothing to Translate";
+"Unsupported Language Pair" = "Unsupported Language Pair";
+"Translating…" = "Translating…";
+"View Package Info" = "View Package Info";
+"Block Updates" = "Block Updates";
+"Choose Install Version" = "Choose Install Version";
+"Choose Download Version" = "Choose Download Version";
+"Current Local Version" = "Current Selection: Local Version";

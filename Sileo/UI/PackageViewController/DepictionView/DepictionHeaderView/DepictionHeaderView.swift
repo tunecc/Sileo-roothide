@@ -38,6 +38,7 @@ class DepictionHeaderView: DepictionBaseView {
             headerLabel?.textColor = UIColor(white: 175.0/255.0, alpha: 1)
             headerLabel?.font = UIFont.systemFont(ofSize: fontSize)
         }
+        headerLabel?.numberOfLines = title.contains("\n") ? 0 : 1
         headerLabel?.text = title
 
         let alignment = (dictionary["alignment"] as? Int) ?? 0
@@ -67,22 +68,20 @@ class DepictionHeaderView: DepictionBaseView {
         headerLabel?.textColor = .sileoLabel
     }
 
+    private func textHeight(width: CGFloat) -> CGFloat {
+        guard let label = headerLabel, label.numberOfLines == 0 else { return 26 }
+        let size = CGSize(width: max(1, width - (useMargins ? 32 : 0)), height: .greatestFiniteMagnitude)
+        return max(26, ceil(label.sizeThatFits(size).height))
+    }
+
     override func depictionHeight(width: CGFloat) -> CGFloat {
-        guard useMargins else {
-            return 26
-        }
-        guard useBottomMargin else {
-            return 34
-        }
-        return 42
+        textHeight(width: width) + (useMargins ? (useBottomMargin ? 16 : 8) : 0)
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        if useMargins {
-            headerLabel?.frame = CGRect(x: 16, y: 8, width: self.bounds.width - 32, height: 26)
-        } else {
-            headerLabel?.frame = CGRect(origin: .zero, size: CGSize(width: self.bounds.width, height: 26))
-        }
+        let inset: CGFloat = useMargins ? 16 : 0
+        headerLabel?.frame = CGRect(x: inset, y: useMargins ? 8 : 0, width: bounds.width - inset * 2,
+                                    height: textHeight(width: bounds.width))
     }
 }

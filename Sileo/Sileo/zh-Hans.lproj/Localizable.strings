@@ -361,3 +361,20 @@
 "Queue_StepDone" = "已完成";
 "Queue_StepPending" = "待处理";
 "Queue_StepFailed" = "失败";
+
+"Translate" = "翻译";
+"Original" = "原文";
+"Translated" = "译文";
+"Compared" = "对照";
+"Translation Unavailable" = "翻译服务不可用";
+"Detect Language" = "自动识别";
+"Source Language" = "源语言";
+"Target Language" = "目标语言";
+"Nothing to Translate" = "没有需要翻译的内容";
+"Unsupported Language Pair" = "不支持这组语言";
+"Translating…" = "正在翻译…";
+"View Package Info" = "查看包信息";
+"Block Updates" = "屏蔽更新";
+"Choose Install Version" = "选择安装版本";
+"Choose Download Version" = "选择下载版本";
+"Current Local Version" = "当前选择：本地版本";

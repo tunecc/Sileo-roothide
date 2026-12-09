@@ -272,3 +272,20 @@
 "Disabled_Sources_Auto_Timeout_Section" = "自動停用 - 逾時";
 "Disabled_Sources_Auto_HTTP_Section" = "自動停用 - 網站錯誤";
 "Disabled_Sources_Empty" = "沒有已停用的軟體源";
+
+"Translate" = "翻譯";
+"Original" = "原文";
+"Translated" = "譯文";
+"Compared" = "對照";
+"Translation Unavailable" = "翻譯服務無法使用";
+"Detect Language" = "自動偵測";
+"Source Language" = "來源語言";
+"Target Language" = "目標語言";
+"Nothing to Translate" = "沒有需要翻譯的內容";
+"Unsupported Language Pair" = "不支援這組語言";
+"Translating…" = "正在翻譯…";
+"View Package Info" = "檢視套件資訊";
+"Block Updates" = "封鎖更新";
+"Choose Install Version" = "選擇安裝版本";
+"Choose Download Version" = "選擇下載版本";
+"Current Local Version" = "目前選擇：本機版本";

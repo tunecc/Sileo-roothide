@@ -1,0 +1,7 @@
+# Candidate technical design
+
+Share one on-demand UIKit menu between the header and navigation buttons on the detail page. Scope the interaction to those two instances of PackageQueueButton. Resolve the current package, installation, purchase and queue state when opening the menu and again before a mutation. Dispatch transaction, update-block and export actions to their existing handlers. Present sorted control metadata read-only.
+
+Retain an original depiction snapshot in PackageViewController for both the local description and the asynchronously loaded native depiction. Transform eligible visible prose, preserving Markdown structure, links and actions. Key each translation request to the package, depiction revision, reading mode and language pair. Cancel or discard results on navigation, language changes and replacement of the local snapshot. Render bilingual text next to its corresponding source. Long-press selection uses the native text editing menu wherever available, including selectable web content.
+
+Use the Apple service route employed by Irisin on supported devices. Detect supported pairs and retry with device-only translation if the system-preferred request fails. The packaged Sileo app would need the translation entitlement in its existing signing input. Limit that entitlement to the app. Retain applicable MIT notices. Verify the signed package, translation service access, selection and page restoration on the target iPhone. Network routing and installed models depend on the system. No spec patch.

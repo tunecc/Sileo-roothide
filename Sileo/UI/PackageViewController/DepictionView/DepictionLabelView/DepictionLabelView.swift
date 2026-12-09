@@ -69,6 +69,7 @@ class DepictionLabelView: DepictionBaseView {
 
         label.textColor = textColor
         label.font = UIFont.systemFont(ofSize: fontSize, weight: weight)
+        label.numberOfLines = text.contains("\n") ? 0 : 1
         label.text = text
 
         let alignment = (dictionary["alignment"] as? Int) ?? 0
@@ -117,7 +118,9 @@ class DepictionLabelView: DepictionBaseView {
     }
     
     override func depictionHeight(width: CGFloat) -> CGFloat {
-        20 + margins.top + margins.bottom
+        let available = CGSize(width: max(1, width - margins.left - margins.right), height: .greatestFiniteMagnitude)
+        let height = label.numberOfLines == 0 ? max(20, ceil(label.sizeThatFits(available).height)) : 20
+        return height + margins.top + margins.bottom
     }
 
     override func layoutSubviews() {
