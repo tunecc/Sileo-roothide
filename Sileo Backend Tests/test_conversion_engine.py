@@ -16,6 +16,8 @@ def setUpModule():
     shutil.copytree(ROOT / "Sileo/Contrib/RootHidePatcher", engine)
     subprocess.run(["xcrun", "clang++", "-std=c++17", ROOT / "Tools/PackageArchive/main.cpp",
                     "-larchive", "-o", engine / "archive-reader"], check=True)
+    subprocess.run(["xcrun", "clang", "-fobjc-arc", ROOT / "Tools/PackageArchive/plist-to-xml.m",
+                    "-framework", "Foundation", "-o", engine / "plist-to-xml"], check=True)
     ENGINE = engine / "patch.sh"
 
 def tearDownModule():
@@ -23,6 +25,18 @@ def tearDownModule():
 
 
 class ConversionEngineTests(unittest.TestCase):
+    def test_plist_normalization(self):
+        helper = ENGINE.with_name("plist-to-xml")
+        value = {"ProgramArguments": ["/var/jb/usr/bin/example"], "Flag": True}
+        for fmt in (plistlib.FMT_BINARY, plistlib.FMT_XML):
+            result = subprocess.run([helper], input=plistlib.dumps(value, fmt=fmt),
+                                    check=True, capture_output=True)
+            self.assertTrue(result.stdout.startswith(b"<?xml"))
+            self.assertEqual(plistlib.loads(result.stdout), value)
+        invalid = subprocess.run([helper], input=b"invalid input !", capture_output=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertEqual(invalid.stdout, b"")
+
     def test_universal_signature_preserves_each_slice(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

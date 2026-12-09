@@ -1,0 +1,1 @@
+Keep the size label in the existing vertical header stack. Read the local DEB or archive Size in bytes. For an installed record look up its identifier, architecture and version in active repositories. Do not substitute the latest version. Convert Installed-Size from KiB to bytes when falling back. Display the formatted value without a prefix, or an em dash if unavailable.

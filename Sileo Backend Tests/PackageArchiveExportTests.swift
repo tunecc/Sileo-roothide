@@ -191,6 +191,63 @@ extension PackageArchiveExportTests {
         XCTAssertEqual(reopened.languageMenu(source: true).subtitle, String(localizationKey: "Detect Language"))
     }
 
+    @available(iOS 15, *)
+    @MainActor
+    func testLongPressProviderSwitchKeepsExternalGesture() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let controller = DetailTranslationController(defaults: defaults)
+        let body = UIView()
+        let external = UILongPressGestureRecognizer()
+        body.addGestureRecognizer(external)
+        controller.updateLongPress(on: body)
+        XCTAssertEqual(body.gestureRecognizers, [external])
+        DetailLongPressProvider.sileo.save(in: defaults)
+        XCTAssertEqual(DetailLongPressProvider.current(in: try XCTUnwrap(UserDefaults(suiteName: suite))), .sileo)
+        controller.updateLongPress(on: body)
+        controller.updateLongPress(on: body)
+        XCTAssertEqual(body.gestureRecognizers?.count, 2)
+        DetailLongPressProvider.external.save(in: defaults)
+        controller.updateLongPress(on: body)
+        XCTAssertEqual(body.gestureRecognizers, [external])
+        XCTAssertTrue(external.isEnabled)
+    }
+
+    func testDetailSizeDistinguishesArchiveAndInstalledBytes() throws {
+        let package = Package(package: "fixture.detail-size", version: "1")
+        XCTAssertEqual(package.detailSize(repositories: []), .unknown)
+        package.installedSize = 5
+        package.size = "invalid"
+        XCTAssertEqual(package.detailSize(repositories: []), .installed(5120))
+        package.size = "1023"
+        XCTAssertEqual(package.detailSize(repositories: []), .archive(1023))
+
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try Data(repeating: 0, count: 113).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        package.local_deb = url.path
+        XCTAssertEqual(package.detailSize(repositories: []), .archive(113))
+    }
+
+    func testDetailSizeOnlyUsesMatchingInstalledBuild() {
+        let installed = Package(package: "fixture.sizes", version: "1")
+        installed.fromStatusFile = true
+        installed.architecture = "all"
+        installed.installedSize = 2
+        let candidate = Package(package: installed.package, version: "2")
+        candidate.architecture = "all"
+        candidate.size = "130"
+        let repo = Repo()
+        repo.packageDict = ["all": [installed.package: ["2": candidate]]]
+        XCTAssertEqual(installed.detailSize(repositories: [repo]), .installed(2048))
+        candidate.version = "1"
+        repo.packageDict = ["all": [installed.package: ["1": candidate]]]
+        XCTAssertEqual(installed.detailSize(repositories: [repo]), .archive(130))
+        installed.architecture = "other"
+        XCTAssertEqual(installed.detailSize(repositories: [repo]), .installed(2048))
+    }
+
     @MainActor
     func testDetailMarkdownKeepsOriginalTouchSurfaceAndLinkDestination() throws {
         let host = PackageViewController()

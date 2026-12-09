@@ -342,7 +342,12 @@ done
         $SED -i 's|/-var/jb-|/var/jb|g' "$file"
     fi
     if [ "${fname##*.}" == "plist" ]; then
-        plutil -convert xml1 "$file" >/dev/null
+        # Stage the XML before overwriting the workspace copy; preserve its mode.
+        if ! "$script_directory/plist-to-xml" < "$file" > "$signature_directory/normalized.plist"; then
+            printf 'Failed to normalize plist: %s\n' "$fpath" >&2
+            exit 1
+        fi
+        cat "$signature_directory/normalized.plist" > "$file"
         if [[ {/Library/LaunchDaemons} =~ $(dirname "$fpath") ]]; then
             $SED -i 's|/var/jb/|/|g' "$file"
         elif [[ {/Library/libSandy} =~ $(dirname "$fpath") ]]; then

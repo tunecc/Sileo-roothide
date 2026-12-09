@@ -99,6 +99,7 @@ extension SettingsViewController { // UITableViewDataSource
         case 1: // Themes
             return 5
         case 2:
+            if #available(iOS 15, *), SystemTranslator.isPresent { return 14 }
             return 13
         case 3: // About section
             return 5
@@ -172,6 +173,13 @@ extension SettingsViewController { // UITableViewDataSource
                 fatalError("You done goofed")
             }
         case 2:
+            if indexPath.row == 13 {
+                let cell = self.reusableCell(withStyle: .subtitle, reuseIdentifier: "DetailLongPressProviderCell")
+                cell.textLabel?.text = String(localizationKey: "Description Long Press")
+                cell.detailTextLabel?.text = DetailLongPressProvider.current().title
+                cell.accessoryType = .disclosureIndicator
+                return cell
+            }
             if indexPath.row == 12 {
                 let cell = self.reusableCell(withStyle: .value1, reuseIdentifier: "BlockedUpdatesCell")
                 cell.textLabel?.text = String(localizationKey: "Blocked_Updates_Title")
@@ -324,6 +332,8 @@ extension SettingsViewController { // UITableViewDataSource
             } else if indexPath.row == 12 {
                 let vc = BlockedUpdatesViewController(style: .grouped)
                 self.navigationController?.pushViewController(vc, animated: true)
+            } else if indexPath.row == 13 {
+                navigationController?.pushViewController(DetailLongPressSettingsController(style: .grouped), animated: true)
             }
         case 3: // About section
             switch indexPath.row {
@@ -1934,5 +1944,29 @@ final class DisabledSourcesViewController: BaseSettingsViewController {
             return repo.entryFile.hasSuffix("/sileo.sources")
         }
         return repo.url?.host != "apt.bingner.com"
+    }
+}
+
+private final class DetailLongPressSettingsController: UITableViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = String(localizationKey: "Description Long Press")
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        DetailLongPressProvider.allCases.count
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let provider = DetailLongPressProvider.allCases[indexPath.row]
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
+        cell.textLabel?.text = provider.title
+        cell.accessoryType = provider == .current() ? .checkmark : .none
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        DetailLongPressProvider.allCases[indexPath.row].save()
+        tableView.reloadData()
     }
 }

@@ -1,0 +1,1349 @@
+# comet-execution: managed-run
+change_id: b35d1d73-26ff-46ed-8cfc-e8ac5935e2b9
+workflow: tweak
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: e4e30f6bd8b6d8497b5a2a737d1f763c8382c3880edfdd25f377c18ae1cf0f63
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: show-package-detail-size
+    revision: 1
+    workflow:
+      id: comet-classic-tweak
+      version: "2"
+      hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    definitionHashes:
+      '["comet-classic-tweak","2"]': 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    initialStateHash: a6a4aec866257ed6ed674a2d64a0cf8e707355f67476beaf986553156eef4f29
+    input:
+      change: show-package-detail-size
+      changeDir: docs/openspec/changes/show-package-detail-size
+      workspaceBaseline:
+        ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+      boundBranch: main
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: tweak
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-eb53591bab36afedba6b36c4eafe058f8472dc43bd1bdab1b676cd7db0e3bec4
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:1
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs: {}
+        inputHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+        outcome:
+          actionId: show-package-detail-size:1
+          attempt: 1
+          claimToken: portable-eb53591bab36afedba6b36c4eafe058f8472dc43bd1bdab1b676cd7db0e3bec4
+          inputHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+          outcomeId: 4b84aa6b-bee4-4ee3-8ce8-a17b95f2c0d1
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/show-package-detail-size
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2fb4b8f2e7ab24033fd4f6c50ff0596fa342c351854f04dae1ed408fb033a507
+            outcomeId: 4b84aa6b-bee4-4ee3-8ce8-a17b95f2c0d1
+        reconciliations: []
+        ref: comet-tweak
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: package-detail-size-build
+          token: portable-0676dfd1548b061e29964ccbf9a07df53936dfe265f78114e8b6f30f138ee1ff
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:3
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+        inputHash: bed708b81abcca019d355d24a3ea6c261e79780efc755e0a3f809dab7666c674
+        outcome:
+          actionId: show-package-detail-size:3
+          attempt: 1
+          claimToken: portable-0676dfd1548b061e29964ccbf9a07df53936dfe265f78114e8b6f30f138ee1ff
+          inputHash: bed708b81abcca019d355d24a3ea6c261e79780efc755e0a3f809dab7666c674
+          outcomeId: 62c20f7f-6fc0-411a-bed6-e62968a5dd67
+          output:
+            checks:
+              - name: Simulator regressions
+                note: 15 tests passed, including two focused size resolution tests.
+                result: passed
+              - name: Header order and localization
+                note: Name, author and size outlets verified in vertical stack. English and both
+                  Chinese strings tables validated.
+                result: passed
+              - name: Release and device installation
+                note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                  and Sileo was in the foreground.
+                result: passed
+              - name: Specification and whitespace
+                note: OpenSpec strict validation and git diff --check passed.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e0a82c9c9d2d318d5683b2909e8ac3e232428bd19fdca67fc9993213110dfbf8
+            outcomeId: 62c20f7f-6fc0-411a-bed6-e62968a5dd67
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-616611d191a4a30cbee959bc0fa3bec258eeef74878626be0d472c1c370b77fc
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:4
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+        inputHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+        outcome:
+          actionId: show-package-detail-size:4
+          attempt: 1
+          claimToken: portable-616611d191a4a30cbee959bc0fa3bec258eeef74878626be0d472c1c370b77fc
+          inputHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+          outcomeId: 483a2dcf-e9d6-4128-81b8-49f400e73ccc
+          output:
+            checks:
+              - name: Simulator regressions
+                note: 15 tests passed, including two focused size resolution tests.
+                result: passed
+              - name: Header order and localization
+                note: Name, author and size outlets verified in vertical stack. English and both
+                  Chinese strings tables validated.
+                result: passed
+              - name: Release and device installation
+                note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                  and Sileo was in the foreground.
+                result: passed
+              - name: Specification and whitespace
+                note: OpenSpec strict validation and git diff --check passed.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: a55be9f7da76408c5383b79563f5e41c8ce838fbed5beaf38d798ecd45916447
+            outcomeId: 483a2dcf-e9d6-4128-81b8-49f400e73ccc
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-9b6a87e1155324ffdb309c8954135879cbc0be8cbc14196e5121e6da406fc1ca
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:6
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+            tweak.verify.report.evidence:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        inputHash: d18a0d13883d1b6d77956d9cd3d94a37e66d2900311b7618429f95d0bc6645b3
+        outcome:
+          actionId: show-package-detail-size:6
+          attempt: 1
+          claimToken: portable-9b6a87e1155324ffdb309c8954135879cbc0be8cbc14196e5121e6da406fc1ca
+          inputHash: d18a0d13883d1b6d77956d9cd3d94a37e66d2900311b7618429f95d0bc6645b3
+          outcomeId: b01261f4-3351-4df9-88aa-b8c4cac1e6d4
+          output:
+            summary: Archive final value-only size header and local conversion.24 delivery
+              with the long-press setting and device-verified WCRefine
+              conversion fix.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4bd70d6bf3f4b66dc12a08d7095777fd9c24c183708a6081e98a81326932314f
+            outcomeId: b01261f4-3351-4df9-88aa-b8c4cac1e6d4
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-e655216320ec29a653fd49078c95fb5b9079088a906159f318b86d08c3cead35
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:8
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+            tweak.archive.prepare:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+            tweak.verify.report.evidence:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        inputHash: 825cd76b9e4b0e4ee22fdcdf37a9f797214c6c9bcdf4d6c839667fbbcfe7fca0
+        outcome:
+          actionId: show-package-detail-size:8
+          attempt: 1
+          claimToken: portable-e655216320ec29a653fd49078c95fb5b9079088a906159f318b86d08c3cead35
+          inputHash: 825cd76b9e4b0e4ee22fdcdf37a9f797214c6c9bcdf4d6c839667fbbcfe7fca0
+          outcomeId: f1988734-9150-4162-8203-d73f8970f5e8
+          output:
+            baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/check_conversion_tool_layout.sh
+              - Sileo Backend Tests/test_conversion_engine.py
+              - Sileo/Contrib/RootHidePatcher/patch.sh
+              - Sileo/UI/PackageViewController/PackageViewController.xib
+              - Tools/PackageArchive/depends
+              - Tools/PackageArchive/install.sh
+              - Tools/PackageArchive/optional-xar.py
+              - Tools/PackageArchive/plist-to-xml.m
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: be5dbc21e91d5012763f6ce478fd4b273373814038e479a6079ce9cc40ca1a88
+            outcomeId: f1988734-9150-4162-8203-d73f8970f5e8
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-7081bb56ad0c4d0cd883619d30d771b7028b6ec2f9429a8b33d3c4d53847ac29
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: show-package-detail-size:9
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+            tweak.archive.preflight:
+              baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+            tweak.verify.report.evidence:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        inputHash: 5d6876cf61e0938ef42de01db6017a3cb223c9e63d1b23ec4621229a7e50227c
+        outcome:
+          actionId: show-package-detail-size:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-7081bb56ad0c4d0cd883619d30d771b7028b6ec2f9429a8b33d3c4d53847ac29
+          inputHash: 5d6876cf61e0938ef42de01db6017a3cb223c9e63d1b23ec4621229a7e50227c
+          outcomeId: ebdee338-da73-496b-ba25-4036752780a3
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-show-package-detail-size
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4e6cd2f147702b23a7349f785f4a9eeebece43067898ad0549607b8e801ee476
+            outcomeId: ebdee338-da73-496b-ba25-4036752780a3
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: succeeded
+        stepId: tweak.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: show-package-detail-size:10
+        input:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+            tweak.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-show-package-detail-size
+            tweak.archive.preflight:
+              baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+            tweak.open.evidence:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+            tweak.verify.report.evidence:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+            tweak.verify.run:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        inputHash: a61ca877d811fbfba974d08c1a887c6ca77d48b3c32568f74209d0c38645d7a0
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: show-package-detail-size
+        status: pending
+        stepId: tweak.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      show-package-detail-size:1:
+        results: {}
+        sequence: 1
+      show-package-detail-size:10:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+          tweak.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-show-package-detail-size
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        sequence: 10
+      show-package-detail-size:3:
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+        sequence: 3
+      show-package-detail-size:4:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+        sequence: 4
+      show-package-detail-size:6:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        sequence: 6
+      show-package-detail-size:8:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        sequence: 8
+      show-package-detail-size:9:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: show-package-detail-size
+                  changeDir: docs/openspec/changes/show-package-detail-size
+                  workspaceBaseline:
+                    ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+                outputs:
+                  tweak.archive.prepare:
+                    summary: Archive final value-only size header and local conversion.24 delivery
+                      with the long-press setting and device-verified WCRefine
+                      conversion fix.
+                    targetBranch: main
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/check_conversion_tool_layout.sh
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+                - Sileo/UI/PackageViewController/PackageViewController.xib
+                - Tools/PackageArchive/depends
+                - Tools/PackageArchive/install.sh
+                - Tools/PackageArchive/optional-xar.py
+                - Tools/PackageArchive/plist-to-xml.m
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        sequence: 9
+    waits:
+      - id: show-package-detail-size:7
+        stepId: tweak.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: show-package-detail-size
+            changeDir: docs/openspec/changes/show-package-detail-size
+            workspaceBaseline:
+              ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+          outputs:
+            tweak.archive.prepare:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+        proposalHash: a53ddda61831d68dd1f3dcbbf00464ec8e21e4d0bd4396c9fae087071c206ac8
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: Archive final value-only size header and local conversion.24 delivery
+                with the long-press setting and device-verified WCRefine
+                conversion fix.
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+              ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        decision:
+          id: classic-archive-a53ddda61831d68dd1f3dcbbf00464ec8e21e4d0bd4396c9fae087071c206ac8-local
+          choice: local
+          proposalHash: a53ddda61831d68dd1f3dcbbf00464ec8e21e4d0bd4396c9fae087071c206ac8
+    evidenceWaits:
+      - id: show-package-detail-size:2
+        stepId: tweak.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+        receipt:
+          ref: docs/openspec/changes/show-package-detail-size
+          contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+          submissionId: 40f2b172-8ae8-4205-9b98-2135b57e04cf
+      - id: show-package-detail-size:5
+        stepId: tweak.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/show-package-detail-size
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+              ref: docs/openspec/changes/show-package-detail-size
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Simulator regressions
+                  note: 15 tests passed, including two focused size resolution tests.
+                  result: passed
+                - name: Header order and localization
+                  note: Name, author and size outlets verified in vertical stack. English and both
+                    Chinese strings tables validated.
+                  result: passed
+                - name: Release and device installation
+                  note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                    and Sileo was in the foreground.
+                  result: passed
+                - name: Specification and whitespace
+                  note: OpenSpec strict validation and git diff --check passed.
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+          contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+          submissionId: 203ae130-50c8-4316-9ad7-2bf77a983c59
+    ready: []
+    joins: {}
+    outputs:
+      tweak.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: show-package-detail-size
+              changeDir: docs/openspec/changes/show-package-detail-size
+              workspaceBaseline:
+                ref: 1bc6d6a8-231b-4d85-adf2-db5c83d20e96
+            outputs:
+              tweak.archive.prepare:
+                summary: Archive final value-only size header and local conversion.24 delivery
+                  with the long-press setting and device-verified WCRefine
+                  conversion fix.
+                targetBranch: main
+      tweak.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-show-package-detail-size
+      tweak.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 482b1c2233fa4eaf5706a8d1c442923dabe5c109
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/check_conversion_tool_layout.sh
+            - Sileo Backend Tests/test_conversion_engine.py
+            - Sileo/Contrib/RootHidePatcher/patch.sh
+            - Sileo/UI/PackageViewController/PackageViewController.xib
+            - Tools/PackageArchive/depends
+            - Tools/PackageArchive/install.sh
+            - Tools/PackageArchive/optional-xar.py
+            - Tools/PackageArchive/plist-to-xml.m
+          targetBranch: main
+          verifiedBranch: main
+      tweak.archive.prepare:
+        sequence: 6
+        value:
+          summary: Archive final value-only size header and local conversion.24 delivery
+            with the long-press setting and device-verified WCRefine conversion
+            fix.
+          targetBranch: main
+      tweak.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: Simulator regressions
+              note: 15 tests passed, including two focused size resolution tests.
+              result: passed
+            - name: Header order and localization
+              note: Name, author and size outlets verified in vertical stack. English and both
+                Chinese strings tables validated.
+              result: passed
+            - name: Release and device installation
+              note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                and Sileo was in the foreground.
+              result: passed
+            - name: Specification and whitespace
+              note: OpenSpec strict validation and git diff --check passed.
+              result: passed
+          event: build-complete
+      tweak.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/show-package-detail-size
+      tweak.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 93373014fa8d70560cda5f9e406f91b7d2318e703d3124f7dd9c44c8010aeea6
+          ref: docs/openspec/changes/show-package-detail-size
+      tweak.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: 32f7d924d37128ebca12d0a51a01a260d144def86bf1462abb61267bf6f57d29
+          ref: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+      tweak.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: Simulator regressions
+              note: 15 tests passed, including two focused size resolution tests.
+              result: passed
+            - name: Header order and localization
+              note: Name, author and size outlets verified in vertical stack. English and both
+                Chinese strings tables validated.
+              result: passed
+            - name: Release and device installation
+              note: Signed conversion.22 installed on iPhone, dpkg confirmed installed version
+                and Sileo was in the foreground.
+              result: passed
+            - name: Specification and whitespace
+              note: OpenSpec strict validation and git diff --check passed.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-show-package-detail-size-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: 68ac223ab51ff194e42c2a21d6ad06ec612551ffb8c6e19d927b76fbd9098b78
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

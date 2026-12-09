@@ -1,9 +1,29 @@
 import UIKit
 
+enum DetailLongPressProvider: String, CaseIterable {
+    case external, sileo
+
+    static let didChange = Notification.Name("DetailLongPressProviderDidChange")
+    private static let key = "DetailLongPressProvider"
+
+    var title: String {
+        String(localizationKey: self == .sileo ? "Sileo Full-Page Translation" : "External Tweak")
+    }
+
+    static func current(in defaults: UserDefaults = .standard) -> Self {
+        defaults.string(forKey: key).flatMap(Self.init(rawValue:)) ?? .external
+    }
+
+    func save(in defaults: UserDefaults = .standard) {
+        defaults.set(rawValue, forKey: Self.key)
+        NotificationCenter.default.post(name: Self.didChange, object: nil)
+    }
+}
+
 /// All UI and cache access is serialized on the main actor.
 @available(iOS 15, *)
 @MainActor
-final class DetailTranslationController {
+final class DetailTranslationController: NSObject, UIGestureRecognizerDelegate {
     private enum Mode: String, CaseIterable {
         case original = "Original", translated = "Translated", bilingual = "Compared"
     }
@@ -34,6 +54,50 @@ final class DetailTranslationController {
     private weak var progress: UIAlertController?
     weak var host: UIViewController?
     var render: (([String: Any]) -> Void)?
+
+    private var longPress: UILongPressGestureRecognizer?
+
+    func updateLongPress(on body: UIView?) {
+        let target = DetailLongPressProvider.current(in: defaults) == .sileo ? body : nil
+        if let existing = longPress {
+            if let target = target, existing.view === target { return }
+            existing.view?.removeGestureRecognizer(existing)
+            longPress = nil
+        }
+        guard let target = target else { return }
+        let gesture = UILongPressGestureRecognizer(target: self, action: #selector(translateBody(_:)))
+        gesture.delegate = self
+        target.addGestureRecognizer(gesture)
+        longPress = gesture
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        var view = touch.view
+        var prose = false
+        while let current = view {
+            if current is UIControl || (current as? DepictionBaseView)?.isActionable == true { return false }
+            if let text = current as? CSTextView {
+                if text.renderView.hasLink(at: touch.location(in: text.renderView)) { return false }
+                prose = true
+            }
+            if current is DepictionLabelView || current is DepictionHeaderView || current is DepictionSubheaderView { prose = true }
+            if current === gestureRecognizer.view { return prose }
+            view = current.superview
+        }
+        return false
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+        other is UILongPressGestureRecognizer && other.view is CSTextView
+    }
+
+    @objc private func translateBody(_ gesture: UILongPressGestureRecognizer) {
+        guard gesture.state == .began, !sourcePage.isEmpty, host?.presentedViewController == nil else { return }
+        var next = reading
+        next.target = preferredTarget
+        next.mode = .translated
+        apply(next)
+    }
 
     func replaceSource(_ page: [String: Any], package: Package) {
         cancel()

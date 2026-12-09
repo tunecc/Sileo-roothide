@@ -1,0 +1,37 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-tweak",
+      "version": "2",
+      "hash": "518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65"
+    },
+    "runId": "show-package-detail-size",
+    "actionId": "show-package-detail-size:9",
+    "attempt": 1,
+    "inputHash": "5d6876cf61e0938ef42de01db6017a3cb223c9e63d1b23ec4621229a7e50227c",
+    "claimToken": "portable-7081bb56ad0c4d0cd883619d30d771b7028b6ec2f9429a8b33d3c4d53847ac29"
+  },
+  "activeRef": "docs/openspec/changes/show-package-detail-size",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-show-package-detail-size",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/design.md",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/specs/package-detail-size/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-show-package-detail-size/walkthrough.html",
+    "docs/openspec/specs/package-detail-size/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/show-package-detail-size/.comet/archive-requirements.json",
+    "docs/openspec/changes/show-package-detail-size/.openspec.yaml",
+    "docs/openspec/changes/show-package-detail-size/design.md",
+    "docs/openspec/changes/show-package-detail-size/proposal.md",
+    "docs/openspec/changes/show-package-detail-size/specs/package-detail-size/spec.md",
+    "docs/openspec/changes/show-package-detail-size/tasks.md",
+    "docs/openspec/changes/show-package-detail-size/walkthrough.html"
+  ]
+}

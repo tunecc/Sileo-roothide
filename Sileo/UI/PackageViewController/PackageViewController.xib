@@ -17,6 +17,7 @@
                 <outlet property="depictionHeaderView" destination="brI-JL-hYQ" id="k1d-vl-6sq"/>
                 <outlet property="downloadButton" destination="DTh-dk-4bs" id="S0v-Tw-QpE"/>
                 <outlet property="packageAuthor" destination="pWd-8g-c9Y" id="mq9-1F-7wz"/>
+                <outlet property="packageSizeLabel" destination="lh1-iX-2HA" id="iJf-ps-23K"/>
                 <outlet property="packageIconView" destination="8Vu-sc-iBf" id="Dng-vl-1Og"/>
                 <outlet property="packageInfoView" destination="9KR-N9-2NP" id="DmY-tx-hTF"/>
                 <outlet property="packageName" destination="oPz-VP-iaZ" id="uqq-H5-OEC"/>
@@ -75,6 +76,12 @@
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Author" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pWd-8g-c9Y">
                                                     <rect key="frame" x="0.0" y="28" width="231" height="19.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    <color key="textColor" red="0.5607843137254902" green="0.55686274509803924" blue="0.58039215686274503" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Package Size" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lh1-iX-2HA">
+                                                    <rect key="frame" x="0.0" y="51.5" width="231" height="16"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                     <color key="textColor" red="0.5607843137254902" green="0.55686274509803924" blue="0.58039215686274503" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>

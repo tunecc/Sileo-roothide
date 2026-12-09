@@ -26,6 +26,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
 
     @IBOutlet private var packageName: UILabel!
     @IBOutlet private var packageAuthor: UILabel!
+    @IBOutlet private var packageSizeLabel: UILabel!
 
     @IBOutlet private var packageIconView: PackageIconView!
 
@@ -48,7 +49,13 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         return controller
     }
     private var depictionRevision = UUID()
-    private var depictionView: DepictionBaseView?
+    private var depictionView: DepictionBaseView? {
+        didSet { updateTranslationGesture() }
+    }
+
+    @objc private func updateTranslationGesture() {
+        if #available(iOS 15, *) { translation.updateLongPress(on: depictionView) }
+    }
     private var depictionFooterView: DepictionBaseView?
 
     private var paymentProvider = ""
@@ -167,6 +174,8 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         }
         navBarDownloadButton.downloadArchive = downloadButton.downloadArchive
         if #available(iOS 15, *) {
+            NotificationCenter.default.addObserver(self, selector: #selector(updateTranslationGesture),
+                                                   name: DetailLongPressProvider.didChange, object: nil)
             translation.host = self
             translation.render = { [weak self] in self?.renderDepiction($0) }
             for button in [downloadButton!, navBarDownloadButton] {
@@ -275,6 +284,12 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
 
         packageName.text = package.name
         packageAuthor.text = package.author?.name ?? ""
+        switch package.detailSize(repositories: RepoManager.shared.activeRepoList()) {
+        case .archive(let bytes), .installed(let bytes):
+            packageSizeLabel.text = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+        case .unknown:
+            packageSizeLabel.text = "—"
+        }
 
         downloadButton.package = package
         navBarDownloadButton?.package = package
@@ -950,5 +965,37 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     func actions() -> [UIAction] {
         _ = self.view
         return downloadButton.actionItems().map({ $0.action() })
+    }
+}
+
+extension Package {
+    enum DetailSize: Equatable {
+        case archive(Int64), installed(Int64), unknown
+    }
+
+    func detailSize(repositories: @autoclosure () -> [Repo]) -> DetailSize {
+        if let path = local_deb,
+           let file = try? URL(fileURLWithPath: path).resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
+           file.isRegularFile == true, let bytes = file.fileSize, bytes > 0 {
+            return .archive(Int64(bytes))
+        }
+        if let bytes = archiveByteCount { return .archive(bytes) }
+        if fromStatusFile, let architecture = architecture {
+            // Repositories can repack the same version. Only use an unambiguous size.
+            let sizes = Set(repositories().compactMap {
+                $0.packageDict[architecture]?[package]?[version]?.archiveByteCount
+            })
+            if sizes.count == 1, let bytes = sizes.first { return .archive(bytes) }
+        }
+        if let kib = installedSize, kib >= 0 {
+            let (bytes, overflow) = Int64(kib).multipliedReportingOverflow(by: 1024)
+            if !overflow { return .installed(bytes) }
+        }
+        return .unknown
+    }
+
+    private var archiveByteCount: Int64? {
+        guard let raw = size, let bytes = Int64(raw), bytes > 0 else { return nil }
+        return bytes
     }
 }

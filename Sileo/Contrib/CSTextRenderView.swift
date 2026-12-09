@@ -92,6 +92,13 @@ class CSTextRenderView: UIView {
         self.setNeedsDisplay()
     }
     
+    func hasLink(at point: CGPoint) -> Bool {
+        links.contains { link in
+            guard let bounds = link["bounds"] as? String else { return false }
+            return NSCoder.cgRect(for: bounds).contains(point)
+        }
+    }
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if touches.count > 1 {
             return
