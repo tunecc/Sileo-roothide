@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Pokaż szczegóły";
 "Hide_Install_Details" = "Ukryj szczegóły";
-"Open_In_Filza" = "Otwórz w Filza";
+"Open_In_File_Manager" = "Otwórz w %@";
 "Copy_Path" = "Kopiuj ścieżkę";
 
 "After_Install_Relaunch" = "Uruchom ponownie Sileo";

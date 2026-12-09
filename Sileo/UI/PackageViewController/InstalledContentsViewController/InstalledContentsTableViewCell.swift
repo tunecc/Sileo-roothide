@@ -8,8 +8,36 @@
 
 import Foundation
 
+enum InstalledFileManager: String, CaseIterable {
+    case filza
+    case fila
+
+    static func preferred(canOpen: (URL) -> Bool) -> Self? {
+        allCases.first { manager in
+            guard let url = URL(string: manager.rawValue + "://") else { return false }
+            return canOpen(url)
+        }
+    }
+
+    var menuTitle: String {
+        let name = self == .filza ? "Filza" : "Fila"
+        return String(format: String(localizationKey: "Open_In_File_Manager"), name)
+    }
+
+    func viewURL(path: String) -> URL? {
+        guard path.hasPrefix("/") else { return nil }
+        var components = URLComponents()
+        components.scheme = rawValue
+        components.host = "view"
+        // Filza's existing route includes a slash before the absolute path.
+        components.path = self == .filza ? "/" + path : path
+        return components.url
+    }
+}
+
 class InstalledContentsTableViewCell: UITableViewCell {
     
+    var fileManager: InstalledFileManager?
     public var node: FileNode?
     
     required init?(coder aDecoder: NSCoder) {
@@ -54,10 +82,8 @@ class InstalledContentsTableViewCell: UITableViewCell {
         imageView?.frame = imageFrame
     }
     
-    @objc public func openInFilza(_ sender: UIMenuController?) {
-        guard let node = node else { return }
-        let path = jbroot(node.path).addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)!
-        let url = URL(string: "filza://view/\(path)")!
+    @objc func openInFileManager(_ sender: UIMenuController?) {
+        guard let node = node, let url = fileManager?.viewURL(path: jbroot(node.path)) else { return }
         UIApplication.shared.open(url)
     }
     

@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Visa Detaljer";
 "Hide_Install_Details" = "Göm Detaljer";
-"Open_In_Filza" = "Öppna i Filza";
+"Open_In_File_Manager" = "Öppna i %@";
 "Copy_Path" = "Kopiera Sökväg";
 
 "After_Install_Relaunch" = "Starta Om Sileo";

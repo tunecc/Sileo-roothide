@@ -220,7 +220,7 @@
 
 "Show_Install_Details" = "Show Details";
 "Hide_Install_Details" = "Hide Details";
-"Open_In_Filza" = "Open in Filza";
+"Open_In_File_Manager" = "Open in %@";
 "Copy_Path" = "Copy Path";
 
 "After_Install_Relaunch" = "Restart Sileo";

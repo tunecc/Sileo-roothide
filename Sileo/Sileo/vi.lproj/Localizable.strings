@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Hiển thị chi tiết";
 "Hide_Install_Details" = "Ẩn chi tiết";
-"Open_In_Filza" = "Mở trong Filza";
+"Open_In_File_Manager" = "Mở trong %@";
 "Copy_Path" = "Sao chép đường dẫn";
 
 "After_Install_Relaunch" = "Khởi động lại Sileo";

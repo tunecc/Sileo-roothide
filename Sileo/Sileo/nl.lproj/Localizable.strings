@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Toon Details";
 "Hide_Install_Details" = "Verberg Details";
-"Open_In_Filza" = "Open in Filza";
+"Open_In_File_Manager" = "Open in %@";
 "Copy_Path" = "Kopieer Pad";
 
 "After_Install_Relaunch" = "Herstart Sileo";

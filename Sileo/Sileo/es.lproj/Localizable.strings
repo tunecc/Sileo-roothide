@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Mostrar Detalles";
 "Hide_Install_Details" = "Ocultar Detalles";
-"Open_In_Filza" = "Abrir en Filza";
+"Open_In_File_Manager" = "Abrir en %@";
 "Copy_Path" = "Copiar directorio";
 
 "After_Install_Relaunch" = "Reiniciar Sileo";

@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Részletek megjelenítése";
 "Hide_Install_Details" = "Részletek elrejtése";
-"Open_In_Filza" = "Open in Filza";
+"Open_In_File_Manager" = "Open in %@";
 "Copy_Path" = "Copy Path";
 
 "After_Install_Relaunch" = "Sleo újraindítása";

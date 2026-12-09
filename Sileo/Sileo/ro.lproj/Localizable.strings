@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Arătați Detalie";
 "Hide_Install_Details" = "Ascundeți Detalie";
-"Open_In_Filza" = "Deschide-ți în Filza";
+"Open_In_File_Manager" = "Deschide-ți în %@";
 "Copy_Path" = "Copiați calea";
 
 "After_Install_Relaunch" = "Reporniți Sileo";

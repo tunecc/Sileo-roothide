@@ -207,7 +207,7 @@
 
 "Show_Install_Details" = "Mostra els detalls";
 "Hide_Install_Details" = "Amaga els detalls";
-"Open_In_Filza" = "Obrir en Filza";
+"Open_In_File_Manager" = "Obrir en %@";
 "Copy_Path" = "Copiar ruta";
 
 "After_Install_Relaunch" = "Reiniciar Sileo";

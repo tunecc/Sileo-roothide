@@ -12,6 +12,7 @@ import LNZTreeView
 class InstalledContentsViewController: UIViewController {
    public var packageId: String = ""
     
+    private var fileManager: InstalledFileManager?
     private var treeView: LNZTreeView?
     private var filesList: [String] = []
     
@@ -48,14 +49,14 @@ class InstalledContentsViewController: UIViewController {
         
         self.view.tintColor = UINavigationBar.appearance().tintColor
 
+        fileManager = InstalledFileManager.preferred(canOpen: UIApplication.shared.canOpenURL)
         self.treeView = treeView
         treeView.expand(node: rootNode, inSection: 0)
         
         let copyPath = UIMenuItem(title: String(localizationKey: "Copy_Path"), action: #selector(InstalledContentsTableViewCell.copyPath(_:)))
-        let url = URL(string: "filza://")!
-        if UIApplication.shared.canOpenURL(url) {
-            let openInFilza = UIMenuItem(title: String(localizationKey: "Open_In_Filza"), action: #selector(InstalledContentsTableViewCell.openInFilza(_:)))
-            UIMenuController.shared.menuItems = [copyPath, openInFilza]
+        if let fileManager = fileManager {
+            let open = UIMenuItem(title: fileManager.menuTitle, action: #selector(InstalledContentsTableViewCell.openInFileManager(_:)))
+            UIMenuController.shared.menuItems = [copyPath, open]
         } else {
             UIMenuController.shared.menuItems = [copyPath]
         }
@@ -111,6 +112,7 @@ extension InstalledContentsViewController: LNZTreeViewDataSource {
         let node = (self.treeView(treeView, nodeForRowAt: indexPath, forParentNode: parentNode) as? FileNode) ?? rootNode
         // swiftlint:disable force_cast
         let cell = treeView.dequeueReusableCell(withIdentifier: "cell", for: node, inSection: indexPath.section) as! InstalledContentsTableViewCell
+        cell.fileManager = fileManager
         cell.node = node
         if node.isExpandable {
             if isExpanded {
@@ -161,7 +163,8 @@ extension InstalledContentsViewController: LNZTreeViewDelegate {
     }
     
     func treeView(_ treeView: LNZTreeView, canPerformAction action: Selector, forRowAt indexPath: IndexPath, withSender sender: Any?, forParentNode parentNode: TreeNodeProtocol?) -> Bool {
-        action == #selector(InstalledContentsTableViewCell.copyPath(_:)) || action == #selector(InstalledContentsTableViewCell.openInFilza(_:))
+        action == #selector(InstalledContentsTableViewCell.copyPath(_:)) ||
+            (fileManager != nil && action == #selector(InstalledContentsTableViewCell.openInFileManager(_:)))
     }
     
 }

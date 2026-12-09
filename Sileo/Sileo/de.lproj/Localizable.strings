@@ -208,7 +208,7 @@ Die Quelle ist möglicherweise offline oder du hast sie falsch eingegeben. Möch
 
 "Show_Install_Details" = "Details anzeigen";
 "Hide_Install_Details" = "Details ausblenden";
-"Open_In_Filza" = "In Filza öffnen";
+"Open_In_File_Manager" = "In %@ öffnen";
 "Copy_Path" = "Pfad kopieren";
 
 "After_Install_Relaunch" = "Sileo neustarten";

@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Detayları Göster";
 "Hide_Install_Details" = "Detayları Gizle";
-"Open_In_Filza" = "Filza'da Aç";
+"Open_In_File_Manager" = "%@'da Aç";
 "Copy_Path" = "Yolu Kopyala";
 
 "After_Install_Relaunch" = "Sileo’yu Yeniden Başlat";

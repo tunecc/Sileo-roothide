@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "نیشاندانی وردەکارییەکان";
 "Hide_Install_Details" = "شاردنەوەی وردەکارییەکان";
-"Open_In_Filza" = "کردنەوە لە filza";
+"Open_In_File_Manager" = "کردنەوە لە %@";
 "Copy_Path" = "لەبەرگرتنەوەی Path";
 
 "After_Install_Relaunch" = "دووبارە کردنەوەی سیلیۆ";

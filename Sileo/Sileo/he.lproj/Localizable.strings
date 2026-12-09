@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "הצג פרטים";
 "Hide_Install_Details" = "החבא פרטים";
-"Open_In_Filza" = "פתח ב-Filza";
+"Open_In_File_Manager" = "פתח ב-%@";
 "Copy_Path" = "העתק כתובת";
 
 "After_Install_Relaunch" = "הפעל מחדש את סילאו";

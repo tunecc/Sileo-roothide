@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "詳細を表示";
 "Hide_Install_Details" = "詳細を非表示";
-"Open_In_Filza" = "Filzaで開く";
+"Open_In_File_Manager" = "%@で開く";
 "Copy_Path" = "パスをコピー";
 
 "After_Install_Relaunch" = "Sileo を再起動";

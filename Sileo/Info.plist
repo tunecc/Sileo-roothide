@@ -576,6 +576,7 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>filza</string>
+		<string>fila</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

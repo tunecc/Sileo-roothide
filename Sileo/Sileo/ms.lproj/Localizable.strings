@@ -206,7 +206,7 @@
 
 "Show_Install_Details" = "Tunjuk Butiran";
 "Hide_Install_Details" = "Sorok Butiran";
-"Open_In_Filza" = "Buka dalam Filza";
+"Open_In_File_Manager" = "Buka dalam %@";
 "Copy_Path" = "Salin Laluan";
 
 "After_Install_Relaunch" = "Mula-semulakan Sileo";

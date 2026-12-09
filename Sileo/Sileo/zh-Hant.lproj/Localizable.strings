@@ -208,7 +208,7 @@
 
 "Show_Install_Details" = "顯示詳細資料";
 "Hide_Install_Details" = "隱藏詳細資料";
-"Open_In_Filza" = "在 Filza 打開";
+"Open_In_File_Manager" = "在 %@ 打開";
 "Copy_Path" = "拷貝目錄";
 
 "After_Install_Relaunch" = "重新啟動 Sileo";
