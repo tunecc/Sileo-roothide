@@ -340,7 +340,7 @@ extension PackageCollectionViewCell: SwipeCollectionViewCellDelegate {
     private func queuePackage(_ package: Package, _ queue: DownloadManagerQueue)
     {
         if DownloadManager.shared.queueRunning { return }
-        DownloadManager.shared.add(package: package, queue: queue) {
+        DownloadManager.shared.add(package: package, queue: queue, explicitInstall: true) {
             DownloadManager.shared.reloadData(recheckPackages: true)
         }
     }

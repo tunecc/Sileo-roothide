@@ -164,6 +164,18 @@ class DpkgWrapper {
         Name: Bourne-Again SHell
         """
         #else
+        let inspector = Bundle.main.bundleURL.appendingPathComponent("RootHidePatcher/archive.sh")
+        if Bootstrap.roothide {
+            guard FileManager.default.fileExists(atPath: inspector.path) else {
+                throw CocoaError(.fileReadNoSuchFile, userInfo: [NSURLErrorKey: inspector])
+            }
+            let (status, fields, diagnostic) = spawn(command: jbroot("/usr/bin/bash"),
+                args: ["bash", rootfs(inspector.path), "fields", rootfs(packageURL.path)])
+            guard status == 0 else {
+                throw NSError(domain: "Sileo.Dpkg", code: status, userInfo: [NSLocalizedDescriptionKey: diagnostic])
+            }
+            return fields
+        }
         //the permission of control in some packages may be 000 so here we need run as root
         let (_, outputString, _) = spawn(command: CommandPath.dpkgdeb, args: ["dpkg-deb", "--field", rootfs("\(packageURL.path)")], root: true)
         return outputString

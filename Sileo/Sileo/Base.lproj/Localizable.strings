@@ -294,3 +294,43 @@
 "Disabled_Sources_Auto_Timeout_Section" = "Automatically Disabled - Timeouts";
 "Disabled_Sources_Auto_HTTP_Section" = "Automatically Disabled - Website Errors";
 "Disabled_Sources_Empty" = "No disabled sources";
+
+"Conversion_Busy" = "A conversion is already active.";
+
+"Conversion_Retry" = "Retry";
+
+"Conversion_Options" = "Conversion options";
+
+"Conversion_Unavailable" = "This method is currently unavailable.";
+
+"Conversion_Working" = "Converting package…";
+
+"Conversion_Verifying" = "Checking converted package…";
+
+"Conversion_Queued" = "Added to queue";
+
+"Conversion_Downloading" = "Downloading package…";
+
+"Conversion_Invalid" = "Package metadata does not match the requested conversion.";
+
+"Conversion_Runtime" = "Conversion tools require an unprivileged RootHide session.";
+
+"Conversion_Compatibility" = "Rootless compatibility";
+
+"Conversion_Direct" = "Direct conversion";
+
+"Conversion_Dynamic" = "Dynamic patches";
+
+"Conversion_Cancelling" = "Finishing cancellation…";
+
+"Conversion_CopyLog" = "Copy full log";
+
+"Conversion_DownloadFailed" = "Download failed";
+
+"Conversion_ImportFailed" = "Couldn’t open the local package";
+
+"Conversion_DownloadNotFound" = "The repository could not find this package file (HTTP 404).";
+
+"Conversion_DownloadHTTP" = "The repository returned HTTP %ld.";
+
+"Conversion_DownloadUnavailable" = "The package could not be downloaded.";

@@ -60,12 +60,6 @@ final class DownloadManager {
     
     public static let shared = DownloadManager()
 
-    // Patcher 检测候选，按顺序首个命中即生效：Umbra Patcher 优先，旧版 roothide Patcher 兜底
-    private static let patcherBundleIDs = [
-        "wiki.qaq.umbra.patcher",
-        "com.roothide.patcher",
-    ]
-
     public var aptRunning = false
     public var aptFinished = false
     public var queueRunning = false
@@ -372,6 +366,13 @@ final class DownloadManager {
         moveFileAsRoot(from: URL(fileURLWithPath: local_deb), to: URL(fileURLWithPath: destFileName))
         
         guard FileManager.default.fileExists(atPath: destFileName) else { return false }
+        if let digest = package.convertedSHA256 {
+            guard destURL.hash(ofType: .sha256) == digest else { return false }
+            if let workspace = package.conversionWorkspace {
+                do { try workspace.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
+                package.conversionWorkspace = nil
+            }
+        }
         
         self.vars.cachedDownloadFiles.append(URL(fileURLWithPath: local_deb))
         package.local_deb = destFileName
@@ -379,7 +380,7 @@ final class DownloadManager {
         return true
     }
     
-    private func verifyRepoPackage(package: Package, fileURL: URL) throws -> Bool {
+    private func validateRepositoryArchive(package: Package, fileURL: URL) throws {
         let packageControl = package.rawControl
     
         let supportedHashTypes = PackageHashType.allCases.compactMap { type in packageControl[type.rawValue].map { (type, $0) } }
@@ -407,7 +408,11 @@ final class DownloadManager {
         guard packageIsValid else {
             throw Error.hashMismatch(packageHash: badHash, refHash: badRefHash)
         }
-        
+    }
+
+    private func verifyRepoPackage(package: Package, fileURL: URL) throws -> Bool {
+        try validateRepositoryArchive(package: package, fileURL: fileURL)
+
         #if !TARGET_SANDBOX && !targetEnvironment(simulator)
         let packageID = aptEncoded(string: package.package, isArch: false)
         let version = aptEncoded(string: package.version, isArch: false)
@@ -496,7 +501,12 @@ final class DownloadManager {
         var rawInstalls = ContiguousArray<Package>()
         for (packageID, (packageVersion,hosts)) in installDepOperation {
                 
-            if hosts.contains("local-deb") { //preferred local package
+            if let pinned = installationsAndUpgrades.first(where: { $0.package.package == packageID && $0.package.convertedSHA256 != nil })?.package {
+                guard pinned.version == packageVersion, pinned.local_deb != nil, checkRootHide(pinned) else {
+                    throw APTParserErrors.blankJsonOutput(error: "Converted package identity changed during dependency resolution")
+                }
+                rawInstalls.append(pinned)
+            } else if hosts.contains("local-deb") {
                 if let localPackage = PackageListManager.shared.localPackages[packageID] {
                     if checkRootHide(localPackage) {
                         if localPackage.version == packageVersion {
@@ -545,6 +555,8 @@ final class DownloadManager {
             installDeps.removeAll { upgrades.contains($0) }
         }
   
+        let retained = installations.union(upgrades).union(installDeps)
+        for removed in installationsAndUpgrades.subtracting(retained) { releaseConversion(removed.package) }
         self.vars.upgrades.setTo(upgrades)
         self.vars.installations.setTo(installations)
         self.vars.installdeps.setTo(installDeps)
@@ -633,6 +645,7 @@ final class DownloadManager {
     
     public func removeAllItems() {
         NSLog("SileoLog: DownloadManager.removeAllItems")
+        for item in vars.installations.raw.union(vars.upgrades.raw) { releaseConversion(item.package) }
         self.vars.upgrades.removeAll()
         self.vars.installdeps.removeAll()
         self.vars.installations.removeAll()
@@ -718,6 +731,9 @@ final class DownloadManager {
     }
     
     public func remove(package: String) {
+        for item in vars.installations.raw.union(vars.upgrades.raw) where item.package.package == package {
+            releaseConversion(item.package)
+        }
         self.vars.installations.remove { $0.package.package == package }
         self.vars.upgrades.remove { $0.package.package == package }
         self.vars.installdeps.remove { $0.package.package == package }
@@ -790,36 +806,219 @@ final class DownloadManager {
         }
     }
     
-    private func patchPackage(package: Package, fileURL: URL) {
-            let packageID = self.aptEncoded(string: package.package, isArch: false)
-            let version = self.aptEncoded(string: package.version, isArch: false)
-            let architecture = self.aptEncoded(string: package.architecture ?? "", isArch: true)
-            
-            let extractionPath = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-            try! FileManager.default.createDirectory(at: extractionPath, withIntermediateDirectories: false, attributes: nil)
-            
-            let destFileName = "/\(extractionPath.path)/\(packageID)_\(version)_\(architecture).deb"
-            let destURL = URL(fileURLWithPath: destFileName)
-            NSLog("SileoLog: destURL=\(destURL.path)")
-            try! FileManager.default.moveItem(at: fileURL, to: destURL)
-        
-            if let patcherBundle = Self.patcherBundleIDs.first(where: IsAppAvailable) {
-                if ShareFileToApp(patcherBundle, destFileName) {
-                    return
+    // Accessed on the main queue. A single card follows the current install.
+    private var conversionCard: ConversionStatusCard?
+
+    private func modes(for package: Package) -> [PackageConversionMode] {
+        let id = "patches-" + package.package
+        let version = PackageConversionMode.dynamic.outputVersion(for: package.version)
+        let installed = PackageListManager.shared.installedPackage(identifier: id)
+        let matched = (installed?.status == .installed && installed?.version == version) ||
+            RepoManager.shared.activeRepoList().contains {
+                guard let candidate = $0.getPackage(identifier: id, version: version) else { return false }
+                return checkRootHide(candidate) && candidate.filename != nil
+            }
+        return PackageConversionMode.choices(for: package.architecture.flatMap(DPKGArchitecture.Architecture.init(rawValue:)),
+                                             hasMatchingPatch: matched)
+    }
+
+    private func beginConversion(_ package: Package, completion: (() -> Void)?) {
+        dispatchPrecondition(condition: .onQueue(.main))
+        func text(_ key: String) -> String { String(localizationKey: key) }
+        guard let window = UIApplication.shared.keyWindow else { return }
+        guard conversionCard == nil else {
+            let notice = UIAlertController(title: package.name, message: text("Conversion_Busy"), preferredStyle: .alert)
+            notice.addAction(UIAlertAction(title: text("OK"), style: .default))
+            SileoAppDelegate.presentController(notice)
+            return
+        }
+        let card = ConversionStatusCard(package: package, host: window)
+        conversionCard = card
+        var source: PackageConversionWorkspace?
+        func close() {
+            card.display("", working: false)
+            card.removeFromSuperview()
+            self.conversionCard = nil
+            if let source = source {
+                do { try source.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
+            }
+            source = nil
+        }
+        var cancelled = false
+        var currentStage = ""
+        func cancelWorking() {
+            cancelled = true
+            // Background workers own their input until their completion reaches the main queue.
+            source = nil
+            card.display(text("Conversion_Cancelling"), working: true)
+        }
+        func progress(_ message: String) {
+            currentStage = message
+            card.display(message, working: true)
+            card.action(text("Cancel"), cancelWorking)
+        }
+        func discard(_ workspace: PackageConversionWorkspace) {
+            do { try workspace.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
+        }
+        func failed(_ detail: String, mode: PackageConversionMode) {
+            card.displayFailure(stage: currentStage, detail: detail)
+            card.action(text("Conversion_Retry")) { run(mode) }
+            let options = self.modes(for: package)
+            if options.contains(where: { $0 != mode }) {
+                card.action(text("Conversion_Options")) {
+                    card.displayFailure(stage: currentStage, detail: detail)
+                    for choice in options { card.action(text(choice.label)) { run(choice) } }
+                    card.action(text("Cancel"), close)
                 }
             }
-    
-            let activity = UIActivityViewController(activityItems: [destURL], applicationActivities: nil)
-            
-            //for ipad, don't touch
-            let sv = TabBarController.singleton!.view!
-            activity.popoverPresentationController?.sourceView = sv
-            activity.popoverPresentationController?.sourceRect = CGRect(x: sv.bounds.midX, y: sv.bounds.height, width: 0, height: 0)
-            activity.popoverPresentationController?.permittedArrowDirections = UIPopoverArrowDirection.down
-            
-            SileoAppDelegate.presentController(activity)
+            card.action(text("Cancel"), close)
+        }
+        func run(_ mode: PackageConversionMode) {
+            guard !self.queueRunning, self.modes(for: package).contains(mode) else {
+                failed(text("Conversion_Unavailable"), mode: mode)
+                return
+            }
+            func transform(_ workspace: PackageConversionWorkspace) {
+                progress(text("Conversion_Working"))
+                DispatchQueue.global(qos: .userInitiated).async {
+                    do {
+                        if package.local_deb == nil {
+                            do { try self.validateRepositoryArchive(package: package, fileURL: workspace.input) }
+                            catch {
+                                DispatchQueue.main.async {
+                                    discard(workspace)
+                                    source = nil
+                                    if cancelled { close() } else { failed(error.localizedDescription, mode: mode) }
+                                }
+                                return
+                            }
+                        }
+                        let converted = try self.convertArchive(workspace, package: package, mode: mode) {
+                            DispatchQueue.main.async { if !cancelled { progress(text("Conversion_Verifying")) } }
+                        }
+                        DispatchQueue.main.async {
+                            guard !cancelled else { discard(workspace); close(); return }
+                            guard !self.queueRunning, self.modes(for: package).contains(mode) else {
+                                failed(text("Conversion_Unavailable"), mode: mode)
+                                return
+                            }
+                            converted.conversionWorkspace = workspace
+                            converted.local_deb = workspace.output.path
+                            self.add(package: converted, queue: .installations) {
+                                source = nil  // Queue owns the output now.
+                                do { try FileManager.default.removeItem(at: workspace.input) }
+                                catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
+                                completion?()
+                                card.display(text("Conversion_Queued"), working: false)
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7, execute: close)
+                            }
+                        }
+                    } catch {
+                        DispatchQueue.main.async {
+                            if cancelled { discard(workspace); close() } else { failed(error.localizedDescription, mode: mode) }
+                        }
+                    }
+                }
+            }
+            if let source = source { transform(source); return }
+            progress(text("Conversion_Downloading"))
+            self.fetchPackageForConversion(package) { result in
+                DispatchQueue.main.async {
+                    if cancelled {
+                        if case .success(let workspace) = result { discard(workspace) }
+                        close()
+                        return
+                    }
+                    switch result {
+                    case .failure(let error):
+                        currentStage = text(package.local_deb == nil ? "Conversion_DownloadFailed" : "Conversion_ImportFailed")
+                        failed(error.localizedDescription, mode: mode)
+                    case .success(let workspace): source = workspace; transform(workspace)
+                    }
+                }
+            }
+        }
+        if let mode = modes(for: package).first { run(mode) }
+        else { card.display(text("Conversion_Unavailable"), working: false); card.action(text("Cancel"), close) }
     }
-    
+
+    private func fetchPackageForConversion(_ package: Package,
+        completion: @escaping (Result<PackageConversionWorkspace, Swift.Error>) -> Void) {
+        func copy(_ url: URL) {
+            completion(Result { try PackageConversionWorkspace(copying: url, under: FileManager.default.temporaryDirectory) })
+        }
+        if let local = package.local_deb {
+            DispatchQueue.global(qos: .userInitiated).async { copy(URL(fileURLWithPath: local)) }
+            return
+        }
+        guard let repo = package.sourceRepo, let filename = package.filename, let base = URL(string: repo.rawURL) else {
+            completion(.failure(URLError(.badURL))); return
+        }
+        overrideDownloadURL(package: package, repo: repo) { message, overrideURL in
+            if let message = message, overrideURL == nil {
+                completion(.failure(NSError(domain: "Sileo.Conversion", code: 1, userInfo: [NSLocalizedDescriptionKey: message])))
+                return
+            }
+            let remote = URL(string: filename)
+            let url = overrideURL ?? (remote?.scheme == nil ? base.appendingPathComponent(filename) : remote)
+            guard let url = url else { completion(.failure(URLError(.badURL))); return }
+            let task = RepoManager.shared.queue(from: url, progress: nil, success: { _, _, file in copy(file) },
+                                                failure: { _, status, error in
+                if let error = error {
+                    completion(.failure(error))
+                    return
+                }
+                let detail: String
+                if status == 404 {
+                    detail = String(localizationKey: "Conversion_DownloadNotFound")
+                } else if (100...599).contains(status) {
+                    detail = String(format: String(localizationKey: "Conversion_DownloadHTTP"), status)
+                } else {
+                    detail = String(localizationKey: "Conversion_DownloadUnavailable")
+                }
+                completion(.failure(NSError(domain: "Sileo.Download", code: status,
+                                            userInfo: [NSLocalizedDescriptionKey: detail])))
+            })
+            guard let task = task else { completion(.failure(URLError(.badURL))); return }
+            task.resume()
+        }
+    }
+
+    private func convertArchive(_ workspace: PackageConversionWorkspace, package: Package, mode: PackageConversionMode,
+                                verifying: () -> Void) throws -> Package {
+        func failure(_ message: String) -> NSError {
+            NSError(domain: "Sileo.Conversion", code: 2, userInfo: [NSLocalizedDescriptionKey: message])
+        }
+        func metadata(_ url: URL) throws -> Package {
+            let (status, fields, message) = spawn(command: CommandPath.dpkgdeb, args: ["dpkg-deb", "--field", rootfs(url.path)])
+            guard status == 0 else { throw failure(message) }
+            let control = try ControlFileParser.dictionary(controlFile: fields, isReleaseFile: true)
+            guard let parsed = PackageListManager.package(packageEnum: control) else { throw failure(String(localizationKey: "Conversion_Invalid")) }
+            return parsed
+        }
+        let script = Bundle.main.bundleURL.appendingPathComponent("RootHidePatcher/patch.sh")
+        guard getuid() != 0, geteuid() != 0, FileManager.default.fileExists(atPath: script.path) else {
+            throw failure(String(localizationKey: "Conversion_Runtime"))
+        }
+        if FileManager.default.fileExists(atPath: workspace.output.path) { try FileManager.default.removeItem(at: workspace.output) }
+        let (status, log, error) = spawn(command: jbroot("/usr/bin/bash"),
+            args: ["bash", rootfs(script.path), rootfs(workspace.input.path), rootfs(workspace.output.path), mode.argument, package.package, package.version, package.architecture ?? ""])
+        guard status == 0 else {
+            let diagnostic = [error, log].map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }.joined(separator: "\n\n")
+            throw failure(diagnostic + "\n[wait status: \(status)]")
+        }
+        verifying()
+        let output = try metadata(workspace.output)
+        guard output.package == package.package, output.version == mode.outputVersion(for: package.version),
+              output.architecture == DPKGArchitecture.Architecture.roothide.rawValue else {
+            throw failure(String(localizationKey: "Conversion_Invalid"))
+        }
+        guard let digest = workspace.output.hash(ofType: .sha256) else { throw failure(String(localizationKey: "Conversion_Invalid")) }
+        output.convertedSHA256 = digest
+        return output
+    }
+
     // call in main queue
     private func downloadDeb(package: Package, msg: String, handler: @escaping ((Package,URL) -> Void)) {
         var task:EvanderDownloader?
@@ -907,9 +1106,9 @@ final class DownloadManager {
         }
     }
     
-    private var patchAlert:UIAlertController?
+
     
-    public func add(package: Package, queue: DownloadManagerQueue, approved: Bool = false, completion: (() -> Void)?=nil) {
+    public func add(package: Package, queue: DownloadManagerQueue, explicitInstall: Bool = false, approved: Bool = false, completion: (() -> Void)?=nil) {
         NSLog("SileoLog: addPackage=\(package.name), queue=\(queue.rawValue), approved=\(approved) package=\(package.package), repo=\(package.sourceRepo?.url) depends=\(package.rawControl["depends"]) arch=\(package.architecture)")
 //        Thread.callStackSymbols.forEach{NSLog("SileoLog: callstack=\($0)")}
 
@@ -932,57 +1131,15 @@ final class DownloadManager {
                     return
                 }
                 
-                func showPatchAlert() {
-                    NSLog("SileoLog: not updated for roothide: \(package.package) \(package.architecture)")
-                    
-                    let IncompatibleRepo = ["apt.procurs.us","ellekit.space"].contains(package.sourceRepo?.url?.host)
-
-                    let title = String(localizationKey: "Not Updated")
-                    
-                    let msg = IncompatibleRepo ? String(localizationKey: "please contact @roothideDev to update it") : String(localizationKey: "\(package.package)(\(package.version))\n\nYou can contact the developer of this package to update it for roothide, or you can try to convert it via roothide Patcher.")
-                    
-                    let alert = UIAlertController(title: title, message: msg, preferredStyle: .alert)
-                    
-                    let installedPatcher = Self.patcherBundleIDs.contains { PackageListManager.shared.installedPackage(identifier: $0) != nil }
-                    // 全部候选都不在源中时无可跳转的详情页，不添加 Get Patcher 按钮，避免点击无效果
-                    let patcherReachable = installedPatcher || Self.patcherBundleIDs.contains { PackageListManager.shared.newestPackage(identifier: $0, repoContext: nil) != nil }
-
-                    let patchAction = UIAlertAction(title: String(localizationKey: installedPatcher ? "Convert" : "Get Patcher"), style: .destructive) { _ in
-                        alert.dismiss(animated: true, completion: {
-                            var presentModally = false
-                            if installedPatcher {
-                                self.downloadDeb(package:package, msg: String(localizationKey: "Downloading_Package_Status"), handler: self.patchPackage)
-                            }
-                            else if let packageview = Self.patcherBundleIDs.lazy.compactMap({ id -> UIViewController? in
-                                        // URLManager 对源中不存在的包返回错误弹窗而非 nil，需先确认包在源中才继续，否则回退下一候选
-                                        guard PackageListManager.shared.newestPackage(identifier: id, repoContext: nil) != nil else { return nil }
-                                        return URLManager.viewController(url: URL(string: "sileo://package/\(id)"), isExternalOpen: true, presentModally: &presentModally)
-                                     }).first {
-                                SileoAppDelegate.presentController(packageview)
-                            }
-                        })
-                    }
-                    if patcherReachable && !IncompatibleRepo {
-                        alert.addAction(patchAction)
-                    }
-                    
-                    let okAction = UIAlertAction(title: (package.sourceRepo?.url?.host == "apt.procurs.us") ? String(localizationKey: "OK") : String(localizationKey: "Cancel"), style: .cancel) { _ in
-                        alert.dismiss(animated: true, completion: nil)
-                    }
-                    alert.addAction(okAction)
-                    
-                    SileoAppDelegate.presentController(alert)
-                    self.patchAlert = alert
-                }
-                
-                DispatchQueue.main.async {
-                    if let patchAlert = self.patchAlert {
-                        patchAlert.dismiss(animated: true, completion: {
-                            self.patchAlert = nil
-                            showPatchAlert()
-                        })
-                    } else {
-                        showPatchAlert()
+                let restricted = ["apt.procurs.us", "ellekit.space"].contains(package.sourceRepo?.url?.host)
+                if explicitInstall && queue == .installations && Bootstrap.roothide && !restricted {
+                    DispatchQueue.main.async { self.beginConversion(package, completion: completion) }
+                } else {
+                    DispatchQueue.main.async {
+                        let alert = UIAlertController(title: String(localizationKey: "Not Updated"),
+                            message: String(localizationKey: "please contact @roothideDev to update it"), preferredStyle: .alert)
+                        alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .cancel))
+                        SileoAppDelegate.presentController(alert)
                     }
                 }
                 return
@@ -1058,7 +1215,16 @@ final class DownloadManager {
         remove(downloadPackage: downloadPackage, queue: queue)
     }
     
+    private func releaseConversion(_ package: Package) {
+        guard let workspace = package.conversionWorkspace else { return }
+        do { try workspace.remove() } catch { NSLog("Conversion cleanup: %@", error.localizedDescription) }
+        package.conversionWorkspace = nil
+    }
+
     public func remove(downloadPackage: DownloadPackage, queue: DownloadManagerQueue) {
+        if let existing = findDownloadPackage(package: downloadPackage.package), find(package: existing.package) == queue {
+            releaseConversion(existing.package)
+        }
         switch queue {
         case .none:
             return

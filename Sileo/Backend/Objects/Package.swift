@@ -46,6 +46,8 @@ final class Package: PackageProtocol {
     public var eFlag: pkgeflag = .ok
     public var status: pkgstatus = .installed
     public var installDate: Date?
+    var conversionWorkspace: PackageConversionWorkspace?
+    var convertedSHA256: String?
     public var local_deb: String?
     
     public var filename: String?

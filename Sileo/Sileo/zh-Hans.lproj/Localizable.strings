@@ -289,3 +289,43 @@
 "Disabled_Sources_Auto_Timeout_Section" = "自动禁用 - 超时";
 "Disabled_Sources_Auto_HTTP_Section" = "自动禁用 - 网站错误";
 "Disabled_Sources_Empty" = "没有已禁用的软件源";
+
+"Conversion_Busy" = "已有转换任务正在处理。";
+
+"Conversion_Retry" = "重试";
+
+"Conversion_Options" = "转换选项";
+
+"Conversion_Unavailable" = "当前转换方式不可用。";
+
+"Conversion_Working" = "正在转换软件包…";
+
+"Conversion_Verifying" = "正在校验转换产物…";
+
+"Conversion_Queued" = "已加入队列";
+
+"Conversion_Downloading" = "正在下载软件包…";
+
+"Conversion_Invalid" = "软件包信息与请求的转换不符。";
+
+"Conversion_Runtime" = "转换工具需要非特权 RootHide 会话。";
+
+"Conversion_Compatibility" = "Rootless 兼容";
+
+"Conversion_Direct" = "直接转换";
+
+"Conversion_Dynamic" = "动态补丁";
+
+"Conversion_Cancelling" = "正在结束本次转换…";
+
+"Conversion_CopyLog" = "复制完整日志";
+
+"Conversion_DownloadFailed" = "下载失败";
+
+"Conversion_ImportFailed" = "无法打开本地软件包";
+
+"Conversion_DownloadNotFound" = "软件源未找到该软件包文件（HTTP 404）。";
+
+"Conversion_DownloadHTTP" = "软件源返回 HTTP %ld。";
+
+"Conversion_DownloadUnavailable" = "无法下载该软件包。";

@@ -101,6 +101,12 @@ convert_rootless_to_roothide() {
         rewrite_roothide_script_paths "$roothide_dir/DEBIAN/$script_name"
     done
 
+    bash "$repo_root/Tools/PackageArchive/install.sh" "$roothide_dir/Applications/$app_name/RootHidePatcher" "$roothide_dir/usr/libexec/sileo-conversion"
+    local conversion_depends
+    conversion_depends=$(cat "$repo_root/Tools/PackageArchive/depends")
+    sed -i.bak "/^Depends:/s/$/, $conversion_depends/" "$control_path"
+    rm -f "$control_path.bak"
+
     local package_id version output_path
     package_id="$(deb_field "$rootless_deb" Package)"
     version="$(deb_field "$rootless_deb" Version)"

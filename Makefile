@@ -131,6 +131,10 @@ XCPRETTY := | xcpretty
 endif
 endif
 
+ifeq ($(DEB_ARCH),iphoneos-arm64e)
+DEB_DEPENDS += , $(shell cat Tools/PackageArchive/depends)
+endif
+
 MAKEFLAGS += --no-print-directory
 
 export EXPANDED_CODE_SIGN_IDENTITY =
@@ -249,6 +253,9 @@ stage: patch-deps all
 	
 	@rm -rf $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/$(SILEO_APP)/_CodeSignature
 	@rm -rf $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/$(SILEO_APP)/Frameworks
+ifeq ($(DEB_ARCH),iphoneos-arm64e)
+	@bash Tools/PackageArchive/install.sh "$(SILEO_STAGE_DIR)/$(SILEO_APP_INSTALL_PATH)/RootHidePatcher" "$(SILEO_STAGE_DIR)/usr/libexec/sileo-conversion"
+endif
 	@cp giveMeRoot/bin/giveMeRoot $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/$(SILEO_APP)/
 	@$(TARGET_CODESIGN) -SSileo/Entitlements.entitlements $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/$(SILEO_APP)/
 	@$(TARGET_CODESIGN) -SgiveMeRoot/Entitlements.plist $(SILEO_STAGE_DIR)/$(PREFIX)/Applications/$(SILEO_APP)/giveMeRoot
