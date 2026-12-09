@@ -1,5 +1,7 @@
 # In-app package conversion
 
+The detail-screen conversion flow was superseded by [queue-package-conversion](../2026-12-09-queue-package-conversion/proposal.md). The queue continues to use the conversion engine introduced here. This archive preserves the original scope, build evidence and the two outstanding verification tasks.
+
 ## Why
 
 Installing a tweak that needs RootHide conversion currently interrupts installation with a second app or an installation prompt for that app. Sileo already has the package identity and queue context needed to keep this operation on the install screen.

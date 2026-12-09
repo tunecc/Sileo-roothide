@@ -1,12 +1,12 @@
 ---
 change: in-app-package-conversion
-design-doc: docs/openspec/changes/in-app-package-conversion/design.md
+design-doc: docs/openspec/changes/archive/2026-12-09-in-app-package-conversion/design.md
 base-ref: 28e603440ed5ea4cc3ce3175eefd4fa62840d745
 ---
 
 # Implementation plan
 
-<!-- comet-task-authority: docs/openspec/changes/in-app-package-conversion/tasks.md -->
+<!-- comet-task-authority: docs/openspec/changes/archive/2026-12-09-in-app-package-conversion/tasks.md -->
 
 ## 1.1
 
