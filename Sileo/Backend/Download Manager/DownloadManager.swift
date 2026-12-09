@@ -962,7 +962,7 @@ final class DownloadManager {
             }
             for row in pending {
                 let p = row.package
-                ops.insert(["install", p.package, row.mode.outputVersion(for: p.version), ""])
+                ops.insert(["install", p.package.lowercased(), row.mode.outputVersion(for: p.version), ""])
                 origins.insert(["convert", p.package, p.version, p.architecture ?? "", p.sourceRepo?.rawURL ?? "",
                                 p.filename ?? "", p.localImportID?.uuidString ?? "", row.mode.argument])
             }
@@ -1112,7 +1112,7 @@ final class DownloadManager {
     }
 
     private func modes(for package: Package) -> [PackageConversionMode] {
-        let id = "patches-" + package.package
+        let id = "patches-" + package.package.lowercased()
         let version = PackageConversionMode.dynamic.outputVersion(for: package.version)
         let installed = PackageListManager.shared.installedPackage(identifier: id)
         let matched = (installed?.status == .installed && installed?.version == version) ||
@@ -1195,7 +1195,8 @@ final class DownloadManager {
         }
         verifying()
         let output = try metadata(workspace.output)
-        guard output.package == package.package, output.version == mode.outputVersion(for: package.version),
+        output.package = output.package.lowercased()
+        guard output.package == package.package.lowercased(), output.version == mode.outputVersion(for: package.version),
               output.architecture == DPKGArchitecture.Architecture.roothide.rawValue else {
             throw failure(String(localizationKey: "Conversion_Invalid"))
         }

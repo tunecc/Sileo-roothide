@@ -1,0 +1,1230 @@
+# comet-execution: managed-run
+change_id: c81bc2ed-8c61-4cd3-8188-49de9b343eb9
+workflow: hotfix
+language: zh-CN
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+bound_branch: fix/accept-mixed-case-package-id
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 66923e62f1b1f3e3c86dbd7a888a0ae20dbff8fd04b5e3a2b1cc901bc1d6cd77
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: accept-mixed-case-package-id
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: e090e171c33cc2b36c3f5b8cafb7e4f8530e95da587ade9848892424b8631352
+    input:
+      change: accept-mixed-case-package-id
+      changeDir: docs/openspec/changes/accept-mixed-case-package-id
+      workspaceBaseline:
+        ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+      boundBranch: fix/accept-mixed-case-package-id
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: zh-CN
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-f04961000a631f35ac6d226bb9db31839afabcef0f5fe2640330f5783176cf42
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:1
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs: {}
+        inputHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+        outcome:
+          actionId: accept-mixed-case-package-id:1
+          attempt: 1
+          claimToken: portable-f04961000a631f35ac6d226bb9db31839afabcef0f5fe2640330f5783176cf42
+          inputHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+          outcomeId: 58c35039-4374-4564-b092-0283cb126c98
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b81d3144e7b19ba493aeaa3f1a05c5c91b2dd9d5be105cfb97676166600da8eb
+            outcomeId: 58c35039-4374-4564-b092-0283cb126c98
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: wc-refine-build
+          token: portable-67af38dc5cf62844e3e80bf98c5e7c237dbfd090213f7ea0a0a1f673b31434ba
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:3
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+        inputHash: ac6ffc7c37efd8ecbb8c98c3534b13a13c635c2a89ecec53367cc2000476bd63
+        outcome:
+          actionId: accept-mixed-case-package-id:3
+          attempt: 1
+          claimToken: portable-67af38dc5cf62844e3e80bf98c5e7c237dbfd090213f7ea0a0a1f673b31434ba
+          inputHash: ac6ffc7c37efd8ecbb8c98c3534b13a13c635c2a89ecec53367cc2000476bd63
+          outcomeId: bd6e35fb-7553-477d-a4b2-8a8f89aa549b
+          output:
+            checks:
+              - name: 转换引擎回归
+                note: 7 项通过，含混合大小写回归。
+                result: passed
+              - name: WCRefine 原包兼容模式
+                note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                result: passed
+              - name: 模拟器 PackageConversionTests
+                note: 12 项通过，iOS 18.6。
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 0a8127d069eab9833ddd7795d8501f2a15cbd316a72125bd02ee6a330ef71cfe
+            outcomeId: bd6e35fb-7553-477d-a4b2-8a8f89aa549b
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-3cca57b9c2cd67943faa282f3636d95c7f6e2b880b9c3c1965605ce90176d640
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:4
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+        inputHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+        outcome:
+          actionId: accept-mixed-case-package-id:4
+          attempt: 1
+          claimToken: portable-3cca57b9c2cd67943faa282f3636d95c7f6e2b880b9c3c1965605ce90176d640
+          inputHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+          outcomeId: 03a9e7da-8630-4996-b129-5f27cfc445e8
+          output:
+            checks:
+              - name: 转换引擎回归
+                note: 7 项通过，含混合大小写回归。
+                result: passed
+              - name: WCRefine 原包兼容模式
+                note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                result: passed
+              - name: 模拟器 PackageConversionTests
+                note: 12 项通过，iOS 18.6。
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d2c3d6fbaeafe25924ee20bd0d9f6ff2afa37c5282eba0243fb440c9abbdcddc
+            outcomeId: 03a9e7da-8630-4996-b129-5f27cfc445e8
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-45d5e4296a076d0a80c9f46b59ea694727bd567149ea02ba337e0170bcb99719
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:6
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.verify.report.evidence:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        inputHash: c6a3c6c5107f9c9f8831903d6abdacd8de4baf75d9bb2fc10f06c45e4c958564
+        outcome:
+          actionId: accept-mixed-case-package-id:6
+          attempt: 1
+          claimToken: portable-45d5e4296a076d0a80c9f46b59ea694727bd567149ea02ba337e0170bcb99719
+          inputHash: c6a3c6c5107f9c9f8831903d6abdacd8de4baf75d9bb2fc10f06c45e4c958564
+          outcomeId: 20a90ed2-8e2c-4875-acb9-00b067b15dd6
+          output:
+            prBaseBranch: main
+            remote: origin
+            summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+              fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+            targetBranch: fix/accept-mixed-case-package-id
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: adbe82602a9b5828254ca5304f2c0a34f4918801d1fe0e7ca2496970eab6c3f7
+            outcomeId: 20a90ed2-8e2c-4875-acb9-00b067b15dd6
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-fc4fada9c80527f1922b96f454b319f0dce50f334970be6a0b3b5adeebd1577a
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:8
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+            hotfix.build.execute:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.verify.report.evidence:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        inputHash: 8720b71ba01e888b935b7131e7d41cacad72c5725ca20784af8ef3117019e23a
+        outcome:
+          actionId: accept-mixed-case-package-id:8
+          attempt: 1
+          claimToken: portable-fc4fada9c80527f1922b96f454b319f0dce50f334970be6a0b3b5adeebd1577a
+          inputHash: 8720b71ba01e888b935b7131e7d41cacad72c5725ca20784af8ef3117019e23a
+          outcomeId: 25fc0a0b-24d7-4bb6-b0a4-3a84e7b2f164
+          output:
+            baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageConversionTests.swift
+              - Sileo Backend Tests/test_conversion_engine.py
+              - Sileo/Backend/Download Manager/DownloadManager.swift
+              - Sileo/Contrib/RootHidePatcher/patch.sh
+            prBaseBranch: main
+            remote: origin
+            remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+            targetBranch: fix/accept-mixed-case-package-id
+            verifiedBranch: fix/accept-mixed-case-package-id
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: ab2968346745037ebdc7a16a07ee99e106a05a8558429ca68183be5f1b2063f4
+            outcomeId: 25fc0a0b-24d7-4bb6-b0a4-3a84e7b2f164
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-09a264cf938ee3319e994c4a11a2506c3b065a05bade5ac1a006aae4ec19671b
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: accept-mixed-case-package-id:9
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+            hotfix.archive.preflight:
+              baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+              targetBranch: fix/accept-mixed-case-package-id
+              verifiedBranch: fix/accept-mixed-case-package-id
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+            hotfix.build.execute:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.verify.report.evidence:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        inputHash: 11b6f5189025c8c0aa755c093dae699eacce9c1990f0f51568c98589e5cc54b9
+        outcome:
+          actionId: accept-mixed-case-package-id:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-09a264cf938ee3319e994c4a11a2506c3b065a05bade5ac1a006aae4ec19671b
+          inputHash: 11b6f5189025c8c0aa755c093dae699eacce9c1990f0f51568c98589e5cc54b9
+          outcomeId: 12c76359-2389-4d50-b1fc-33bebe314746
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 1fe646d98579e90fc842e9e9497e1e820da43b2019343e46349dc5cc9cca620a
+            outcomeId: 12c76359-2389-4d50-b1fc-33bebe314746
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: accept-mixed-case-package-id:10
+        input:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+            hotfix.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id
+            hotfix.archive.preflight:
+              baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+              targetBranch: fix/accept-mixed-case-package-id
+              verifiedBranch: fix/accept-mixed-case-package-id
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+            hotfix.build.execute:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.open.evidence:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+            hotfix.verify.report.evidence:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        inputHash: e954c9c0f14d2cdd9a9dff8baa1aa374d78f707ee5c2aaaf8ec797c01974a1ab
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: accept-mixed-case-package-id
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      accept-mixed-case-package-id:1:
+        results: {}
+        sequence: 1
+      accept-mixed-case-package-id:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+              targetBranch: fix/accept-mixed-case-package-id
+              verifiedBranch: fix/accept-mixed-case-package-id
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        sequence: 10
+      accept-mixed-case-package-id:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+        sequence: 3
+      accept-mixed-case-package-id:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+        sequence: 4
+      accept-mixed-case-package-id:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        sequence: 6
+      accept-mixed-case-package-id:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        sequence: 8
+      accept-mixed-case-package-id:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: accept-mixed-case-package-id
+                  changeDir: docs/openspec/changes/accept-mixed-case-package-id
+                  workspaceBaseline:
+                    ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                      fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                    targetBranch: fix/accept-mixed-case-package-id
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo Backend Tests/test_conversion_engine.py
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+                - Sileo/Contrib/RootHidePatcher/patch.sh
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+              targetBranch: fix/accept-mixed-case-package-id
+              verifiedBranch: fix/accept-mixed-case-package-id
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        sequence: 9
+    waits:
+      - id: accept-mixed-case-package-id:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: accept-mixed-case-package-id
+            changeDir: docs/openspec/changes/accept-mixed-case-package-id
+            workspaceBaseline:
+              ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+          outputs:
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+        proposalHash: 07e328db4a33cad8ae89e510e0c9c38909d380c778f02b0faf5ebfd6fce23f72
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+              targetBranch: fix/accept-mixed-case-package-id
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+              ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        decision:
+          id: classic-archive-07e328db4a33cad8ae89e510e0c9c38909d380c778f02b0faf5ebfd6fce23f72-local
+          choice: local
+          proposalHash: 07e328db4a33cad8ae89e510e0c9c38909d380c778f02b0faf5ebfd6fce23f72
+    evidenceWaits:
+      - id: accept-mixed-case-package-id:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+        receipt:
+          ref: docs/openspec/changes/accept-mixed-case-package-id
+          contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+          submissionId: 3e319f4d-cac2-4d2b-b3fb-6f2a73e4920a
+      - id: accept-mixed-case-package-id:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+              ref: docs/openspec/changes/accept-mixed-case-package-id
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 转换引擎回归
+                  note: 7 项通过，含混合大小写回归。
+                  result: passed
+                - name: WCRefine 原包兼容模式
+                  note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+                  result: passed
+                - name: 模拟器 PackageConversionTests
+                  note: 12 项通过，iOS 18.6。
+                  result: passed
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+          contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+          submissionId: fe990bcd-d386-4189-bc14-6fca4e3cea6e
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: accept-mixed-case-package-id
+              changeDir: docs/openspec/changes/accept-mixed-case-package-id
+              workspaceBaseline:
+                ref: 9513e6a7-948e-4a1d-be26-0bfd661ea3c8
+            outputs:
+              hotfix.archive.prepare:
+                prBaseBranch: main
+                remote: origin
+                summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+                  fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+                targetBranch: fix/accept-mixed-case-package-id
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 24e5a4c5de6be77fd1a22f21a9a77b3fdcbb642b
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageConversionTests.swift
+            - Sileo Backend Tests/test_conversion_engine.py
+            - Sileo/Backend/Download Manager/DownloadManager.swift
+            - Sileo/Contrib/RootHidePatcher/patch.sh
+          prBaseBranch: main
+          remote: origin
+          remoteIdentity: a52287340bab2d8aa6b40799c632e15953260b536d0f97aeb4a69c1f119ebd99
+          targetBranch: fix/accept-mixed-case-package-id
+          verifiedBranch: fix/accept-mixed-case-package-id
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          prBaseBranch: main
+          remote: origin
+          summary: WCRefine 包名兼容修复，7 项引擎回归、12 项队列测试及真实包验证通过。交付目标为
+            fix/accept-mixed-case-package-id，旧详情页记录单独保留。
+          targetBranch: fix/accept-mixed-case-package-id
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: 转换引擎回归
+              note: 7 项通过，含混合大小写回归。
+              result: passed
+            - name: WCRefine 原包兼容模式
+              note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+              result: passed
+            - name: 模拟器 PackageConversionTests
+              note: 12 项通过，iOS 18.6。
+              result: passed
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/accept-mixed-case-package-id
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 13c1b0cc824505b4675517d6c59394967ba0cc6b4793cbc0da60d8720c11b501
+          ref: docs/openspec/changes/accept-mixed-case-package-id
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: ea718dce00a81b58b331b65fad14fb34cb5c62951ba6a70ea26d5d643d39f4dc
+          ref: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: 转换引擎回归
+              note: 7 项通过，含混合大小写回归。
+              result: passed
+            - name: WCRefine 原包兼容模式
+              note: 原拼写和小写请求分别产包，错误包名拒绝；源文件哈希保持一致。
+              result: passed
+            - name: 模拟器 PackageConversionTests
+              note: 12 项通过，iOS 18.6。
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-accept-mixed-case-package-id-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 17
+  sourceHash: 0fd0bd287ca5c2e6d8197a28ee53e13f789ca722880dd65c933f4675c24bf6de
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

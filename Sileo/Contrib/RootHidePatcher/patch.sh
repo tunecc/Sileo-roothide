@@ -87,7 +87,8 @@ dpkg-deb -R "$1" "$TEMPDIR_OLD"
 chmod -R 755 "$TEMPDIR_OLD"/DEBIAN
 chmod 644 "$TEMPDIR_OLD"/DEBIAN/control
 
-DEB_PACKAGE=$(grep '^Package:' "$TEMPDIR_OLD"/DEBIAN/control | cut -f2 -d ' ' | tr -d '\n\r')
+# dpkg compares ASCII package IDs in lowercase but retains the original control field.
+DEB_PACKAGE=$(sed -n 's/^Package:[[:blank:]]*//p' "$TEMPDIR_OLD"/DEBIAN/control | tr -d '\r' | LC_ALL=C tr 'A-Z' 'a-z')
 DEB_VERSION=$(grep '^Version:' "$TEMPDIR_OLD"/DEBIAN/control | cut -f2 -d ' ' | tr -d '\n\r')
 DEB_ARCH=$(grep '^Architecture:' "$TEMPDIR_OLD"/DEBIAN/control | cut -f2 -d ' ' | tr -d '\n\r')
 DEB_MAINTAINER=$(grep '^Maintainer:' "$TEMPDIR_OLD"/DEBIAN/control | $SED -E 's/^Maintainer:\s*//' | tr -d '\n\r')
@@ -97,9 +98,13 @@ if ! [[ "$DEB_PACKAGE" =~ ^[a-z0-9][a-z0-9.+-]+$ && "$DEB_VERSION" =~ ^[0-9][a-z
     exit 1
 fi
 
-if [[ $# -ge 6 && ( "$4" != "$DEB_PACKAGE" || "$5" != "$DEB_VERSION" || "$6" != "$DEB_ARCH" ) ]]; then
-    echo "Downloaded package metadata differs from the install request." >&2
-    exit 1
+if [[ $# -ge 6 ]]; then
+    requested_package=$(printf '%s' "$4" | LC_ALL=C tr 'A-Z' 'a-z')
+    if [[ ! "$4" =~ ^[a-zA-Z0-9][a-zA-Z0-9.+-]+$ || "$requested_package" != "$DEB_PACKAGE" ||
+          "$5" != "$DEB_VERSION" || "$6" != "$DEB_ARCH" ]]; then
+        echo "Downloaded package metadata differs from the install request." >&2
+        exit 1
+    fi
 fi
 
 INCOMPATIBLE_PACKAGES=("xinam1ne" "xinamine" "legizmo" "vnodebypass" "voicechangerx-rootless" "appsyncunified" "choicy" "com.tigisoftware.filza" "sileo" "zebra" "com.opa334.ccsupport" "ws.hbang.common" "libsandy" "preferenceloader" "newterm3" "altlist")

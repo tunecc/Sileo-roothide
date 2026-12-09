@@ -126,6 +126,35 @@ class ConversionEngineTests(unittest.TestCase):
             self.assertIn(b"metadata exceeds the import limit", result.stderr)
             self.assertEqual(result.stdout, b"")
 
+    def test_mixed_case_package_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            tree = root / "pkg"
+            control = tree / "DEBIAN/control"
+            control.parent.mkdir(parents=True)
+            control.write_text("Package: com.example.MixedCase\nVersion: 1.2-Beta\nArchitecture: iphoneos-arm64\n"
+                               "Maintainer: QA <qa@example.org>\nDescription: Mixed case fixture\n")
+            (tree / "payload").write_text("fixture")
+            source = root / "source.deb"
+            subprocess.run(["dpkg-deb", "-b", tree, source], check=True, capture_output=True)
+            original = source.read_bytes()
+            for index, request in enumerate(("com.example.MixedCase", "com.example.mixedcase", "com.example.other")):
+                with self.subTest(request=request):
+                    output = root / f"out-{index}.deb"
+                    result = subprocess.run(["bash", ENGINE, source, output, "AutoPatches", request, "1.2-Beta",
+                                             "iphoneos-arm64"], text=True, capture_output=True)
+                    if request == "com.example.other":
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn("metadata differs", result.stderr)
+                        self.assertFalse(output.exists())
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                        raw = subprocess.check_output(["bash", ENGINE.with_name("archive.sh"), "fields", output], text=True)
+                        self.assertIn("Package: com.example.MixedCase", raw.splitlines())
+                        self.assertEqual(subprocess.check_output(["dpkg-deb", "-f", output, "Package"], text=True).strip(),
+                                         "com.example.mixedcase")
+            self.assertEqual(source.read_bytes(), original)
+
     def test_modes(self):
         for arch, mode in (("iphoneos-arm", ""), ("iphoneos-arm64", ""), ("iphoneos-arm64", "AutoPatches"), ("iphoneos-arm64", "DynamicPatches")):
             with self.subTest(arch=arch, mode=mode), tempfile.TemporaryDirectory() as tmp:

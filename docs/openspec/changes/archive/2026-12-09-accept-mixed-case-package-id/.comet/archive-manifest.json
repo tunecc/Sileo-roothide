@@ -1,0 +1,37 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "accept-mixed-case-package-id",
+    "actionId": "accept-mixed-case-package-id:9",
+    "attempt": 1,
+    "inputHash": "11b6f5189025c8c0aa755c093dae699eacce9c1990f0f51568c98589e5cc54b9",
+    "claimToken": "portable-09a264cf938ee3319e994c4a11a2506c3b065a05bade5ac1a006aae4ec19671b"
+  },
+  "activeRef": "docs/openspec/changes/accept-mixed-case-package-id",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/design.md",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/specs/package-conversion/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-accept-mixed-case-package-id/walkthrough.html",
+    "docs/openspec/specs/package-conversion/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/accept-mixed-case-package-id/.comet/archive-requirements.json",
+    "docs/openspec/changes/accept-mixed-case-package-id/.openspec.yaml",
+    "docs/openspec/changes/accept-mixed-case-package-id/design.md",
+    "docs/openspec/changes/accept-mixed-case-package-id/proposal.md",
+    "docs/openspec/changes/accept-mixed-case-package-id/specs/package-conversion/spec.md",
+    "docs/openspec/changes/accept-mixed-case-package-id/tasks.md",
+    "docs/openspec/changes/accept-mixed-case-package-id/walkthrough.html"
+  ]
+}

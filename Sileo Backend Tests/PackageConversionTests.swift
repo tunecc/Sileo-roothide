@@ -66,14 +66,14 @@ final class PackageConversionTests: XCTestCase {
             if calls.count == 2 { throw CocoaError(.fileWriteUnknown) }
             try FileManager.default.copyItem(at: workspace.input, to: workspace.output)
             verify()
-            let converted = Package(package: package.package, version: package.version)
+            let converted = Package(package: package.package.lowercased(), version: package.version)
             converted.architecture = DPKGArchitecture.Architecture.roothide.rawValue
             converted.convertedSHA256 = workspace.output.hash(ofType: .sha256)
             return converted
         }
         let queued = expectation(description: "both imported and queued")
         queued.expectedFulfillmentCount = 2
-        for id in ["fixture.one", "fixture.two"] {
+        for id in ["fixture.One", "fixture.two"] {
             let file = parent.appendingPathComponent(id + ".deb")
             try Data(id.utf8).write(to: file)
             let package = Package(package: id, version: "1")
@@ -97,10 +97,10 @@ final class PackageConversionTests: XCTestCase {
         wait(for: [failed], timeout: 5)
         let retry = expectation(description: "only failed item retried")
         manager.prepareConfirmedBatch(manager.currentPlan()) { plan, log in
-            XCTAssertFalse(log.contains("fixture converter fixture.one"))
+            XCTAssertFalse(log.contains("fixture converter fixture.One"))
             XCTAssertTrue(log.contains("fixture converter fixture.two"))
             XCTAssertNotNil(plan)
-            XCTAssertEqual(calls, ["fixture.one", "fixture.two", "fixture.two"])
+            XCTAssertEqual(calls, ["fixture.One", "fixture.two", "fixture.two"])
             XCTAssertEqual(manager.vars.installations.count, 2)
             XCTAssertEqual(manager.preparationCount, 0)
             XCTAssertFalse(manager.verifyComplete(), "APT still requires normal archive verification")
