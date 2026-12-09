@@ -13,3 +13,7 @@
 | 模拟器 PackageConversionTests | passed | 12 项通过，iOS 18.6。 |
 
 <!-- /comet-check-results -->
+
+## 真机补验（2026-12-09）
+
+**WCRefine 2.2-2beta18 真机转换：通过。** iPhone 上的 `dpkg` 已确认安装 Sileo `2.5.1-15+conversion.10`。用户在该设备上完成 WCRefine 转换并确认成功。
