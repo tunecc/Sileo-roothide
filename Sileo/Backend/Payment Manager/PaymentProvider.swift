@@ -240,8 +240,8 @@ class PaymentProvider: Hashable, Equatable, DownloadOverrideProviding {
         }
     }
     
-    func downloadURL(for package: Package, from repo: Repo, completionHandler: @escaping (String?, URL?) -> Void) -> Bool {
-        if !isAuthenticated || !package.commercial {
+    func downloadURL(for package: Package, from repo: Repo, requiresAuthorization: Bool, completionHandler: @escaping (String?, URL?) -> Void) -> Bool {
+        if !isAuthenticated || !requiresAuthorization {
             return false
         }
         

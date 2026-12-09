@@ -848,8 +848,11 @@ final class RepoManager {
         return nil
     }
 
-    func repo(withSourceFile sourceFile: String) -> Repo? {
-        repoList.first { $0.rawEntry == sourceFile }
+    func repo(withSourceFile sourceFile: String, packagesFile: URL? = nil) -> Repo? {
+        let matches = repoListSnapshot().filter { $0.rawEntry == sourceFile }
+        guard matches.count > 1, let packagesFile = packagesFile else { return matches.first }
+        // Multiple suites or URIs can share the same deb822 stanza.
+        return matches.first { $0.archAvailabile && cacheFile(named: "Packages", for: $0) == packagesFile }
     }
 
     func hasRepo(with url: URL, suite: String="./", components: [String]?=[]) -> Bool {

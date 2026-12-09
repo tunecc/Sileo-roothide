@@ -81,7 +81,7 @@ final class Package: PackageProtocol {
         guard let sourceFileSafe = sourceFile else {
             return nil
         }
-        return RepoManager.shared.repo(withSourceFile: sourceFileSafe)
+        return RepoManager.shared.repo(withSourceFile: sourceFileSafe, packagesFile: sourceFileURL)
     }
     
     var guid: String {

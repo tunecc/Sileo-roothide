@@ -16,7 +16,7 @@ enum HashType {
 
 extension URL {
     
-    func hash(ofType type: HashType) -> String? {
+    func hash(ofType type: HashType, cancelled: () -> Bool = { false }) -> String? {
         do {
             let bufferSize = 1024 * 1024
             let file = try FileHandle(forReadingFrom: self)
@@ -29,6 +29,7 @@ extension URL {
                 CC_SHA256_Init(&context)
                 
                 while autoreleasepool(invoking: {
+                    guard !cancelled() else { return false }
                     let data = file.readData(ofLength: bufferSize)
                     if data.count > 0 {
                         _ = data.withUnsafeBytes { bytesFromBuffer -> Int32 in
@@ -43,6 +44,7 @@ extension URL {
                     }
                 }) { }
                 
+                guard !cancelled() else { return nil }
                 var digestData = Data(count: Int(CC_SHA256_DIGEST_LENGTH))
                 _ = digestData.withUnsafeMutableBytes { bytesFromDigest -> Int32 in
                     guard let rawBytes = bytesFromDigest.bindMemory(to: UInt8.self).baseAddress else {
@@ -56,6 +58,7 @@ extension URL {
                 CC_SHA512_Init(&context)
                 
                 while autoreleasepool(invoking: {
+                    guard !cancelled() else { return false }
                     let data = file.readData(ofLength: bufferSize)
                     if data.count > 0 {
                         _ = data.withUnsafeBytes { bytesFromBuffer -> Int32 in
@@ -70,6 +73,7 @@ extension URL {
                     }
                 }) { }
                 
+                guard !cancelled() else { return nil }
                 var digestData = Data(count: Int(CC_SHA512_DIGEST_LENGTH))
                 _ = digestData.withUnsafeMutableBytes { bytesFromDigest -> Int32 in
                     guard let rawBytes = bytesFromDigest.bindMemory(to: UInt8.self).baseAddress else {

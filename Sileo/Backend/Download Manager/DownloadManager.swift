@@ -388,7 +388,7 @@ final class DownloadManager {
         return true
     }
     
-    private func validateRepositoryArchive(package: Package, fileURL: URL) throws {
+    private func validateRepositoryArchive(package: Package, fileURL: URL, cancelled: () -> Bool = { false }) throws {
         let packageControl = package.rawControl
     
         let supportedHashTypes = PackageHashType.allCases.compactMap { type in packageControl[type.rawValue].map { (type, $0) } }
@@ -403,7 +403,7 @@ final class DownloadManager {
         
         let packageIsValid = supportedHashTypes.allSatisfy {
             let hash = $1
-            guard let refHash = fileURL.hash(ofType: $0.hashType) else { return false }
+            guard let refHash = fileURL.hash(ofType: $0.hashType, cancelled: cancelled) else { return false }
           
             if hash != refHash {
                 badHash = hash
@@ -413,8 +413,58 @@ final class DownloadManager {
                 return true
             }
         }
+        if cancelled() { throw CocoaError(.userCancelled) }
         guard packageIsValid else {
             throw Error.hashMismatch(packageHash: badHash, refHash: badRefHash)
+        }
+    }
+
+    func prepareArchiveForSharing(_ package: Package, downloadedFile: URL,
+                                  cancelled: () -> Bool = { false }) throws -> ExportedPackageArchive {
+        if cancelled() { throw CocoaError(.userCancelled) }
+        let archive = try ExportedPackageArchive(taking: downloadedFile, package: package)
+        try validateRepositoryArchive(package: package, fileURL: archive.url, cancelled: cancelled)
+        return archive
+    }
+
+    func resolveArchiveExportURL(package: Package, repo: Repo, completion: @escaping (Result<URL, Swift.Error>) -> Void) {
+        // Some repositories mark only the newest release as commercial.
+        let paid = package.commercial || repo.newestPackage(identifier: package.package, ignoreArch: true)?.commercial == true
+        func resolved(_ message: String?, _ override: URL?) {
+            if let message = message {
+                completion(.failure(NSError(domain: "Sileo.Download", code: 1, userInfo: [NSLocalizedDescriptionKey: message])))
+                return
+            }
+            if paid && override == nil {
+                completion(.failure(URLError(.userAuthenticationRequired)))
+                return
+            }
+            let repositoryURL = package.filename.flatMap { filename -> URL? in
+                if filename.hasPrefix("https://") || filename.hasPrefix("http://") { return URL(string: filename) }
+                return URL(string: repo.rawURL)?.appendingPathComponent(filename)
+            }
+            guard let url = override ?? repositoryURL,
+                  ["https", "http"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
+                completion(.failure(URLError(.badURL)))
+                return
+            }
+            guard !paid || url.isSecure else {
+                completion(.failure(URLError(.secureConnectionFailed)))
+                return
+            }
+            completion(.success(url))
+        }
+        if paid && vars.repoDownloadOverrideProviders[repo.repoURL]?.isEmpty != false {
+            PaymentManager.shared.getPaymentProvider(for: repo) { error, provider in
+                if let error = error { resolved(error.message, nil); return }
+                guard let provider = provider,
+                      provider.downloadURL(for: package, from: repo, requiresAuthorization: true, completionHandler: resolved) else {
+                    resolved(nil, nil)
+                    return
+                }
+            }
+        } else {
+            overrideDownloadURL(package: package, repo: repo, requiresAuthorization: paid, completionHandler: resolved)
         }
     }
 
@@ -1445,7 +1495,7 @@ final class DownloadManager {
         }
     }
     
-    private func overrideDownloadURL(package: Package, repo: Repo, completionHandler: @escaping (String?, URL?) -> Void) {
+    private func overrideDownloadURL(package: Package, repo: Repo, requiresAuthorization: Bool? = nil, completionHandler: @escaping (String?, URL?) -> Void) {
         guard  let providers = self.vars.repoDownloadOverrideProviders[repo.repoURL], !providers.isEmpty else {
             return completionHandler(nil, nil)
         }
@@ -1458,7 +1508,7 @@ final class DownloadManager {
                 continue
             }
             var willProvideURL = false
-            willProvideURL = downloadProvider.downloadURL(for: package, from: repo, completionHandler: { errorMessage, url in
+            willProvideURL = downloadProvider.downloadURL(for: package, from: repo, requiresAuthorization: requiresAuthorization ?? package.commercial, completionHandler: { errorMessage, url in
                 // Ensure that this provider didn't say no and then try to call the completion handler
                 if willProvideURL {
                     completionHandler(errorMessage, url)

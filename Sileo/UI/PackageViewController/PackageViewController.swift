@@ -30,6 +30,8 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     @IBOutlet private var packageIconView: PackageIconView!
 
     @IBOutlet private var downloadButton: PackageQueueButton!
+    private var archiveExport: PackageArchiveExport?
+    deinit { archiveExport?.cancel() }
     private var navBarDownloadButton: PackageQueueButton?
     private var packageNavBarIconView: PackageIconView?
     private var shareButton: UIButton?
@@ -164,6 +166,10 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         let navBarDownloadButton = PackageQueueButton()
         navBarDownloadButton.viewControllerForPresentation = self
         self.navBarDownloadButton = navBarDownloadButton
+        downloadButton.downloadArchive = { [weak self] package, sender in
+            self?.downloadArchive(package, from: sender)
+        }
+        navBarDownloadButton.downloadArchive = downloadButton.downloadArchive
 
         let shareButton = UIButton(type: .custom)
         shareButton.setImage(UIImage(named: "More"), for: .normal)
@@ -497,6 +503,10 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        if isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true {
+            archiveExport?.cancel()
+            archiveExport = nil
+        }
         
         let collapsed = splitViewController?.isCollapsed ?? false
         let navController = collapsed ? (splitViewController?.viewControllers[0] as? UINavigationController) : weakNavController
@@ -664,6 +674,64 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(200)) {
             self.scrollViewDidScroll(self.scrollView)
         }
+    }
+
+    private func downloadArchive(_ package: Package, from sender: PackageQueueButton) {
+        guard archiveExport == nil, let displayed = self.package, sender.package === displayed,
+              let repo = package.sourceRepo else { return }
+        guard sender.canDownloadArchive(package), viewIfLoaded?.window != nil,
+              presentedViewController == nil else { return }
+        let request = PackageArchiveExport()
+        archiveExport = request
+        let title = String(localizationKey: "Download Package")
+        let alert = UIAlertController(title: title, message: String(localizationKey: "Loading"), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel) { [weak self] _ in
+            request.cancel()
+            self?.archiveExport = nil
+        })
+        present(alert, animated: true) { [weak self, weak alert] in
+            guard self?.archiveExport === request else { return }
+            request.download(package: package, repo: repo, progress: { [weak alert] update in
+                alert?.message = update.expected > 0 ? "\(Int(update.fractionCompleted * 100))%" :
+                    ByteCountFormatter.string(fromByteCount: update.total, countStyle: .file)
+            }, completion: { [weak self, weak alert] result in
+                guard let self = self, self.archiveExport === request else { return }
+                guard let alert = alert, alert.presentingViewController != nil, !alert.isBeingDismissed else {
+                    self.archiveExport = nil
+                    return
+                }
+                alert.dismiss(animated: true) { [weak self] in
+                    guard let self = self, self.archiveExport === request else { return }
+                    self.archiveExport = nil
+                    guard self.package === displayed, self.viewIfLoaded?.window != nil,
+                          self.presentedViewController == nil else { return }
+                    switch result {
+                    case .success(let archive):
+                        let sheet = self.archiveShareSheet(archive)
+                        self.present(sheet, animated: true)
+                    case .failure(let error):
+                        let failure = UIAlertController(title: title, message: error.localizedDescription, preferredStyle: .alert)
+                        failure.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
+                        self.present(failure, animated: true)
+                    }
+                }
+            })
+        }
+    }
+
+    private func archiveShareSheet(_ archive: ExportedPackageArchive) -> UIActivityViewController {
+        let sheet = UIActivityViewController(activityItems: [archive.url], applicationActivities: nil)
+        if let anchor = navBarDownloadButtonItem, let button = navBarDownloadButton,
+           button.window != nil, !button.isHidden, button.alpha > 0.01,
+           navigationItem.rightBarButtonItems?.contains(anchor) == true {
+            sheet.popoverPresentationController?.barButtonItem = anchor
+        } else {
+            sheet.popoverPresentationController?.sourceView = downloadButton
+            sheet.popoverPresentationController?.sourceRect = downloadButton.bounds
+        }
+        // The recipient can read the file asynchronously until the activity completes.
+        sheet.completionWithItemsHandler = { _, _, _, _ in withExtendedLifetime(archive) {} }
+        return sheet
     }
 
     @objc func sharePackage(_ sender: Any?) {

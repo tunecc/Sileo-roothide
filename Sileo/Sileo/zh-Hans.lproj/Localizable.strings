@@ -54,6 +54,8 @@
 "Package_Reinstall_Action" = "重新安装";
 "Package_Uninstall_Action" = "卸载";
 "Package_Modify_Action" = "更改";
+"Archive_Select_Version" = "请选择要下载的版本";
+"Download Package" = "下载安装包";
 "Package_Get_Action" = "获取";
 "Package_Queue_Action" = "队列";
 "Package_Cancel_Action" = "取消";

@@ -38,6 +38,8 @@ class PackageQueueButton: PackageButton {
         }
     }
     
+    var downloadArchive: ((Package, PackageQueueButton) -> Void)?
+
     public var overrideTitle: String = ""
     
     private var installedPackage: Package?
@@ -64,10 +66,9 @@ class PackageQueueButton: PackageButton {
         guard let package = package, !(package.isProvisional ?? false) else {
             return
         }
-        let versionPrompt = UIAlertController(title: String(localizationKey: "Select Version"),
-                                                message: String(localizationKey: "Select the version of the package to install"),
-                                                preferredStyle: .actionSheet)
-        
+        let gesture = sender as? UILongPressGestureRecognizer
+        if let gesture = gesture, gesture.state != .began { return }
+        let canExport = gesture != nil && downloadArchive != nil
         var allPackages: [Package] = []
         
         if package.fromStatusFile {
@@ -84,32 +85,105 @@ class PackageQueueButton: PackageButton {
             })
         }
 
-        var versioncount=0
-        for versionPackage in allPackages {
-            let title = package.fromStatusFile ? "\t\(versionPackage.version) • \(versionPackage.sourceRepo!.displayName)" : versionPackage.version
-            let versionAction = UIAlertAction(title: title, style: .default, handler: { (_: UIAlertAction) in
-                self.requestQueuePackage(package: versionPackage, queue: .installations)
-            })
-            if package.fromStatusFile { versionAction.setValue(CATextLayerAlignmentMode.left, forKey: "titleTextAlignment") }
-            if !checkRootHide(versionPackage) { versionAction.setValue(UIColor.gray, forKey: "titleTextColor") }
-            versionPrompt.addAction(versionAction)
-            versioncount += 1
-        }
-        
-        if versioncount==0 { return }
-
-        let cancelAction = UIAlertAction(title: String(localizationKey: "Package_Cancel_Action"), style: .cancel, handler: nil)
-        versionPrompt.addAction(cancelAction)
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            versionPrompt.popoverPresentationController?.sourceView = self
-        }
+        guard let versionPrompt = versionMenu(package: package, versions: allPackages, canExport: canExport) else { return }
         let tintColor = self.tintColor
         versionPrompt.view.tintColor = tintColor
         viewControllerForPresentation?.present(versionPrompt, animated: true, completion: {
             versionPrompt.view.tintColor = tintColor
         })
     }
-    
+
+    func versionMenu(package: Package, versions: [Package], canExport: Bool) -> UIAlertController? {
+        var candidates = versions
+        if canExport, package.fromStatusFile || PackageListManager.shared.installedPackage(identifier: package.package) != nil {
+            candidates = RepoManager.shared.activeRepoList().flatMap { $0.allVersions(identifier: package.package, ignoreArch: true) }
+        }
+        let archives = canExport ? archiveVersions(for: package, candidates: [package] + candidates) : []
+        let versionPrompt = UIAlertController(title: archives.isEmpty ? String(localizationKey: "Select Version") : package.name,
+                                              message: archives.isEmpty ? String(localizationKey: "Select the version of the package to install") : nil,
+                                              preferredStyle: .actionSheet)
+        if !archives.isEmpty {
+            versionPrompt.addAction(UIAlertAction(title: String(localizationKey: "Download Package"), style: .default) { [weak self, weak versionPrompt] _ in
+                self?.afterDismissal(of: versionPrompt) {
+                    guard let self = self, self.package === package,
+                          let picker = self.chooseArchiveVersion(archives) else { return }
+                    self.viewControllerForPresentation?.present(picker, animated: true)
+                }
+            })
+        }
+
+        for versionPackage in versions {
+            let title = package.fromStatusFile ? [versionPackage.version, versionPackage.sourceRepo?.displayName].compactMap { $0 }.joined(separator: " • ") : versionPackage.version
+            let versionAction = UIAlertAction(title: title, style: .default, handler: { (_: UIAlertAction) in
+                self.requestQueuePackage(package: versionPackage, queue: .installations)
+            })
+            if package.fromStatusFile { versionAction.setValue(CATextLayerAlignmentMode.left, forKey: "titleTextAlignment") }
+            if !checkRootHide(versionPackage) { versionAction.setValue(UIColor.gray, forKey: "titleTextColor") }
+            versionPrompt.addAction(versionAction)
+        }
+        
+        if versionPrompt.actions.isEmpty { return nil }
+
+        let cancelAction = UIAlertAction(title: String(localizationKey: "Package_Cancel_Action"), style: .cancel, handler: nil)
+        versionPrompt.addAction(cancelAction)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            versionPrompt.popoverPresentationController?.sourceView = self
+        }
+        return versionPrompt
+    }
+
+    func archiveVersions(for displayed: Package, candidates: [Package]) -> [Package] {
+        var distinct: [String: Package] = [:]
+        for candidate in candidates where canDownloadArchive(candidate) {
+            if let current = distinct[candidate.version] {
+                // Prefer the detail page's source when two repositories offer the same version.
+                let preferredSource = displayed.sourceRepo
+                if current.sourceRepo === preferredSource { continue }
+                if candidate.sourceRepo !== preferredSource && !preferredPackage(old: current, new: candidate) { continue }
+            }
+            distinct[candidate.version] = candidate
+        }
+        return distinct.values.sorted { DpkgWrapper.isVersion($0.version, greaterThan: $1.version) }
+    }
+
+    func chooseArchiveVersion(_ versions: [Package]) -> UIAlertController? {
+        guard let first = versions.first, let displayed = package else { return nil }
+        if versions.count == 1 {
+            if canDownloadArchive(first) { downloadArchive?(first, self) }
+            return nil
+        }
+        let picker = UIAlertController(title: String(localizationKey: "Download Package"),
+                                       message: String(localizationKey: "Archive_Select_Version"), preferredStyle: .actionSheet)
+        for version in versions {
+            picker.addAction(UIAlertAction(title: version.version, style: .default) { [weak self, weak picker] _ in
+                self?.afterDismissal(of: picker) {
+                    guard let self = self, self.package === displayed, self.canDownloadArchive(version) else { return }
+                    self.downloadArchive?(version, self)
+                }
+            })
+        }
+        picker.addAction(UIAlertAction(title: String(localizationKey: "Package_Cancel_Action"), style: .cancel))
+        picker.popoverPresentationController?.sourceView = self
+        return picker
+    }
+
+    private func afterDismissal(of sheet: UIAlertController?, perform action: @escaping () -> Void) {
+        guard let sheet = sheet, sheet.presentingViewController != nil else { action(); return }
+        if sheet.isBeingDismissed, let coordinator = sheet.transitionCoordinator,
+           coordinator.animate(alongsideTransition: nil, completion: { _ in action() }) { return }
+        sheet.dismiss(animated: true, completion: action)
+    }
+
+    func canDownloadArchive(_ candidate: Package) -> Bool {
+        guard downloadArchive != nil, let displayed = package, displayed.package == candidate.package,
+              displayed.local_deb == nil, displayed.isProvisional != true, !candidate.fromStatusFile,
+              candidate.local_deb == nil, candidate.isProvisional != true, let repo = candidate.sourceRepo,
+              !RepoManager.shared.isRepoDisabled(repo), candidate.filename?.isEmpty == false else { return false }
+        // Purchase information belongs to the displayed source. Other sources authorize their own downloads.
+        if displayed.commercial && displayed.sourceRepo === repo { return hasPurchased }
+        return true
+    }
+
     func checkQueued(package: Package) -> Bool
     {
         let queueFound = DownloadManager.shared.find(package: package)

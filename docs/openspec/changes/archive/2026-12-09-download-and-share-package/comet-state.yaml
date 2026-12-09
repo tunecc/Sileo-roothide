@@ -1,0 +1,3345 @@
+# comet-execution: managed-run
+change_id: 6d1d1ceb-096d-42dd-ad91-bd437ade1fa8
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: autonomous
+build_pause: null
+subagent_dispatch: null
+tdd_mode: tdd
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: true
+base_ref: 4d0cb0d71e77a54c7bf7d881377bc7198ae7e535
+design_doc: docs/openspec/changes/archive/2026-12-09-download-and-share-package/design.md
+plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+branch_status: pending
+created_at: 2026-12-09
+verified_at: 2026-12-09
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: d38745d34434913b3af7e5d690fb758f4d32bc5b7979a2464c56ad609456f21e
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: download-and-share-package
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    definitionHashes:
+      '["comet-classic-full","2"]': 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    initialStateHash: 9c9193f9abf221af04d82ed8775d219709b2ab56805f0d9af09dd502e1914f96
+    input:
+      change: download-and-share-package
+      changeDir: docs/openspec/changes/download-and-share-package
+      workspaceBaseline:
+        ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 4d0cb0d71e77a54c7bf7d881377bc7198ae7e535
+      boundBranch: main
+      branchStatus: pending
+      buildMode: autonomous
+      buildPause: null
+      checkEpoch: 11
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-09
+      designDoc: docs/openspec/changes/archive/2026-12-09-download-and-share-package/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/archive/2026-12-09-download-and-share-package/proposal.md
+      handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: tdd
+      verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      verifiedAt: 2026-12-09
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 31
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-38946de56866fe52b469aaa271721c38f9004c3a565e2b9d354996d70296d3c3
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:1
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+        outcome:
+          actionId: download-and-share-package:1
+          attempt: 1
+          claimToken: portable-38946de56866fe52b469aaa271721c38f9004c3a565e2b9d354996d70296d3c3
+          inputHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+          outcomeId: 5b5e430a-7aa5-4a65-a7a0-896dc803311f
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 5fbc07f8be9340048ffae9386d5a255aef054d86d524872b0a3a4711459ef365
+            outcomeId: 5b5e430a-7aa5-4a65-a7a0-896dc803311f
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-cf5a0d8c0cd0e55d1b83279958f7f42089de476626548300f30bc70f4a60f990
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:4
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: f4617112a0af2e0b28da6f58aeaaa406c82c337b011223dd721e27f45d6d1550
+        outcome:
+          actionId: download-and-share-package:4
+          attempt: 1
+          claimToken: portable-cf5a0d8c0cd0e55d1b83279958f7f42089de476626548300f30bc70f4a60f990
+          inputHash: f4617112a0af2e0b28da6f58aeaaa406c82c337b011223dd721e27f45d6d1550
+          outcomeId: download-and-share-package:4:1:executor-result
+          output:
+            contentHash: f4617112a0af2e0b28da6f58aeaaa406c82c337b011223dd721e27f45d6d1550
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 63819146adfde89a31da2a8fd6764ff36f1484a29f15c670582a57962bc4aa49
+            outcomeId: download-and-share-package:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-025136c639af1794c1dd0e5a54fca9ecdb23988c3b0530bc65bdc149ccc66d4b
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:5
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+        outcome:
+          actionId: download-and-share-package:5
+          attempt: 1
+          claimToken: portable-025136c639af1794c1dd0e5a54fca9ecdb23988c3b0530bc65bdc149ccc66d4b
+          inputHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+          outcomeId: 31e83fb7-0ccd-4161-9dbe-c3cadfe54186
+          output:
+            handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+            handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+            proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+              Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+              锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+            requirementsEvidence:
+              ref: docs/openspec/changes/download-and-share-package
+            sourceEvidence:
+              ref: docs/openspec/changes/download-and-share-package
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: a5b395843606d49530dff6a13df6d6068404b294fa6a29e3d8ffaea61283c0dc
+            outcomeId: 31e83fb7-0ccd-4161-9dbe-c3cadfe54186
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-be5ea40bdc91a90789841874a9b7bf1f37086165e14bfb8080c685b5aaa69cc0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:7
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+        outcome:
+          actionId: download-and-share-package:7
+          attempt: 1
+          claimToken: portable-be5ea40bdc91a90789841874a9b7bf1f37086165e14bfb8080c685b5aaa69cc0
+          inputHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+          outcomeId: 446cab6b-d175-4d73-bade-4c6fbc958e37
+          output:
+            designDoc: docs/openspec/changes/download-and-share-package/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 1d4e193a21c0492f8759410ab58085674112d78220911887760a3e5a2429411a
+            outcomeId: 446cab6b-d175-4d73-bade-4c6fbc958e37
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-92c1d7bb36f88dc7ec1c139c754fbfc9ab7a85d8eaa7707a13b52c207aece62b
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:9
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 1aca6b551da5f8e8a682d9d6b5ac02ae6fbd1fcd01f7643c763d1850c8ade765
+        outcome:
+          actionId: download-and-share-package:9
+          attempt: 1
+          claimToken: portable-92c1d7bb36f88dc7ec1c139c754fbfc9ab7a85d8eaa7707a13b52c207aece62b
+          inputHash: 1aca6b551da5f8e8a682d9d6b5ac02ae6fbd1fcd01f7643c763d1850c8ade765
+          outcomeId: 0556c2fc-b272-4392-8f34-f844717c3df7
+          output:
+            boundBranch: main
+            buildMode: autonomous
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: tdd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 002295a0a31e5c434fd13aafb23928bc1714aa99381bfc80eb8325c09c51c038
+            outcomeId: 0556c2fc-b272-4392-8f34-f844717c3df7
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-b3864c935badb4b576fed03d85328a5f4df52b088413a4209989d843839b2f7d
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:11
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+        outcome:
+          actionId: download-and-share-package:11
+          attempt: 1
+          claimToken: portable-b3864c935badb4b576fed03d85328a5f4df52b088413a4209989d843839b2f7d
+          inputHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+          outcomeId: 5fb87e4f-e3e3-41a2-8bcd-f9ae258775d6
+          output:
+            designEvidence:
+              contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+              ref: docs/openspec/changes/download-and-share-package/design.md
+            plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+            planEvidence:
+              contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+              ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4f64215071a6fac4af5de0a05e8af27b68445658ccd961640ec4aa1d2e66831f
+            outcomeId: 5fb87e4f-e3e3-41a2-8bcd-f9ae258775d6
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: download-share-open
+          token: portable-56427467743ef6d07ba88449e3be6c90a4f4f43259e03b59db724f8766598812
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:13
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 87bcbca2cdc7294147bc2bfb293684a673ad80cc9229953598a8908bcf5114ff
+        outcome:
+          actionId: download-and-share-package:13
+          attempt: 1
+          claimToken: portable-56427467743ef6d07ba88449e3be6c90a4f4f43259e03b59db724f8766598812
+          inputHash: 87bcbca2cdc7294147bc2bfb293684a673ad80cc9229953598a8908bcf5114ff
+          outcomeId: 4d25465e-8373-4cc4-971f-50e5140966ce
+          output:
+            checks:
+              - name: iPhone simulator, iOS 18.6
+                note: 17 tests passed, including archive export and conversion queue regression
+                  tests.
+                result: passed
+              - name: iPad simulator, iOS 18.6
+                note: All 5 archive export tests passed.
+                result: passed
+              - name: iPad XCUI, header and navigation bar
+                note: Two long-press flows saved the repository archive through Save to Files.
+                  The saved .deb matched the source byte for byte and dpkg-deb
+                  read its control fields.
+                result: passed
+              - name: iOS Release build
+                note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+                  in the existing ZKSwizzle.m file.
+                result: passed
+              - name: Independent review
+                note: The final read-only review passed after four findings were resolved.
+                result: passed
+              - name: Repository checks
+                note: Strict OpenSpec validation, three plutil localization checks and git diff
+                  --check passed.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7c9c24de90b230fd8a941865e19913490f828d4cd61a09e2b8157ca21ab76250
+            outcomeId: 4d25465e-8373-4cc4-971f-50e5140966ce
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-9c637bc47905fbfa0d16e6e096df0cf86d37ef0013e3a6ade73b583d18a9c9ed
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:14
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 768c4dd7601c592bd3eb62a13ba3fade7c52d376d07b12859f6c4425fac60a53
+        outcome:
+          actionId: download-and-share-package:14
+          attempt: 1
+          claimToken: portable-9c637bc47905fbfa0d16e6e096df0cf86d37ef0013e3a6ade73b583d18a9c9ed
+          inputHash: 768c4dd7601c592bd3eb62a13ba3fade7c52d376d07b12859f6c4425fac60a53
+          outcomeId: bd03be3e-aec9-4ecd-9aa9-9466b7264ec3
+          output:
+            checks:
+              - name: iPhone simulator, iOS 18.6
+                note: 17 tests passed, including archive export and conversion queue regression
+                  tests.
+                result: passed
+              - name: iPad simulator, iOS 18.6
+                note: All 5 archive export tests passed.
+                result: passed
+              - name: iPad XCUI, header and navigation bar
+                note: Two long-press flows saved the repository archive through Save to Files.
+                  The saved .deb matched the source byte for byte and dpkg-deb
+                  read its control fields.
+                result: passed
+              - name: iOS Release build
+                note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+                  in the existing ZKSwizzle.m file.
+                result: passed
+              - name: Independent review
+                note: The final read-only review passed after four findings were resolved.
+                result: passed
+              - name: Repository checks
+                note: Strict OpenSpec validation, three plutil localization checks and git diff
+                  --check passed.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 267d8087c2a48617ac3d32b333e83813907482d3e8ab72c7feac86bbbeee1191
+            outcomeId: bd03be3e-aec9-4ecd-9aa9-9466b7264ec3
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-22a735370fc3b4788a938ab2d3b99f5f3acf667fefee3e7a87863d44b8fcbf7e
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:16
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 2090586ff4e914dee175b71420c60ed2ac8160fb4d6d191d9b9dbf390e2f9649
+        outcome:
+          actionId: download-and-share-package:16
+          attempt: 1
+          claimToken: portable-22a735370fc3b4788a938ab2d3b99f5f3acf667fefee3e7a87863d44b8fcbf7e
+          inputHash: 2090586ff4e914dee175b71420c60ed2ac8160fb4d6d191d9b9dbf390e2f9649
+          outcomeId: dc9da4f8-9c07-4475-b340-fe8b43d29bb3
+          output:
+            summary: Archive the verified Download Package feature and commit its scoped
+              changes locally on main.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: eff4d0059570a8404c676791eace231f0f2e3daf4f5e7b406099f0e9cdc82aad
+            outcomeId: dc9da4f8-9c07-4475-b340-fe8b43d29bb3
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-5eada0625b4021e5a36f396caed4efdcd5dbfc762c56fea865956cf23ca72e66
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:18
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: ce87e82a57a327a6d357f3dfd6f6da269751d45b3a3fa35e50131a59c02ea090
+        outcome:
+          actionId: download-and-share-package:18
+          attempt: 1
+          claimToken: portable-5eada0625b4021e5a36f396caed4efdcd5dbfc762c56fea865956cf23ca72e66
+          inputHash: ce87e82a57a327a6d357f3dfd6f6da269751d45b3a3fa35e50131a59c02ea090
+          outcomeId: 5feae8b0-b265-4db8-b066-f4002796b150
+          output:
+            event: verify-fail
+            reason: Updated device acceptance requires Modify and version selection for
+              downloads.
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 0447adcf6ea77eee87e72b7c0fbc650849947f09a54f9dc0e1db4c2bdd9b04d4
+            outcomeId: 5feae8b0-b265-4db8-b066-f4002796b150
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-ea5438e2ca08d074460a6a18be814698d4812f721ae4721c211ad0681cbfa27e
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:19
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+        outcome:
+          actionId: download-and-share-package:19
+          attempt: 1
+          claimToken: portable-ea5438e2ca08d074460a6a18be814698d4812f721ae4721c211ad0681cbfa27e
+          inputHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+          outcomeId: 54fa6ee6-72d2-41fb-b575-4f24fe98ef88
+          output:
+            designEvidence:
+              contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+              ref: docs/openspec/changes/download-and-share-package/design.md
+            plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+            planEvidence:
+              contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+              ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 19a5d474bcfde6351134247a9441bc289887667a4dc8caa61b6ad8d99ed86be6
+            outcomeId: 54fa6ee6-72d2-41fb-b575-4f24fe98ef88
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: download-share-open
+          token: portable-9a4a8421fd9b087191c07c1dd85f06306c117369f5410a82a3229cbeac18ec9c
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:21
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: e2a7755b6f646882546be1e8b91dd914378faab17ef52a7b4be7d540cb35f4a3
+        outcome:
+          actionId: download-and-share-package:21
+          attempt: 1
+          claimToken: portable-9a4a8421fd9b087191c07c1dd85f06306c117369f5410a82a3229cbeac18ec9c
+          inputHash: e2a7755b6f646882546be1e8b91dd914378faab17ef52a7b4be7d540cb35f4a3
+          outcomeId: 8e9787bc-2afe-4a1e-ab99-b137d1a65f83
+          output:
+            checks:
+              - name: iPhone simulator, iOS 18.6
+                note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+                result: passed
+              - name: Local verification
+                note: Three localization files linted successfully, the strict OpenSpec check
+                  and git diff --check passed.
+                result: passed
+              - name: Independent source review
+                note: Follow-up passed for cold paid-provider discovery and deb822 source
+                  selection.
+                result: passed
+              - name: Release packaging and installation
+                note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                  dpkg, and confirmed Sileo launched in the foreground. User
+                  interaction on the physical device is pending.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: a1aa93b460249281e51e7b8f3add7e3d0592d7818915b54b496f1a6fa0684211
+            outcomeId: 8e9787bc-2afe-4a1e-ab99-b137d1a65f83
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-d06fe265ca3fa8af2600cb9d6daeb9931b0e4aa176c10cb3f21df23c5e195100
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:22
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 9348861327f9b3f6413f8fc5cf226fdecbc9c07e6790ade27455b37bedab2af0
+        outcome:
+          actionId: download-and-share-package:22
+          attempt: 1
+          claimToken: portable-d06fe265ca3fa8af2600cb9d6daeb9931b0e4aa176c10cb3f21df23c5e195100
+          inputHash: 9348861327f9b3f6413f8fc5cf226fdecbc9c07e6790ade27455b37bedab2af0
+          outcomeId: 4dadd0ff-c76e-4b1c-aac2-a520d448f312
+          output:
+            checks:
+              - name: iPhone simulator, iOS 18.6
+                note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+                result: passed
+              - name: Local verification
+                note: Three localization files linted successfully, the strict OpenSpec check
+                  and git diff --check passed.
+                result: passed
+              - name: Independent source review
+                note: Follow-up passed for cold paid-provider discovery and deb822 source
+                  selection.
+                result: passed
+              - name: Release packaging and installation
+                note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                  dpkg, and confirmed Sileo launched in the foreground. User
+                  interaction on the physical device is pending.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7ce841fb9fa780e9326e2456254c2d2f8473c1bdef459fb44c3c14b014020772
+            outcomeId: 4dadd0ff-c76e-4b1c-aac2-a520d448f312
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        id: download-and-share-package:24
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: e6853826215c33afe1dc307c72a60ca7b3f15708aba67ce231f7464379b926a0
+        protocolVersion: 1
+        reason: 命令 reopen-verification 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: cancelled
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-d6ac0948543e22464d22bb5e45002b35c5a3ce11261a533375732799e5993a5f
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:25
+        input:
+          activation:
+            expectedRevision: 37
+            fromPhase: archive
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 5be132c0086e548d5be4891101b593dbed0175bc2d39ce255f6710cee0337979
+        outcome:
+          actionId: download-and-share-package:25
+          attempt: 1
+          claimToken: portable-d6ac0948543e22464d22bb5e45002b35c5a3ce11261a533375732799e5993a5f
+          inputHash: 5be132c0086e548d5be4891101b593dbed0175bc2d39ce255f6710cee0337979
+          outcomeId: d288c2c8-3d1e-421c-b3a8-26a15a7924c6
+          output:
+            checks:
+              - name: iPhone simulator, iOS 18.6
+                note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+                result: passed
+              - name: Local verification
+                note: Three localization files linted successfully, the strict OpenSpec check
+                  and git diff --check passed.
+                result: passed
+              - name: Independent source review
+                note: Follow-up passed for cold paid-provider discovery and deb822 source
+                  selection.
+                result: passed
+              - name: Release packaging and installation
+                note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                  dpkg, and confirmed Sileo launched in the foreground.
+                result: passed
+              - name: Physical iPhone acceptance
+                note: The user confirmed that the feature passed testing on the installed
+                  2.5.1-15+conversion.12 build on 2026-12-09.
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2d90f41073f3739db8bdd7ed1207e45d4393d9ac0d3eb89daa72bd82a4b849cc
+            outcomeId: d288c2c8-3d1e-421c-b3a8-26a15a7924c6
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-87e75f6c9459d0e95af053ba4badfc82cdf99a4dfae5ab7aeae8348f8e7b4c02
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:27
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 9cf7e758ce3b207cca942bf0182a397c7433ae437ffb85038a5bf867af898232
+        outcome:
+          actionId: download-and-share-package:27
+          attempt: 1
+          claimToken: portable-87e75f6c9459d0e95af053ba4badfc82cdf99a4dfae5ab7aeae8348f8e7b4c02
+          inputHash: 9cf7e758ce3b207cca942bf0182a397c7433ae437ffb85038a5bf867af898232
+          outcomeId: 4f6c0ba3-95df-46ad-975c-6decdf2a606e
+          output:
+            summary: Archive the user-tested package download, version selection and sharing
+              feature, including its verification report, and commit locally to
+              main.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 83f68ca972619d0491107168dd025bb6036a6e242635df70902e2fa630346b79
+            outcomeId: 4f6c0ba3-95df-46ad-975c-6decdf2a606e
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-cdff7ea17122b056559a38496d080a2621b609325efa23b6e55527108e97da46
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:29
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 4d470465dff8682082b20f34a8d47d781163a56d321e0415b55e287f8558f782
+        outcome:
+          actionId: download-and-share-package:29
+          attempt: 1
+          claimToken: portable-cdff7ea17122b056559a38496d080a2621b609325efa23b6e55527108e97da46
+          inputHash: 4d470465dff8682082b20f34a8d47d781163a56d321e0415b55e287f8558f782
+          outcomeId: 75011a51-f8f2-4e17-89e0-ee5d1c9799da
+          output:
+            baseCommit: 4d0cb0d71e77a54c7bf7d881377bc7198ae7e535
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageArchiveExportTests.swift
+              - Sileo.xcodeproj/project.pbxproj
+              - Sileo/Backend/Download Manager/DownloadManager.swift
+              - Sileo/Backend/Download Manager/DownloadOverrideProviding.swift
+              - Sileo/Backend/Download Manager/PackageArchiveExport.swift
+              - Sileo/Backend/Extensions/Hash.swift
+              - Sileo/Backend/Objects/Package.swift
+              - Sileo/Backend/Payment Manager/PaymentProvider.swift
+              - Sileo/Backend/Repo Manager/RepoManager.swift
+              - Sileo/Sileo/Base.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+              - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              - Sileo/UI/PackageViewController/PackageViewController.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 6bcbac3dec1ae98d6f07df140fe79389bdb89a306180db1f9659a6b59d9cf7be
+            outcomeId: 75011a51-f8f2-4e17-89e0-ee5d1c9799da
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-a45a7de74118a68fb6f9618ba8ea328292050cfc0e476e942521fc4f781f8deb
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: download-and-share-package:30
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: cf8f9ebf1bca19b690b7907997909d0409ed2be235d8c643fb77c747e167f01a
+        outcome:
+          actionId: download-and-share-package:30
+          artifacts: []
+          attempt: 1
+          claimToken: portable-a45a7de74118a68fb6f9618ba8ea328292050cfc0e476e942521fc4f781f8deb
+          inputHash: cf8f9ebf1bca19b690b7907997909d0409ed2be235d8c643fb77c747e167f01a
+          outcomeId: d53e5e20-092b-47c2-afbf-581e042ccb7f
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-09-download-and-share-package
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 734630624be9e4eedc7df8cd450ad819403dd0666a8c338de2a40884d71a4e76
+            outcomeId: d53e5e20-092b-47c2-afbf-581e042ccb7f
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: download-and-share-package:31
+        input:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs: {}
+        inputHash: 96585b97bfa8f6983813181deb7f77ee77e91f5f84ea6912a49e8b6b38b4f2d2
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: download-and-share-package
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    commands:
+      - id: 634444c7f403de7305c9e4988324754e6eef4f3d9ac97002bd9bdd37a16e9fbe
+        name: reopen-verification
+        inputHash: 15575998b44c41a637467c4b910b9719754f0b21f35c2d38be98aa5d2176cd5a
+        actionId: download-and-share-package:25
+    actionContexts:
+      download-and-share-package:1:
+        results: {}
+        sequence: 1
+      download-and-share-package:11:
+        results: {}
+        sequence: 11
+      download-and-share-package:13:
+        results: {}
+        sequence: 13
+      download-and-share-package:14:
+        results: {}
+        sequence: 14
+      download-and-share-package:16:
+        results: {}
+        sequence: 16
+      download-and-share-package:18:
+        results: {}
+        sequence: 18
+      download-and-share-package:19:
+        results: {}
+        sequence: 19
+      download-and-share-package:21:
+        results: {}
+        sequence: 21
+      download-and-share-package:22:
+        results: {}
+        sequence: 22
+      download-and-share-package:24:
+        results: {}
+        sequence: 24
+      download-and-share-package:25:
+        results: {}
+        sequence: 25
+      download-and-share-package:27:
+        results: {}
+        sequence: 27
+      download-and-share-package:29:
+        results: {}
+        sequence: 29
+      download-and-share-package:30:
+        results: {}
+        sequence: 30
+      download-and-share-package:31:
+        results: {}
+        sequence: 31
+      download-and-share-package:4:
+        results: {}
+        sequence: 4
+      download-and-share-package:5:
+        results: {}
+        sequence: 5
+      download-and-share-package:7:
+        results: {}
+        sequence: 7
+      download-and-share-package:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: download-and-share-package:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+              ref: docs/openspec/changes/download-and-share-package
+        proposalHash: 3c3ed421fbbeaa1330131a96fbbfe3eb0a543303f3a9ff6df1d6f592da9bbe76
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+          choice: approved
+          proposalHash: 3c3ed421fbbeaa1330131a96fbbfe3eb0a543303f3a9ff6df1d6f592da9bbe76
+      - id: download-and-share-package:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+              handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+              proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+                Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+                锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+              requirementsEvidence:
+                ref: docs/openspec/changes/download-and-share-package
+              sourceEvidence:
+                ref: docs/openspec/changes/download-and-share-package
+        proposalHash: 30afa2c76585d2d7a0aa024477930ae626dd2d891f97ae278f6b31debe70f53b
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-30afa2c76585d2d7a0aa024477930ae626dd2d891f97ae278f6b31debe70f53b-approved
+          choice: approved
+          proposalHash: 30afa2c76585d2d7a0aa024477930ae626dd2d891f97ae278f6b31debe70f53b
+      - id: download-and-share-package:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+        proposalHash: acb9a378aafeccc0b9f2745fd42b881362ee07e13dbb74504dc8cdd039f26f54
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-build-acb9a378aafeccc0b9f2745fd42b881362ee07e13dbb74504dc8cdd039f26f54-approved
+          choice: approved
+          proposalHash: acb9a378aafeccc0b9f2745fd42b881362ee07e13dbb74504dc8cdd039f26f54
+      - id: download-and-share-package:17
+        stepId: full.archive.confirm
+        sequence: 17
+        status: resolved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.archive.prepare:
+              summary: Archive the verified Download Package feature and commit its scoped
+                changes locally on main.
+              targetBranch: main
+        proposalHash: c8818b956add6d0659398a5e71d0e6995a37c388210029e5f1f9ef6407057b96
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-c8818b956add6d0659398a5e71d0e6995a37c388210029e5f1f9ef6407057b96-reverify
+          choice: reverify
+          proposalHash: c8818b956add6d0659398a5e71d0e6995a37c388210029e5f1f9ef6407057b96
+      - id: download-and-share-package:28
+        stepId: full.archive.confirm
+        sequence: 28
+        status: resolved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.archive.prepare:
+              summary: Archive the user-tested package download, version selection and sharing
+                feature, including its verification report, and commit locally
+                to main.
+              targetBranch: main
+        proposalHash: 943b21cfef24bd7e5b99dae010d0695e33e72113a8faa1bd92723ed20761cd70
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-943b21cfef24bd7e5b99dae010d0695e33e72113a8faa1bd92723ed20761cd70-local
+          choice: local
+          proposalHash: 943b21cfef24bd7e5b99dae010d0695e33e72113a8faa1bd92723ed20761cd70
+    evidenceWaits:
+      - id: download-and-share-package:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/download-and-share-package
+          contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+          submissionId: 5da0ccb1-b801-4c6d-ada0-01ac730ee1ef
+      - id: download-and-share-package:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/download-and-share-package/design.md
+          contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+          submissionId: 06226029-8251-43d0-bad3-b51e3200e235
+      - id: download-and-share-package:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+          submissionId: aac8344a-af4e-4410-b231-8d5db9f1804e
+      - id: download-and-share-package:15
+        stepId: full.verify.report.evidence
+        sequence: 15
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          contentHash: 768c4dd7601c592bd3eb62a13ba3fade7c52d376d07b12859f6c4425fac60a53
+          submissionId: 4e060d73-3631-4393-9405-3d0c78fc3cda
+      - id: download-and-share-package:20
+        stepId: full.build.plan.evidence
+        sequence: 20
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+          submissionId: 38ca2629-d90d-49bb-aed6-b780a1a7cf42
+      - id: download-and-share-package:23
+        stepId: full.verify.report.evidence
+        sequence: 23
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          contentHash: 9348861327f9b3f6413f8fc5cf226fdecbc9c07e6790ade27455b37bedab2af0
+          submissionId: f331ad41-8df7-4bac-a2d1-daf20773cb62
+      - id: download-and-share-package:26
+        stepId: full.verify.report.evidence
+        sequence: 26
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+          contentHash: 5be132c0086e548d5be4891101b593dbed0175bc2d39ce255f6710cee0337979
+          submissionId: 3b980fa9-e398-4dd3-bc43-af0778febb93
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 48
+  sourceHash: 7875dfae3e2747cf455d5f8e8dc16e23a2bcaeb2d2c21bd60b84636903a344de
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+              ref: docs/openspec/changes/download-and-share-package
+      - contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+        ref: docs/openspec/changes/download-and-share-package
+      - contentHash: f4617112a0af2e0b28da6f58aeaaa406c82c337b011223dd721e27f45d6d1550
+      - choice: approved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+              handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+              proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+                Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+                锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+              requirementsEvidence:
+                ref: docs/openspec/changes/download-and-share-package
+              sourceEvidence:
+                ref: docs/openspec/changes/download-and-share-package
+      - handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+        handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+        proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+          Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+          锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+        requirementsEvidence:
+          ref: docs/openspec/changes/download-and-share-package
+        sourceEvidence:
+          ref: docs/openspec/changes/download-and-share-package
+      - designDoc: docs/openspec/changes/download-and-share-package/design.md
+      - contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+        ref: docs/openspec/changes/download-and-share-package/design.md
+      - boundBranch: main
+        buildMode: autonomous
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: tdd
+      - choice: approved
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+      - designEvidence:
+          contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+          ref: docs/openspec/changes/download-and-share-package/design.md
+        plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+        planEvidence:
+          contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+        ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - checks:
+          - name: iPhone simulator, iOS 18.6
+            note: 17 tests passed, including archive export and conversion queue regression
+              tests.
+            result: passed
+          - name: iPad simulator, iOS 18.6
+            note: All 5 archive export tests passed.
+            result: passed
+          - name: iPad XCUI, header and navigation bar
+            note: Two long-press flows saved the repository archive through Save to Files.
+              The saved .deb matched the source byte for byte and dpkg-deb read
+              its control fields.
+            result: passed
+          - name: iOS Release build
+            note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+              in the existing ZKSwizzle.m file.
+            result: passed
+          - name: Independent review
+            note: The final read-only review passed after four findings were resolved.
+            result: passed
+          - name: Repository checks
+            note: Strict OpenSpec validation, three plutil localization checks and git diff
+              --check passed.
+            result: passed
+        event: build-complete
+      - contentHash: 768c4dd7601c592bd3eb62a13ba3fade7c52d376d07b12859f6c4425fac60a53
+        ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - checks:
+          - name: iPhone simulator, iOS 18.6
+            note: 17 tests passed, including archive export and conversion queue regression
+              tests.
+            result: passed
+          - name: iPad simulator, iOS 18.6
+            note: All 5 archive export tests passed.
+            result: passed
+          - name: iPad XCUI, header and navigation bar
+            note: Two long-press flows saved the repository archive through Save to Files.
+              The saved .deb matched the source byte for byte and dpkg-deb read
+              its control fields.
+            result: passed
+          - name: iOS Release build
+            note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+              in the existing ZKSwizzle.m file.
+            result: passed
+          - name: Independent review
+            note: The final read-only review passed after four findings were resolved.
+            result: passed
+          - name: Repository checks
+            note: Strict OpenSpec validation, three plutil localization checks and git diff
+              --check passed.
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - choice: reverify
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.archive.prepare:
+              summary: Archive the verified Download Package feature and commit its scoped
+                changes locally on main.
+              targetBranch: main
+      - summary: Archive the verified Download Package feature and commit its scoped
+          changes locally on main.
+        targetBranch: main
+      - event: verify-fail
+        reason: Updated device acceptance requires Modify and version selection for
+          downloads.
+      - designEvidence:
+          contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+          ref: docs/openspec/changes/download-and-share-package/design.md
+        plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+        planEvidence:
+          contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+        ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - checks:
+          - name: iPhone simulator, iOS 18.6
+            note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+            result: passed
+          - name: Local verification
+            note: Three localization files linted successfully, the strict OpenSpec check
+              and git diff --check passed.
+            result: passed
+          - name: Independent source review
+            note: Follow-up passed for cold paid-provider discovery and deb822 source
+              selection.
+            result: passed
+          - name: Release packaging and installation
+            note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+              dpkg, and confirmed Sileo launched in the foreground. User
+              interaction on the physical device is pending.
+            result: passed
+        event: build-complete
+      - contentHash: 9348861327f9b3f6413f8fc5cf226fdecbc9c07e6790ade27455b37bedab2af0
+        ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - checks:
+          - name: iPhone simulator, iOS 18.6
+            note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+            result: passed
+          - name: Local verification
+            note: Three localization files linted successfully, the strict OpenSpec check
+              and git diff --check passed.
+            result: passed
+          - name: Independent source review
+            note: Follow-up passed for cold paid-provider discovery and deb822 source
+              selection.
+            result: passed
+          - name: Release packaging and installation
+            note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+              dpkg, and confirmed Sileo launched in the foreground. User
+              interaction on the physical device is pending.
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - contentHash: 5be132c0086e548d5be4891101b593dbed0175bc2d39ce255f6710cee0337979
+        ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - checks:
+          - name: iPhone simulator, iOS 18.6
+            note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+            result: passed
+          - name: Local verification
+            note: Three localization files linted successfully, the strict OpenSpec check
+              and git diff --check passed.
+            result: passed
+          - name: Independent source review
+            note: Follow-up passed for cold paid-provider discovery and deb822 source
+              selection.
+            result: passed
+          - name: Release packaging and installation
+            note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+              dpkg, and confirmed Sileo launched in the foreground.
+            result: passed
+          - name: Physical iPhone acceptance
+            note: The user confirmed that the feature passed testing on the installed
+              2.5.1-15+conversion.12 build on 2026-12-09.
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - choice: local
+        proposal:
+          input:
+            change: download-and-share-package
+            changeDir: docs/openspec/changes/download-and-share-package
+            workspaceBaseline:
+              ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+          outputs:
+            full.archive.prepare:
+              summary: Archive the user-tested package download, version selection and sharing
+                feature, including its verification report, and commit locally
+                to main.
+              targetBranch: main
+      - summary: Archive the user-tested package download, version selection and sharing
+          feature, including its verification report, and commit locally to
+          main.
+        targetBranch: main
+      - baseCommit: 4d0cb0d71e77a54c7bf7d881377bc7198ae7e535
+        deliveryAction: local
+        deliveryPaths:
+          - Sileo Backend Tests/PackageArchiveExportTests.swift
+          - Sileo.xcodeproj/project.pbxproj
+          - Sileo/Backend/Download Manager/DownloadManager.swift
+          - Sileo/Backend/Download Manager/DownloadOverrideProviding.swift
+          - Sileo/Backend/Download Manager/PackageArchiveExport.swift
+          - Sileo/Backend/Extensions/Hash.swift
+          - Sileo/Backend/Objects/Package.swift
+          - Sileo/Backend/Payment Manager/PaymentProvider.swift
+          - Sileo/Backend/Repo Manager/RepoManager.swift
+          - Sileo/Sileo/Base.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+          - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+          - Sileo/UI/PackageViewController/PackageViewController.swift
+        targetBranch: main
+        verifiedBranch: main
+      - archiveDirectory: docs/openspec/changes/archive/2026-12-09-download-and-share-package
+      - sequence: 9
+        value:
+          boundBranch: main
+          buildMode: autonomous
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: tdd
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: download-and-share-package
+              changeDir: docs/openspec/changes/download-and-share-package
+              workspaceBaseline:
+                ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+            outputs:
+              full.build.configure:
+                boundBranch: main
+                buildMode: autonomous
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: tdd
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: download-and-share-package
+              changeDir: docs/openspec/changes/download-and-share-package
+              workspaceBaseline:
+                ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+                handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+                proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+                  Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+                  锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+                requirementsEvidence:
+                  ref: docs/openspec/changes/download-and-share-package
+                sourceEvidence:
+                  ref: docs/openspec/changes/download-and-share-package
+      - sequence: 7
+        value:
+          designDoc: docs/openspec/changes/download-and-share-package/design.md
+      - sequence: 8
+        value:
+          contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+          ref: docs/openspec/changes/download-and-share-package/design.md
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/download-and-share-package/proposal.md
+          handoffHash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+          proposal: 沿用详情页页头与导航栏的长按菜单，新增「下载安装包 / Download
+            Package」且保留版本选择。固定当前来源和版本，沿用下载授权及仓库哈希校验，使用独立临时 .deb 供系统分享。iPad
+            锚定可见按钮，分享结束后清理文件；取消、授权失败和迟到回调不弹分享面板。下载不入安装队列或触发转换。无规格补丁。
+          requirementsEvidence:
+            ref: docs/openspec/changes/download-and-share-package
+          sourceEvidence:
+            ref: docs/openspec/changes/download-and-share-package
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: download-and-share-package
+              changeDir: docs/openspec/changes/download-and-share-package
+              workspaceBaseline:
+                ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+                ref: docs/openspec/changes/download-and-share-package
+      - sequence: 2
+        value:
+          contentHash: b4f299432f3c2a4eb94d8f67aa60fd1ba97cc36cf8a475d9a5e2fbc45aac63fc
+          ref: docs/openspec/changes/download-and-share-package
+      - sequence: 4
+        value:
+          contentHash: f4617112a0af2e0b28da6f58aeaaa406c82c337b011223dd721e27f45d6d1550
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+            ref: docs/openspec/changes/download-and-share-package/design.md
+          plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          planEvidence:
+            contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+            ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - sequence: 12
+        value:
+          contentHash: 49924d6a5f9db7f03a648acda29d704371f81733312616f314ab284cdf9d7477
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - sequence: 13
+        value:
+          checks:
+            - name: iPhone simulator, iOS 18.6
+              note: 17 tests passed, including archive export and conversion queue regression
+                tests.
+              result: passed
+            - name: iPad simulator, iOS 18.6
+              note: All 5 archive export tests passed.
+              result: passed
+            - name: iPad XCUI, header and navigation bar
+              note: Two long-press flows saved the repository archive through Save to Files.
+                The saved .deb matched the source byte for byte and dpkg-deb
+                read its control fields.
+              result: passed
+            - name: iOS Release build
+              note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+                in the existing ZKSwizzle.m file.
+              result: passed
+            - name: Independent review
+              note: The final read-only review passed after four findings were resolved.
+              result: passed
+            - name: Repository checks
+              note: Strict OpenSpec validation, three plutil localization checks and git diff
+                --check passed.
+              result: passed
+          event: build-complete
+      - sequence: 15
+        value:
+          contentHash: 768c4dd7601c592bd3eb62a13ba3fade7c52d376d07b12859f6c4425fac60a53
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 14
+        value:
+          checks:
+            - name: iPhone simulator, iOS 18.6
+              note: 17 tests passed, including archive export and conversion queue regression
+                tests.
+              result: passed
+            - name: iPad simulator, iOS 18.6
+              note: All 5 archive export tests passed.
+              result: passed
+            - name: iPad XCUI, header and navigation bar
+              note: Two long-press flows saved the repository archive through Save to Files.
+                The saved .deb matched the source byte for byte and dpkg-deb
+                read its control fields.
+              result: passed
+            - name: iOS Release build
+              note: Generic arm64 iOS build succeeded with signing disabled. Analyzer warnings
+                in the existing ZKSwizzle.m file.
+              result: passed
+            - name: Independent review
+              note: The final read-only review passed after four findings were resolved.
+              result: passed
+            - name: Repository checks
+              note: Strict OpenSpec validation, three plutil localization checks and git diff
+                --check passed.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 17
+        value:
+          choice: reverify
+          proposal:
+            input:
+              change: download-and-share-package
+              changeDir: docs/openspec/changes/download-and-share-package
+              workspaceBaseline:
+                ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+            outputs:
+              full.archive.prepare:
+                summary: Archive the verified Download Package feature and commit its scoped
+                  changes locally on main.
+                targetBranch: main
+      - sequence: 16
+        value:
+          summary: Archive the verified Download Package feature and commit its scoped
+            changes locally on main.
+          targetBranch: main
+      - sequence: 18
+        value:
+          event: verify-fail
+          reason: Updated device acceptance requires Modify and version selection for
+            downloads.
+      - sequence: 19
+        value:
+          designEvidence:
+            contentHash: 2140b47cbc7dd33a5555347f349ff2160f211f40e383e2188bb4c08d3e31c3c1
+            ref: docs/openspec/changes/download-and-share-package/design.md
+          plan: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+          planEvidence:
+            contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+            ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - sequence: 20
+        value:
+          contentHash: 433878c26331ca6d5d5a7cd69a9bbae65381e3dadc85192c5dbcdc34db8f7f16
+          ref: docs/superpowers/plans/2026-12-09-download-and-share-package.md
+      - sequence: 21
+        value:
+          checks:
+            - name: iPhone simulator, iOS 18.6
+              note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+              result: passed
+            - name: Local verification
+              note: Three localization files linted successfully, the strict OpenSpec check
+                and git diff --check passed.
+              result: passed
+            - name: Independent source review
+              note: Follow-up passed for cold paid-provider discovery and deb822 source
+                selection.
+              result: passed
+            - name: Release packaging and installation
+              note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                dpkg, and confirmed Sileo launched in the foreground. User
+                interaction on the physical device is pending.
+              result: passed
+          event: build-complete
+      - sequence: 23
+        value:
+          contentHash: 9348861327f9b3f6413f8fc5cf226fdecbc9c07e6790ade27455b37bedab2af0
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 22
+        value:
+          checks:
+            - name: iPhone simulator, iOS 18.6
+              note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+              result: passed
+            - name: Local verification
+              note: Three localization files linted successfully, the strict OpenSpec check
+                and git diff --check passed.
+              result: passed
+            - name: Independent source review
+              note: Follow-up passed for cold paid-provider discovery and deb822 source
+                selection.
+              result: passed
+            - name: Release packaging and installation
+              note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                dpkg, and confirmed Sileo launched in the foreground. User
+                interaction on the physical device is pending.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 26
+        value:
+          contentHash: 5be132c0086e548d5be4891101b593dbed0175bc2d39ce255f6710cee0337979
+          ref: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 25
+        value:
+          checks:
+            - name: iPhone simulator, iOS 18.6
+              note: 18 tests passed, 6 archive export tests and 12 queue regression tests.
+              result: passed
+            - name: Local verification
+              note: Three localization files linted successfully, the strict OpenSpec check
+                and git diff --check passed.
+              result: passed
+            - name: Independent source review
+              note: Follow-up passed for cold paid-provider discovery and deb822 source
+                selection.
+              result: passed
+            - name: Release packaging and installation
+              note: Installed 2.5.1-15+conversion.12, read install ok installed from device
+                dpkg, and confirmed Sileo launched in the foreground.
+              result: passed
+            - name: Physical iPhone acceptance
+              note: The user confirmed that the feature passed testing on the installed
+                2.5.1-15+conversion.12 build on 2026-12-09.
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-09-download-and-share-package-verify.md
+      - sequence: 28
+        value:
+          choice: local
+          proposal:
+            input:
+              change: download-and-share-package
+              changeDir: docs/openspec/changes/download-and-share-package
+              workspaceBaseline:
+                ref: 86ecac0e-9820-4b1c-91e5-951b5bbcb9cb
+            outputs:
+              full.archive.prepare:
+                summary: Archive the user-tested package download, version selection and sharing
+                  feature, including its verification report, and commit locally
+                  to main.
+                targetBranch: main
+      - sequence: 27
+        value:
+          summary: Archive the user-tested package download, version selection and sharing
+            feature, including its verification report, and commit locally to
+            main.
+          targetBranch: main
+      - sequence: 29
+        value:
+          baseCommit: 4d0cb0d71e77a54c7bf7d881377bc7198ae7e535
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageArchiveExportTests.swift
+            - Sileo.xcodeproj/project.pbxproj
+            - Sileo/Backend/Download Manager/DownloadManager.swift
+            - Sileo/Backend/Download Manager/DownloadOverrideProviding.swift
+            - Sileo/Backend/Download Manager/PackageArchiveExport.swift
+            - Sileo/Backend/Extensions/Hash.swift
+            - Sileo/Backend/Objects/Package.swift
+            - Sileo/Backend/Payment Manager/PaymentProvider.swift
+            - Sileo/Backend/Repo Manager/RepoManager.swift
+            - Sileo/Sileo/Base.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hant.lproj/Localizable.strings
+            - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+            - Sileo/UI/PackageViewController/PackageViewController.swift
+          targetBranch: main
+          verifiedBranch: main
+      - sequence: 30
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-09-download-and-share-package
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 33
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 34
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 35
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 16
+        left: 38
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 41
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 36
+        height: 5
+      - key: full.verify.run
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 44
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 45
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 46
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 47
+        height: 5
+      - key: full.build.plan.evidence
+        value: 19
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 18
+        left: 41
+        right: 49
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 50
+        right: 47
+        height: 5
+      - key: full.build.execute
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 52
+        height: 3
+      - key: full.build.plan
+        value: 18
+        left: 53
+        right: 49
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 54
+        right: 47
+        height: 5
+      - key: full.verify.run
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 21
+        left: null
+        right: 56
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 57
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 58
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 54
+        right: 59
+        height: 5
+      - key: full.verify.run
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 23
+        left: null
+        right: 61
+        height: 2
+      - key: full.archive.prepare
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 25
+        left: null
+        right: 63
+        height: 2
+      - key: full.verify.report.evidence
+        value: 23
+        left: 64
+        right: 61
+        height: 3
+      - key: full.archive.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 27
+        left: 66
+        right: 67
+        height: 2
+      - key: full.verify.report.evidence
+        value: 23
+        left: 68
+        right: 61
+        height: 3
+      - key: full.archive.execute
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 25
+        left: null
+        right: 70
+        height: 2
+      - key: full.verify.report.evidence
+        value: 23
+        left: 67
+        right: 61
+        height: 2
+      - key: full.archive.preflight
+        value: 27
+        left: 71
+        right: 72
+        height: 3
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 74
+        right: 75
+        height: 2
+      - key: full.design.evidence
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 34
+        left: 77
+        right: 78
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: 80
+        height: 2
+      - key: full.open.confirm
+        value: 36
+        left: 79
+        right: 81
+        height: 3
+      - key: full.design.document
+        value: 32
+        left: 76
+        right: 82
+        height: 4
+      - key: full.build.plan
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 40
+        left: 84
+        right: 85
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 74
+        right: 86
+        height: 3
+      - key: full.design.document
+        value: 32
+        left: 87
+        right: 82
+        height: 4
+      - key: full.build.execute
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 74
+        right: 89
+        height: 2
+      - key: full.build.plan.evidence
+        value: 40
+        left: null
+        right: 85
+        height: 2
+      - key: full.build.plan
+        value: 39
+        left: 90
+        right: 91
+        height: 3
+      - key: full.design.document
+        value: 32
+        left: 92
+        right: 82
+        height: 4
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 42
+        left: null
+        right: 95
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: 94
+        right: 96
+        height: 3
+      - key: full.open.confirm
+        value: 36
+        left: 79
+        right: 97
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 92
+        right: 98
+        height: 5
+      - key: full.archive.confirm
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 45
+        left: 100
+        right: 101
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 102
+        right: 89
+        height: 3
+      - key: full.build.plan
+        value: 39
+        left: 103
+        right: 91
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 104
+        right: 98
+        height: 5
+      - key: full.verify.run
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 42
+        left: null
+        right: 106
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: 94
+        right: 107
+        height: 3
+      - key: full.open.confirm
+        value: 36
+        left: 79
+        right: 108
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 104
+        right: 109
+        height: 5
+      - key: full.build.plan.evidence
+        value: 48
+        left: null
+        right: 85
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: 103
+        right: 111
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 112
+        right: 109
+        height: 5
+      - key: full.build.execute
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 102
+        right: 114
+        height: 3
+      - key: full.build.plan
+        value: 47
+        left: 115
+        right: 111
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 116
+        right: 109
+        height: 5
+      - key: full.verify.run
+        value: 51
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 50
+        left: null
+        right: 118
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: 94
+        right: 119
+        height: 3
+      - key: full.open.confirm
+        value: 36
+        left: 79
+        right: 120
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 116
+        right: 121
+        height: 5
+      - key: full.verify.run
+        value: 53
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 52
+        left: null
+        right: 123
+        height: 2
+      - key: full.archive.prepare
+        value: 55
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 54
+        left: null
+        right: 125
+        height: 2
+      - key: full.verify.report.evidence
+        value: 52
+        left: 126
+        right: 123
+        height: 3
+      - key: full.archive.confirm
+        value: 54
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 55
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 56
+        left: 128
+        right: 129
+        height: 2
+      - key: full.verify.report.evidence
+        value: 52
+        left: 130
+        right: 123
+        height: 3
+      - key: full.archive.execute
+        value: 57
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 54
+        left: null
+        right: 132
+        height: 2
+      - key: full.verify.report.evidence
+        value: 52
+        left: 129
+        right: 123
+        height: 2
+      - key: full.archive.preflight
+        value: 56
+        left: 133
+        right: 134
+        height: 3
+      - key: full.open
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 36
+        left: 136
+        right: 137
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: 139
+        height: 2
+      - key: full.open.confirm
+        value: 36
+        left: 136
+        right: 140
+        height: 3
+      - key: full.design.confirm
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 34
+        left: 142
+        right: 143
+        height: 2
+      - key: full.open.confirm
+        value: 36
+        left: 144
+        right: 140
+        height: 3
+      - key: full.design.confirm
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 32
+        left: 146
+        right: 147
+        height: 2
+      - key: full.design.handoff
+        value: 34
+        left: 148
+        right: 143
+        height: 3
+      - key: full.open.confirm
+        value: 36
+        left: 149
+        right: 140
+        height: 4
+      - key: full.archive.confirm
+        value: 54
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 56
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 57
+        left: 151
+        right: 152
+        height: 2
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.execute
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 154
+        right: 155
+        height: 2
+      - key: full.build.plan.evidence
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 31
+        left: 157
+        right: null
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: 156
+        right: 158
+        height: 3
+      - key: full.archive.prepare
+        value: 55
+        left: 153
+        right: 159
+        height: 4
+      - key: full.design.handoff
+        value: 34
+        left: 147
+        right: 143
+        height: 2
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 53
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 52
+        left: null
+        right: 163
+        height: 2
+      - key: full.open.revalidate
+        value: 38
+        left: 162
+        right: 164
+        height: 3
+      - key: full.open.confirm
+        value: 36
+        left: 161
+        right: 165
+        height: 4
+      - key: full.design.document
+        value: 32
+        left: 160
+        right: 166
+        height: 5
+      - key: full.open.evidence
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 35
+        left: null
+        right: 168
+        height: 2
+      - key: full.design.handoff
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 37
+        left: 171
+        right: 172
+        height: 2
+      - key: full.open
+        value: 35
+        left: 170
+        right: 173
+        height: 3
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 33
+        left: 176
+        right: 177
+        height: 2
+      - key: full.design.confirm
+        value: 31
+        left: 175
+        right: 178
+        height: 3
+      - key: full.open
+        value: 35
+        left: 179
+        right: 173
+        height: 4
+      - key: full.archive.prepare
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 29
+        left: 181
+        right: 182
+        height: 2
+      - key: full.build.plan.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 39
+        left: null
+        right: 184
+        height: 2
+      - key: full.build.execute
+        value: 41
+        left: 183
+        right: 185
+        height: 3
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 42
+        left: 187
+        right: 188
+        height: 2
+      - key: full.open.evidence
+        value: 37
+        left: 171
+        right: 189
+        height: 3
+      - key: full.open
+        value: 35
+        left: 178
+        right: 190
+        height: 4
+      - key: full.design.confirm
+        value: 31
+        left: 186
+        right: 191
+        height: 5
+      - key: full.archive.prepare
+        value: 55
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 53
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 52
+        left: 193
+        right: 194
+        height: 2
+      - key: full.open
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 32
+        left: 197
+        right: 198
+        height: 2
+      - key: full.open.confirm
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 37
+        left: 200
+        right: 201
+        height: 2
+      - key: full.open
+        value: 35
+        left: 199
+        right: 202
+        height: 3
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 30
+        left: 204
+        right: 205
+        height: 2
+      - key: full.design.document
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 33
+        left: 207
+        right: 208
+        height: 2
+      - key: full.design.confirm
+        value: 31
+        left: 206
+        right: 209
+        height: 3
+      - key: full.open
+        value: 35
+        left: 210
+        right: 202
+        height: 4
+      - key: full.build.execute
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 39
+        left: 212
+        right: 213
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 204
+        right: 214
+        height: 3
+      - key: full.verify.run
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: 216
+        height: 2
+      - key: full.open.evidence
+        value: 37
+        left: 200
+        right: 217
+        height: 3
+      - key: full.open
+        value: 35
+        left: 209
+        right: 218
+        height: 4
+      - key: full.design.confirm
+        value: 31
+        left: 215
+        right: 219
+        height: 5
+      - key: full.archive.confirm
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 45
+        left: 221
+        right: 222
+        height: 2
+      - key: full.build.plan
+        value: 47
+        left: 212
+        right: 213
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 223
+        right: 224
+        height: 3
+      - key: full.open.revalidate
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 42
+        left: 226
+        right: 227
+        height: 2
+      - key: full.open.evidence
+        value: 37
+        left: 200
+        right: 228
+        height: 3
+      - key: full.open
+        value: 35
+        left: 209
+        right: 229
+        height: 4
+      - key: full.design.confirm
+        value: 31
+        left: 225
+        right: 230
+        height: 5
+      - key: full.build.execute
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 47
+        left: 232
+        right: 233
+        height: 2
+      - key: full.build.confirm
+        value: 30
+        left: 223
+        right: 234
+        height: 3
+      - key: full.verify.run
+        value: 51
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 42
+        left: 226
+        right: 236
+        height: 2
+      - key: full.open.evidence
+        value: 37
+        left: 200
+        right: 237
+        height: 3
+      - key: full.open
+        value: 35
+        left: 209
+        right: 238
+        height: 4
+      - key: full.design.confirm
+        value: 31
+        left: 235
+        right: 239
+        height: 5
+      - key: full.verify.run
+        value: 53
+        left: null
+        right: null
+        height: 1
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 37
+      - 43
+      - 48
+      - 51
+      - 55
+      - 60
+      - 62
+      - 65
+      - 69
+      - 73
+      - 83
+      - 88
+      - 93
+      - 99
+      - 105
+      - 110
+      - 113
+      - 117
+      - 122
+      - 124
+      - 127
+      - 131
+      - 135
+      - 138
+      - 141
+      - 145
+      - 150
+      - 167
+      - 169
+      - 174
+      - 180
+      - 192
+      - 195
+      - 196
+      - 203
+      - 211
+      - 220
+      - 231
+      - 240
+      - 241
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actions
+          - "14"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "15"
+          - input
+          - outputs
+        map: 14
+      - path:
+          - actions
+          - "16"
+          - input
+          - outputs
+        map: 15
+      - path:
+          - actions
+          - "17"
+          - input
+          - outputs
+        map: 16
+      - path:
+          - actions
+          - "18"
+          - input
+          - outputs
+        map: 17
+      - path:
+          - actionContexts
+          - download-and-share-package:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - download-and-share-package:11
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - download-and-share-package:13
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - download-and-share-package:14
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - download-and-share-package:16
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - download-and-share-package:18
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - download-and-share-package:19
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - download-and-share-package:21
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - download-and-share-package:22
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - download-and-share-package:24
+          - results
+        map: 26
+      - path:
+          - actionContexts
+          - download-and-share-package:25
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - download-and-share-package:27
+          - results
+        map: 27
+      - path:
+          - actionContexts
+          - download-and-share-package:29
+          - results
+        map: 28
+      - path:
+          - actionContexts
+          - download-and-share-package:30
+          - results
+        map: 29
+      - path:
+          - actionContexts
+          - download-and-share-package:31
+          - results
+        map: 30
+      - path:
+          - actionContexts
+          - download-and-share-package:4
+          - results
+        map: 31
+      - path:
+          - actionContexts
+          - download-and-share-package:5
+          - results
+        map: 32
+      - path:
+          - actionContexts
+          - download-and-share-package:7
+          - results
+        map: 33
+      - path:
+          - actionContexts
+          - download-and-share-package:9
+          - results
+        map: 34
+      - path:
+          - outputs
+        map: 35
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 36
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 37
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 38
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 39
+      - path:
+          - waits
+          - "4"
+          - results
+        map: 40
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 41
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 42
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 43
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 44
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 45
+      - path:
+          - evidenceWaits
+          - "5"
+          - results
+        map: 46
+      - path:
+          - evidenceWaits
+          - "6"
+          - results
+        map: 47
+  storageHash: 181cdddd8be85d46f7150e4b50c7698d038f3fcb9ce13989e2389c4da1d2e457
+direct_override: false
+handoff_context: docs/openspec/changes/archive/2026-12-09-download-and-share-package/proposal.md
+handoff_hash: 9fd746d1264e834317e6692da8615d82b8f74b74c35e805aeea4952e8ec302a2
+classic_profile: null
+classic_migration: null
+check_epoch: 11

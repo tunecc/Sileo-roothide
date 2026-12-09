@@ -54,6 +54,8 @@
 "Package_Reinstall_Action" = "Reinstall";
 "Package_Uninstall_Action" = "Uninstall";
 "Package_Modify_Action" = "Modify";
+"Archive_Select_Version" = "Which version would you like to download?";
+"Download Package" = "Download Package";
 "Package_Get_Action" = "Get";
 "Package_Queue_Action" = "Queue";
 "Package_Cancel_Action" = "Cancel";

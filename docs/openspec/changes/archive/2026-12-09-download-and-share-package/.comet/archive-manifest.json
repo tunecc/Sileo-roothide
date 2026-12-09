@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1"
+    },
+    "runId": "download-and-share-package",
+    "actionId": "download-and-share-package:30",
+    "attempt": 1,
+    "inputHash": "cf8f9ebf1bca19b690b7907997909d0409ed2be235d8c643fb77c747e167f01a",
+    "claimToken": "portable-a45a7de74118a68fb6f9618ba8ea328292050cfc0e476e942521fc4f781f8deb"
+  },
+  "activeRef": "docs/openspec/changes/download-and-share-package",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-09-download-and-share-package",
+  "stateRef": "docs/openspec/changes/archive/2026-12-09-download-and-share-package/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/design.md",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/proposal.md",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/tasks.md",
+    "docs/openspec/changes/archive/2026-12-09-download-and-share-package/walkthrough.html",
+    "docs/openspec/specs/package-archive-sharing/spec.md",
+    "docs/superpowers/plans/2026-12-09-download-and-share-package.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/download-and-share-package/.comet/archive-requirements.json",
+    "docs/openspec/changes/download-and-share-package/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/download-and-share-package/.openspec.yaml",
+    "docs/openspec/changes/download-and-share-package/design.md",
+    "docs/openspec/changes/download-and-share-package/proposal.md",
+    "docs/openspec/changes/download-and-share-package/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/download-and-share-package/tasks.md",
+    "docs/openspec/changes/download-and-share-package/walkthrough.html"
+  ]
+}
