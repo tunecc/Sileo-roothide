@@ -22,7 +22,19 @@ final class UpdateBlockManager {
     static let didChangeNotification = Notification.Name("SileoUpdateBlockDidChange")
 
     private static let storageKey = "UpdateBlockRules"
+
+    /// The durable copy lives outside the app container; reinstalling Sileo can
+    /// replace the app data that backs `UserDefaults`.
+    static let defaultStoreURL: URL? = {
+        #if targetEnvironment(simulator) || targetEnvironment(macCatalyst)
+        return nil
+        #else
+        return URL(fileURLWithPath: "/var/mobile/Library/Sileo/UpdateBlockRules.json")
+        #endif
+    }()
+
     private let defaults: UserDefaults
+    private let storeURL: URL?
     private let lock = NSLock()
 
     private(set) var rulesByID: [String: UpdateBlockRule] = [:]
@@ -32,8 +44,9 @@ final class UpdateBlockManager {
         DpkgWrapper.isVersion(lhs, greaterThan: rhs)
     }
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, storeURL: URL? = UpdateBlockManager.defaultStoreURL) {
         self.defaults = defaults
+        self.storeURL = storeURL
         reloadFromDefaults()
     }
 
@@ -117,16 +130,9 @@ final class UpdateBlockManager {
     private func reloadFromDefaults() {
         lock.lock()
         defer { lock.unlock() }
-        guard let data = defaults.data(forKey: Self.storageKey) else {
-            rulesByID = [:]
-            return
-        }
-        guard let decoded = try? JSONDecoder().decode([UpdateBlockRule].self, from: data) else {
-            rulesByID = [:]
-            return
-        }
+        let stored = loadStoredRules()
         var map: [String: UpdateBlockRule] = [:]
-        for var rule in decoded {
+        for var rule in stored.rules {
             rule.packageID = normalize(rule.packageID)
             if rule.packageID.isEmpty { continue }
             if rule.mode == .maxVersion {
@@ -137,12 +143,39 @@ final class UpdateBlockManager {
             map[rule.packageID] = rule
         }
         rulesByID = map
+        if stored.needsMigration {
+            persistLocked()
+        }
+    }
+
+    /// Prefers the durable file and falls back to the legacy UserDefaults copy.
+    /// `needsMigration` asks the caller to write the legacy copy to disk.
+    private func loadStoredRules() -> (rules: [UpdateBlockRule], needsMigration: Bool) {
+        if let storeURL, let data = try? Data(contentsOf: storeURL),
+           let rules = try? JSONDecoder().decode([UpdateBlockRule].self, from: data) {
+            return (rules, false)
+        }
+        guard let data = defaults.data(forKey: Self.storageKey),
+              let rules = try? JSONDecoder().decode([UpdateBlockRule].self, from: data) else {
+            return ([], false)
+        }
+        return (rules, storeURL != nil)
     }
 
     private func persistLocked() {
         let array = Array(rulesByID.values)
-        if let data = try? JSONEncoder().encode(array) {
-            defaults.set(data, forKey: Self.storageKey)
+        guard let data = try? JSONEncoder().encode(array) else { return }
+        defaults.set(data, forKey: Self.storageKey)
+        guard let storeURL else { return }
+        do {
+            try FileManager.default.createDirectory(at: storeURL.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            try data.write(to: storeURL, options: .atomic)
+        } catch {
+            NSLog("SileoLog: update block rules durable write failed: \(error)")
+            // Stay consistent on the next launch instead of resurrecting an
+            // older rule set from a stale file.
+            try? FileManager.default.removeItem(at: storeURL)
         }
     }
 
