@@ -31,8 +31,8 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     @IBOutlet private var packageIconView: PackageIconView!
 
     @IBOutlet private var downloadButton: PackageQueueButton!
-    private var archiveExport: PackageArchiveExport?
-    deinit { archiveExport?.cancel() }
+    private let archiveDownload = PackageArchiveDownload()
+    deinit { archiveDownload.cancel() }
     private var navBarDownloadButton: PackageQueueButton?
     private var packageNavBarIconView: PackageIconView?
     private var shareButton: UIButton?
@@ -532,8 +532,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         super.viewWillDisappear(animated)
         if isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true {
             if #available(iOS 15, *) { translation.cancel() }
-            archiveExport?.cancel()
-            archiveExport = nil
+            archiveDownload.cancel()
         }
         
         let collapsed = splitViewController?.isCollapsed ?? false
@@ -705,61 +704,17 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     }
 
     private func downloadArchive(_ package: Package, from sender: PackageQueueButton) {
-        guard archiveExport == nil, let displayed = self.package, sender.package === displayed,
-              let repo = package.sourceRepo else { return }
-        guard sender.canDownloadArchive(package), viewIfLoaded?.window != nil,
-              presentedViewController == nil else { return }
-        let request = PackageArchiveExport()
-        archiveExport = request
-        let title = String(localizationKey: "Download Package")
-        let alert = UIAlertController(title: title, message: String(localizationKey: "Loading"), preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel) { [weak self] _ in
-            request.cancel()
-            self?.archiveExport = nil
+        guard let displayed = self.package, sender.package === displayed,
+              package.sourceRepo != nil, sender.canDownloadArchive(package) else { return }
+        archiveDownload.start(package: package, from: self, anchor: { [weak self] in
+            guard let self = self else { return nil }
+            if let anchor = self.navBarDownloadButtonItem, let button = self.navBarDownloadButton,
+               button.window != nil, !button.isHidden, button.alpha > 0.01,
+               self.navigationItem.rightBarButtonItems?.contains(anchor) == true {
+                return button
+            }
+            return self.downloadButton
         })
-        present(alert, animated: true) { [weak self, weak alert] in
-            guard self?.archiveExport === request else { return }
-            request.download(package: package, repo: repo, progress: { [weak alert] update in
-                alert?.message = update.expected > 0 ? "\(Int(update.fractionCompleted * 100))%" :
-                    ByteCountFormatter.string(fromByteCount: update.total, countStyle: .file)
-            }, completion: { [weak self, weak alert] result in
-                guard let self = self, self.archiveExport === request else { return }
-                guard let alert = alert, alert.presentingViewController != nil, !alert.isBeingDismissed else {
-                    self.archiveExport = nil
-                    return
-                }
-                alert.dismiss(animated: true) { [weak self] in
-                    guard let self = self, self.archiveExport === request else { return }
-                    self.archiveExport = nil
-                    guard self.package === displayed, self.viewIfLoaded?.window != nil,
-                          self.presentedViewController == nil else { return }
-                    switch result {
-                    case .success(let archive):
-                        let sheet = self.archiveShareSheet(archive)
-                        self.present(sheet, animated: true)
-                    case .failure(let error):
-                        let failure = UIAlertController(title: title, message: error.localizedDescription, preferredStyle: .alert)
-                        failure.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
-                        self.present(failure, animated: true)
-                    }
-                }
-            })
-        }
-    }
-
-    private func archiveShareSheet(_ archive: ExportedPackageArchive) -> UIActivityViewController {
-        let sheet = UIActivityViewController(activityItems: [archive.url], applicationActivities: nil)
-        if let anchor = navBarDownloadButtonItem, let button = navBarDownloadButton,
-           button.window != nil, !button.isHidden, button.alpha > 0.01,
-           navigationItem.rightBarButtonItems?.contains(anchor) == true {
-            sheet.popoverPresentationController?.barButtonItem = anchor
-        } else {
-            sheet.popoverPresentationController?.sourceView = downloadButton
-            sheet.popoverPresentationController?.sourceRect = downloadButton.bounds
-        }
-        // The recipient can read the file asynchronously until the activity completes.
-        sheet.completionWithItemsHandler = { _, _, _, _ in withExtendedLifetime(archive) {} }
-        return sheet
     }
 
     @objc func sharePackage(_ sender: Any?) {
@@ -965,6 +920,35 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     func actions() -> [UIAction] {
         _ = self.view
         return downloadButton.actionItems().map({ $0.action() })
+    }
+
+    /// Menu item for hosts that present list context menus (for example the
+    /// installed and search lists) so the detail page's download flow is
+    /// reachable without opening the package.
+    @available (iOS 13.0, *)
+    func archiveDownloadAction(presenter: UIViewController, download: PackageArchiveDownload,
+                               anchor: @escaping () -> UIView?) -> UIAction? {
+        _ = self.view
+        guard let package = self.package, package.isProvisional != true, !download.isDownloading else { return nil }
+        let candidates = RepoManager.shared.activeRepoList().flatMap {
+            $0.allVersions(identifier: package.package, ignoreArch: true)
+        }
+        let archives = downloadButton.archiveVersions(for: package, candidates: [package] + candidates)
+        guard !archives.sections.isEmpty else { return nil }
+        func start(_ candidate: Package) {
+            guard downloadButton.canDownloadArchive(candidate) else { return }
+            download.start(package: candidate, from: presenter, anchor: anchor)
+        }
+        return UIAction(title: String(localizationKey: "Download Package"),
+                        image: UIImage(systemName: "arrow.down.circle")) { _ in
+            if let single = archives.singleVersion {
+                start(single)
+            } else {
+                let picker = PackageVersionPicker(title: String(localizationKey: "Choose Download Version"),
+                                                  displayed: package, choices: archives, onPick: start)
+                presenter.present(picker.sheet(), animated: true)
+            }
+        }
     }
 }
 

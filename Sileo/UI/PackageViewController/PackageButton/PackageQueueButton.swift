@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import UIKit
 
 protocol PackageQueueButtonDataProvider: AnyObject {
     
@@ -751,5 +752,77 @@ class PackageQueueButton: PackageButton {
             let generator = UINotificationFeedbackGenerator()
             generator.notificationOccurred(.success)
         }
+    }
+}
+
+/// Runs one archive export and presents its progress and results from a stable
+/// host controller. The detail page and list context menus share this flow.
+final class PackageArchiveDownload {
+    private var export: PackageArchiveExport?
+
+    var isDownloading: Bool { export != nil }
+
+    func cancel() {
+        export?.cancel()
+        export = nil
+    }
+
+    func start(package: Package, from presenter: UIViewController, anchor: @escaping () -> UIView?) {
+        guard export == nil, let repo = package.sourceRepo,
+              presenter.viewIfLoaded?.window != nil,
+              presenter.presentedViewController == nil else { return }
+        let request = PackageArchiveExport()
+        export = request
+        // Resolve the popover anchor now; the source cell may be reused by the
+        // time a download finishes.
+        let source = anchor()
+        let title = String(localizationKey: "Download Package")
+        let alert = UIAlertController(title: title, message: String(localizationKey: "Loading"), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel) { [weak self] _ in
+            request.cancel()
+            if self?.export === request { self?.export = nil }
+        })
+        presenter.present(alert, animated: true) { [weak self, weak alert, weak presenter] in
+            guard let self = self, self.export === request else { return }
+            request.download(package: package, repo: repo, progress: { [weak alert] update in
+                alert?.message = update.expected > 0 ? "\(Int(update.fractionCompleted * 100))%" :
+                    ByteCountFormatter.string(fromByteCount: update.total, countStyle: .file)
+            }, completion: { [weak self, weak alert, weak presenter] result in
+                guard let self = self, self.export === request else { return }
+                guard let alert = alert, alert.presentingViewController != nil, !alert.isBeingDismissed else {
+                    self.export = nil
+                    return
+                }
+                alert.dismiss(animated: true) { [weak self, weak presenter] in
+                    guard let self = self, self.export === request else { return }
+                    self.export = nil
+                    guard let presenter = presenter, presenter.viewIfLoaded?.window != nil,
+                          presenter.presentedViewController == nil else { return }
+                    switch result {
+                    case .success(let archive):
+                        presenter.present(self.shareSheet(for: archive, from: presenter, anchor: source), animated: true)
+                    case .failure(let error):
+                        let failure = UIAlertController(title: title, message: error.localizedDescription, preferredStyle: .alert)
+                        failure.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
+                        presenter.present(failure, animated: true)
+                    }
+                }
+            })
+        }
+    }
+
+    private func shareSheet(for archive: ExportedPackageArchive, from presenter: UIViewController, anchor: UIView?) -> UIActivityViewController {
+        let sheet = UIActivityViewController(activityItems: [archive.url], applicationActivities: nil)
+        if let anchor = anchor, anchor.window != nil {
+            sheet.popoverPresentationController?.sourceView = anchor
+            sheet.popoverPresentationController?.sourceRect = anchor.bounds
+        } else {
+            let bounds = presenter.view.bounds
+            sheet.popoverPresentationController?.sourceView = presenter.view
+            sheet.popoverPresentationController?.sourceRect = CGRect(x: bounds.midX, y: bounds.midY, width: 1, height: 1)
+        }
+        // The recipient can read the file asynchronously until the activity completes.
+        sheet.completionWithItemsHandler = { _, _, _, _ in withExtendedLifetime(archive) {} }
+        return sheet
     }
 }

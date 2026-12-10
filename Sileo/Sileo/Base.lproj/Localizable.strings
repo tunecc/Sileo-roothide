@@ -56,7 +56,7 @@
 "Package_Modify_Action" = "Modify";
 "Archive_Select_Version" = "Which version would you like to download?";
 "Download Package" = "Download Package";
-"Package_Get_Action" = "Get";
+"Package_Get_Action" = "Install";
 "Package_Queue_Action" = "Queue";
 "Package_Cancel_Action" = "Cancel";
 "Package_Paid" = "Paid";

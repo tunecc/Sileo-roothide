@@ -5326,7 +5326,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = "2.5.1-16";
+				MARKETING_VERSION = "2.5.1-17";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				SILEO_ROOTHIDE_LINK = "-lroothide";
@@ -5784,7 +5784,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = "2.5.1-16";
+				MARKETING_VERSION = "2.5.1-17";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				SILEO_ROOTHIDE_LINK = "-lroothide";
@@ -5854,7 +5854,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = "2.5.1-16";
+				MARKETING_VERSION = "2.5.1-17";
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				SILEO_ROOTHIDE_LINK = "-lroothide";

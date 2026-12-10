@@ -49,7 +49,7 @@
 "Package_Reinstall_Action" = "Reinstall";
 "Package_Uninstall_Action" = "Uninstall";
 "Package_Modify_Action" = "Modify";
-"Package_Get_Action" = "Get";
+"Package_Get_Action" = "Install";
 "Package_Queue_Action" = "Queue";
 "Package_Cancel_Action" = "Cancel";
 "Package_Paid" = "Paid";

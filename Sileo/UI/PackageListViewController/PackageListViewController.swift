@@ -74,6 +74,8 @@ class PackageListViewController: SileoScrollViewController, UIGestureRecognizerD
     private var prevSearchText: String?
     private var preservedSearchTextDuringProgrammaticDismiss: String?
     private var pendingPackageControllerAfterSearchDismiss: PackageActions?
+    private let archiveDownload = PackageArchiveDownload()
+    deinit { archiveDownload.cancel() }
     private var shouldPreserveSearchStateOnDismiss = false
     
     private let searchingQueue = DispatchQueue(label: "Sileo.PackageList.Searching", qos: .userInitiated)
@@ -769,7 +771,13 @@ extension PackageListViewController {
             return nil
         }
         
-        let menuItems = pvc.actions()
+        var menuItems = pvc.actions()
+        if let packageVC = pvc as? PackageViewController,
+           let downloadItem = packageVC.archiveDownloadAction(presenter: self, download: archiveDownload, anchor: { [weak self] in
+               self?.collectionView?.cellForItem(at: indexPath)
+           }) {
+            menuItems.append(downloadItem)
+        }
         let config = UIContextMenuConfiguration(identifier: nil, previewProvider: {
             pvc
         }, actionProvider: { _ in
