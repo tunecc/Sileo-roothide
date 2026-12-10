@@ -349,9 +349,19 @@
 
 "Queue_InstallFailed" = "Installation failed";
 
+"Queue_UninstallFailed" = "Uninstallation failed";
+
 "Queue_Completed" = "Installation complete";
 
+"Queue_UninstallCompleted" = "Uninstallation complete";
+
+"Queue_OperationsCompleted" = "All operations complete";
+
+"Queue_Processing" = "Processing…";
+
 "Queue_Installing" = "Installing…";
+
+"Queue_Uninstalling" = "Uninstalling…";
 
 "Queue_UserspaceNow" = "Restart userspace";
 
@@ -361,6 +371,7 @@
 "Queue_StepDownload" = "Download";
 "Queue_StepConvert" = "Convert";
 "Queue_StepInstall" = "Install";
+"Queue_StepUninstall" = "Uninstall";
 "Queue_StepFinish" = "Finish";
 "Queue_StepCurrent" = "Current";
 "Queue_StepDone" = "Complete";

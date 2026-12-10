@@ -47,6 +47,11 @@ class DownloadsTableViewController: SileoViewController {
     private var preparationAttempt: UUID?
     private var mixedBatch = false
     private var batchDiagnostics = ""
+    private var batchPhasePlan: QueuePhasePlan?
+    private var failedExecutionStep: QueuePhaseHeader.Step?
+    private var failedExecutionCompleted = Set<QueuePhaseHeader.Step>()
+    private var batchExitFailed = false
+    private var activityTick = 0
     private let batchHeader = QueuePhaseHeader()
     private var actions = [Action]()
     
@@ -74,10 +79,19 @@ class DownloadsTableViewController: SileoViewController {
         var type: ActionType
         var progressCounter: CGFloat = 0.0
         var status: String?
+        var lastActivityTick = 0
         weak var cell: DownloadsTableViewCell?
-        
+
+        var denominator: CGFloat {
+            type == .install ? 6.0 : 3.0
+        }
+
+        var isComplete: Bool {
+            progressCounter >= denominator
+        }
+
         public var progress: CGFloat {
-            let progress = progressCounter / (type == .install ? 6.0 : 3.0)
+            let progress = progressCounter / denominator
             if progress > 1.0 {
                 return 1.0
             } else {
@@ -335,28 +349,74 @@ class DownloadsTableViewController: SileoViewController {
         present(alert, animated: true)
     }
 
+    private func currentPhasePlan() -> QueuePhasePlan {
+        let installs = installations + upgrades + installdeps
+        let removals = uninstallations + uninstalldeps
+        let needsDownload = installs.contains {
+            $0.package.local_deb == nil &&
+            DownloadManager.shared.queuedDownload(package: $0.package.package)?.success != true
+        }
+        return QueuePhasePlan.make(hasInstall: !installs.isEmpty, hasUninstall: !removals.isEmpty,
+                                   needsDownload: needsDownload, hasConversion: !preparationRows.isEmpty)
+    }
+
+    private func clamp(_ step: QueuePhaseHeader.Step, to steps: [QueuePhaseHeader.Step]) -> QueuePhaseHeader.Step {
+        guard !steps.isEmpty else { return step }
+        if steps.contains(step) { return step }
+        return steps.last { $0.rawValue < step.rawValue } ?? steps[0]
+    }
+
     private func updateBatchHeader() {
         guard let table = tableView else { return }
-        guard !preparationRows.isEmpty || mixedBatch else {
+        let plan = QueuePhasePresentation.plan(frozen: batchPhasePlan, current: currentPhasePlan())
+        guard QueuePhasePresentation.shouldShow(hasPreparationRows: !preparationRows.isEmpty,
+                                                isBatchConfirmed: batchPhasePlan != nil,
+                                                plan: plan) else {
             if table.tableHeaderView === batchHeader { table.tableHeaderView = nil }
             return
         }
         let active = preparationRows.first { $0.diagnostic != nil } ?? preparationRows.first { $0.stage != "Queue_Prepared" }
-        let phase: QueuePhaseHeader.Step
+        var phase: QueuePhaseHeader.Step
         let stage: String
         var failed = false
         var completed = Set<QueuePhaseHeader.Step>()
         let ordinaryDownloads = (installations + upgrades + installdeps).filter { $0.package.local_deb == nil }
         let outstanding = ordinaryDownloads.filter { DownloadManager.shared.queuedDownload(package: $0.package.package)?.success != true }
         if isFinishedInstalling {
-            phase = hasErrored ? .install : .finish
-            failed = hasErrored
-            stage = failed ? "Queue_InstallFailed" : "Queue_Completed"
-            completed = failed ? [.prepare, .download, .convert] : Set(QueuePhaseHeader.Step.allCases)
+            failed = batchExitFailed
+            if failed {
+                let fallback: QueuePhaseHeader.Step = plan.steps.contains(.uninstall) && !plan.steps.contains(.install) ? .uninstall : .install
+                phase = clamp(failedExecutionStep ?? fallback, to: plan.steps)
+                stage = phase == .uninstall ? "Queue_UninstallFailed" : "Queue_InstallFailed"
+                let preparation = plan.steps.filter { $0.rawValue < QueuePhaseHeader.Step.install.rawValue }
+                completed = QueueExecutionState.completedBeforeFailure(preparation: Set(preparation),
+                                                                      executed: failedExecutionCompleted,
+                                                                      failed: phase, steps: plan.steps)
+            } else {
+                phase = .finish
+                if plan.steps.contains(.install) && plan.steps.contains(.uninstall) {
+                    stage = "Queue_OperationsCompleted"
+                } else if plan.steps.contains(.install) {
+                    stage = "Queue_Completed"
+                } else {
+                    stage = "Queue_UninstallCompleted"
+                }
+                completed = Set(plan.steps)
+            }
         } else if isInstalling {
-            phase = .install
-            stage = "Queue_Installing"
-            completed = [.prepare, .download, .convert]
+            let execution = QueueExecutionState.make(activities: actions.map { action in
+                QueueExecutionState.Activity(isRemoval: action.type == .removal,
+                                             isComplete: action.isComplete,
+                                             lastActiveTick: action.lastActivityTick)
+            }, isFinished: false)
+            phase = clamp(execution.current ?? .install, to: plan.steps)
+            if plan.steps.contains(.install) && plan.steps.contains(.uninstall) {
+                stage = "Queue_Processing"
+            } else {
+                stage = phase == .uninstall ? "Queue_Uninstalling" : "Queue_Installing"
+            }
+            let preparation = plan.steps.filter { $0.rawValue < QueuePhaseHeader.Step.install.rawValue }
+            completed = Set(preparation).union(execution.completed)
         } else {
             if let row = active {
                 stage = row.stage
@@ -381,12 +441,14 @@ class DownloadsTableViewController: SileoViewController {
                 !preparationRows.contains(where: { $0.needsDownload }) { completed.insert(.download) }
             if active == nil { completed.insert(.convert) }
         }
+        let current = clamp(phase, to: plan.steps)
+        let visibleCompleted = completed.intersection(plan.steps)
         let count = preparationRows.count
         let position = active.flatMap { row in preparationRows.firstIndex { $0.package === row.package } }
         let oldSize = batchHeader.bounds.size
-        batchHeader.display(title: String(localizationKey: stage), current: phase, completed: completed, failed: failed,
-                            count: phase == .convert ? position.map { "\($0 + 1) / \(count)" } ?? "" : "",
-                            width: table.bounds.width, running: isDownloading || isInstalling)
+        batchHeader.display(title: String(localizationKey: stage), current: current, completed: visibleCompleted, failed: failed,
+                            count: current == .convert ? position.map { "\($0 + 1) / \(count)" } ?? "" : "",
+                            width: table.bounds.width, running: isDownloading || isInstalling, steps: plan.steps)
         if table.tableHeaderView !== batchHeader || oldSize != batchHeader.bounds.size {
             table.tableHeaderView = batchHeader
         }
@@ -438,7 +500,7 @@ class DownloadsTableViewController: SileoViewController {
             }
         }
         
-        if mixedBatch && (download.success || download.failureReason != nil) { updateBatchHeader() }
+        if (mixedBatch || batchPhasePlan != nil) && (download.success || download.failureReason != nil) { updateBatchHeader() }
         self.checkReady()
     }
     
@@ -454,6 +516,10 @@ class DownloadsTableViewController: SileoViewController {
         
         preparationAttempt = nil
         approvedInstallPlan = nil
+        batchPhasePlan = nil
+        failedExecutionStep = nil
+        failedExecutionCompleted = []
+        batchExitFailed = false
         DownloadManager.shared.cancelPreparation()
         isInstalling = false
         isDownloading = false
@@ -463,7 +529,7 @@ class DownloadsTableViewController: SileoViewController {
         hasErrored = false
         self.actions.removeAll()
         self.tableView?.setEditing(true, animated: true)
-        
+
         DownloadManager.shared.queueRunning = false
         DownloadManager.shared.cancelDownloads()
         NotificationCenter.default.post(name: DownloadManager.lockStateChangeNotification, object: nil)
@@ -476,6 +542,10 @@ class DownloadsTableViewController: SileoViewController {
         NSLog("SileoLog: cancelQueued")
         mixedBatch = false
         batchDiagnostics = ""
+        batchPhasePlan = nil
+        failedExecutionStep = nil
+        failedExecutionCompleted = []
+        batchExitFailed = false
         preparationAttempt = nil
         approvedInstallPlan = nil
         DownloadManager.shared.cancelPreparation()
@@ -530,6 +600,10 @@ class DownloadsTableViewController: SileoViewController {
         let shown = displayedPlan
         guard shown == DownloadManager.shared.currentPlan() else { reloadData(); return }
         isDownloading = true
+        batchPhasePlan = currentPhasePlan()
+        failedExecutionStep = nil
+        failedExecutionCompleted = []
+        batchExitFailed = false
         
         DownloadManager.shared.aptRunning = false
         DownloadManager.shared.aptFinished = false
@@ -550,6 +624,7 @@ class DownloadsTableViewController: SileoViewController {
                 }
                 if plan == nil || manager.currentPlan() != plan {
                     self.preparationAttempt = nil
+                    self.batchPhasePlan = nil
                     manager.queueRunning = false
                     self.isDownloading = false
                     self.tableView?.setEditing(true, animated: true)
@@ -595,7 +670,6 @@ class DownloadsTableViewController: SileoViewController {
             return
         }
         isInstalling = true
-        updateBatchHeader()
         var earlyBreak = false
         if UIApplication.shared.applicationState == .background || UIApplication.shared.applicationState == .inactive, let completion = backgroundCallback {
             earlyBreak = true
@@ -610,7 +684,8 @@ class DownloadsTableViewController: SileoViewController {
         let removals = uninstallations + uninstalldeps
         self.actions += installs.map { Action(package: $0.package, type: .install) }
         self.actions += removals.map { Action(package: $0.package, type: .removal) }
-        
+        updateBatchHeader()
+
         for cell in tableView?.loadedCells ?? [] {
             if let cell = cell as? DownloadsTableViewCell {
                 if let action = actions.first(where: { $0.package.package == cell.package?.package }) {
@@ -635,6 +710,8 @@ class DownloadsTableViewController: SileoViewController {
             return
         }
         guard let action = actions.first(where: { $0.package.package == package }) else { return }
+        activityTick += 1
+        action.lastActivityTick = activityTick
         action.progressCounter += 1
         let ending = "(\(DPKGArchitecture.Architecture.roothide.rawValue))"
         if action.package.tags.contains(.roothide) && status.hasSuffix(ending) {
@@ -648,12 +725,17 @@ class DownloadsTableViewController: SileoViewController {
         }
         NSLog("SileoLog: action=\(action) cell=\(action.cell)")
         action.cell?.updateStatus()
+        if batchPhasePlan != nil { updateBatchHeader() }
     }
     
     private func queueCompleted() {
         approvedInstallPlan = nil
         mixedBatch = false
         batchDiagnostics = ""
+        batchPhasePlan = nil
+        failedExecutionStep = nil
+        failedExecutionCompleted = []
+        batchExitFailed = false
         isInstalling = false
         isFinishedInstalling = false
         returnButtonAction = .back
@@ -807,6 +889,14 @@ class DownloadsTableViewController: SileoViewController {
                 let updatesNotIgnored = rawUpdates.filter({ $0.1?.wantInfo != .hold })
                 UIApplication.shared.applicationIconBadgeNumber = updatesNotIgnored.count
                 
+                let activities = self.actions.map { action in
+                    QueueExecutionState.Activity(isRemoval: action.type == .removal,
+                                                 isComplete: action.isComplete,
+                                                 lastActiveTick: action.lastActivityTick)
+                }
+                self.failedExecutionStep = QueueExecutionState.failedStep(activities: activities)
+                self.failedExecutionCompleted = QueueExecutionState.make(activities: activities, isFinished: false).completed
+                self.batchExitFailed = status != 0
                 _ = self.actions.map { $0.progressCounter = 7 }
                 self.tableView?.reloadData()
                 

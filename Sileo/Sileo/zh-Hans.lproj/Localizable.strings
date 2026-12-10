@@ -344,9 +344,19 @@
 
 "Queue_InstallFailed" = "安装失败";
 
+"Queue_UninstallFailed" = "卸载失败";
+
 "Queue_Completed" = "安装完成";
 
+"Queue_UninstallCompleted" = "卸载完成";
+
+"Queue_OperationsCompleted" = "全部操作完成";
+
+"Queue_Processing" = "正在处理…";
+
 "Queue_Installing" = "正在安装…";
+
+"Queue_Uninstalling" = "正在卸载…";
 
 "Queue_UserspaceNow" = "立即重启用户空间";
 
@@ -356,6 +366,7 @@
 "Queue_StepDownload" = "下载";
 "Queue_StepConvert" = "转换";
 "Queue_StepInstall" = "安装";
+"Queue_StepUninstall" = "卸载";
 "Queue_StepFinish" = "完成";
 "Queue_StepCurrent" = "当前步骤";
 "Queue_StepDone" = "已完成";

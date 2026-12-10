@@ -3,7 +3,7 @@ import UIKit
 /// Batch milestones stay visible while the heading describes the current package or error.
 final class QueuePhaseHeader: UIView {
     enum Step: Int, CaseIterable {
-        case prepare, download, convert, install, finish
+        case prepare, download, convert, install, uninstall, finish
 
         var name: String {
             let key: String
@@ -12,6 +12,7 @@ final class QueuePhaseHeader: UIView {
             case .download: key = "Queue_StepDownload"
             case .convert: key = "Queue_StepConvert"
             case .install: key = "Queue_StepInstall"
+            case .uninstall: key = "Queue_StepUninstall"
             case .finish: key = "Queue_StepFinish"
             }
             return String(localizationKey: key)
@@ -92,7 +93,7 @@ final class QueuePhaseHeader: UIView {
 
     required init?(coder: NSCoder) { fatalError("Use init()") }
 
-    func display(title text: String, current: Step, completed: Set<Step>, failed: Bool, count value: String, width: CGFloat, running: Bool = true) {
+    func display(title text: String, current: Step, completed: Set<Step>, failed: Bool, count value: String, width: CGFloat, running: Bool = true, steps: [Step] = Step.allCases) {
         let changed = previousTitle != text
         let primary: UIColor
         let secondary: UIColor
@@ -114,10 +115,19 @@ final class QueuePhaseHeader: UIView {
         content.backgroundColor = surface
         content.layer.borderWidth = 1 / UIScreen.main.scale
         content.layer.borderColor = secondary.withAlphaComponent(0.26).cgColor
-        showsActivity = running && !failed && !completed.contains(current)
+        showsActivity = running && !failed && steps.contains(current) && !completed.contains(current)
         activityRing.isHidden = !showsActivity
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+
+        for step in Step.allCases {
+            let visible = steps.contains(step)
+            markers[step.rawValue].isHidden = !visible
+            captions[step.rawValue].isHidden = !visible
+        }
+        for (index, connector) in connectors.enumerated() {
+            connector.isHidden = index >= max(steps.count - 1, 0)
+        }
 
         let font = UIFont.preferredFont(forTextStyle: .caption1, compatibleWith: traitCollection)
         let bold = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold) ?? font.fontDescriptor, size: font.pointSize)
@@ -125,10 +135,10 @@ final class QueuePhaseHeader: UIView {
         let inset: CGFloat = 12
         let gap: CGFloat = 4
         let usable = max(w - inset * 2, 1)
-        let columnWidth = max((usable - gap * CGFloat(captions.count - 1)) / CGFloat(captions.count), 1)
+        let columnWidth = max((usable - gap * CGFloat(max(steps.count - 1, 0))) / CGFloat(max(steps.count, 1)), 1)
         displayedCategory = traitCollection.preferredContentSizeCategory
-        let vertical = traitCollection.preferredContentSizeCategory.isAccessibilityCategory || captions.contains {
-            ceil((($0.text ?? "") as NSString).size(withAttributes: [.font: bold]).width) > columnWidth
+        let vertical = traitCollection.preferredContentSizeCategory.isAccessibilityCategory || steps.contains {
+            ceil((($0.name) as NSString).size(withAttributes: [.font: bold]).width) > columnWidth
         }
         let unlimited = CGFloat.greatestFiniteMagnitude
         let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
@@ -144,7 +154,7 @@ final class QueuePhaseHeader: UIView {
         let top = headerHeight + 28
         var bottom = top
         var descriptions: [String] = []
-        for step in Step.allCases {
+        for (position, step) in steps.enumerated() {
             let index = step.rawValue
             let marker = markers[index]
             let label = captions[index]
@@ -159,18 +169,18 @@ final class QueuePhaseHeader: UIView {
             marker.layer.borderColor = secondary.withAlphaComponent(0.32).cgColor
             marker.backgroundColor = done ? accent : (active ? accent.withAlphaComponent(0.13) : surface)
             marker.textColor = done ? .white : (active ? accent : secondary)
-            marker.text = error ? "!" : (done ? "✓" : String(index + 1))
+            marker.text = error ? "!" : (done ? "✓" : String(position + 1))
             label.font = active ? bold : font
             label.textColor = active || done ? primary : secondary
             if vertical {
                 let labelWidth = max(usable - diameter - 8, 1)
                 let height = ceil(max(diameter, label.sizeThatFits(CGSize(width: labelWidth, height: unlimited)).height))
-                let y = index == 0 ? top : bottom + 14
+                let y = position == 0 ? top : bottom + 14
                 marker.frame = rect(inset, y + (height - diameter) / 2, diameter, diameter)
                 label.frame = rect(inset + diameter + 8, y, labelWidth, height)
                 bottom = y + height
             } else {
-                let leading = inset + CGFloat(index) * (columnWidth + gap)
+                let leading = inset + CGFloat(position) * (columnWidth + gap)
                 marker.frame = rect(leading + (columnWidth - diameter) / 2, top, diameter, diameter)
                 let height = ceil(label.sizeThatFits(CGSize(width: columnWidth, height: unlimited)).height)
                 label.frame = rect(leading, top + diameter + 5, columnWidth, height)
@@ -184,11 +194,11 @@ final class QueuePhaseHeader: UIView {
                 activityRing.path = UIBezierPath(ovalIn: activityRing.bounds.insetBy(dx: 2, dy: 2)).cgPath
                 activityRing.strokeColor = accent.cgColor
             }
-            if index > 0 {
-                let previous = markers[index - 1].center
+            if position > 0 {
+                let previous = markers[steps[position - 1].rawValue].center
                 let center = marker.center
                 let clearance = diameter / 2 + 3
-                let link = connectors[index - 1]
+                let link = connectors[position - 1]
                 if vertical {
                     link.frame = CGRect(x: center.x - 1, y: previous.y + clearance, width: 2,
                                         height: max(0, center.y - previous.y - 2 * clearance))
@@ -196,7 +206,7 @@ final class QueuePhaseHeader: UIView {
                     link.frame = CGRect(x: min(previous.x, center.x) + clearance, y: center.y - 1,
                                         width: max(0, abs(center.x - previous.x) - 2 * clearance), height: 2)
                 }
-                link.backgroundColor = completed.contains(Step.allCases[index - 1]) && (active || done)
+                link.backgroundColor = completed.contains(steps[position - 1]) && (active || done)
                     ? tintColor.withAlphaComponent(0.65) : secondary.withAlphaComponent(0.22)
             }
         }
@@ -217,5 +227,94 @@ final class QueuePhaseHeader: UIView {
         let height = bottom + 14
         frame.size = CGSize(width: width, height: height + 16)
         content.frame = CGRect(x: 16, y: 8, width: w, height: height)
+    }
+}
+
+/// Ordered stages for one confirmed queue batch. Steps that do not occur are omitted.
+struct QueuePhasePlan: Equatable {
+    let steps: [QueuePhaseHeader.Step]
+
+    static func make(hasInstall: Bool, hasUninstall: Bool, needsDownload: Bool, hasConversion: Bool) -> QueuePhasePlan {
+        guard hasInstall || hasUninstall || hasConversion else { return QueuePhasePlan(steps: []) }
+        var steps: [QueuePhaseHeader.Step] = [.prepare]
+        if needsDownload || hasConversion { steps.append(.download) }
+        if hasConversion { steps.append(.convert) }
+        if hasInstall || hasConversion { steps.append(.install) }
+        if hasUninstall { steps.append(.uninstall) }
+        steps.append(.finish)
+        return QueuePhasePlan(steps: steps)
+    }
+}
+
+/// Header visibility and plan selection for the current queue batch.
+enum QueuePhasePresentation {
+    static func plan(frozen: QueuePhasePlan?, current: @autoclosure () -> QueuePhasePlan) -> QueuePhasePlan {
+        frozen ?? current()
+    }
+
+    static func shouldShow(hasPreparationRows: Bool, isBatchConfirmed: Bool, plan: QueuePhasePlan) -> Bool {
+        hasPreparationRows || (isBatchConfirmed && !plan.steps.isEmpty)
+    }
+}
+
+/// Installation/removal activity used to highlight the active execution step.
+struct QueueExecutionState: Equatable {
+    struct Activity: Equatable {
+        let isRemoval: Bool
+        let isComplete: Bool
+        let lastActiveTick: Int
+    }
+
+    let current: QueuePhaseHeader.Step?
+    let completed: Set<QueuePhaseHeader.Step>
+
+    /// Attributes a failed transaction to the most recently active incomplete action.
+    /// Stale incomplete actions, fully completed batches and silent failures return nil;
+    /// the caller then falls back to the batch plan.
+    static func failedStep(activities: [Activity]) -> QueuePhaseHeader.Step? {
+        guard let latestTick = activities.map(\.lastActiveTick).max(),
+              let latest = activities.last(where: { !$0.isComplete && $0.lastActiveTick == latestTick })
+        else { return nil }
+        return latest.isRemoval ? .uninstall : .install
+    }
+
+    static func completedBeforeFailure(preparation: Set<QueuePhaseHeader.Step>,
+                                       executed: Set<QueuePhaseHeader.Step>,
+                                       failed: QueuePhaseHeader.Step,
+                                       steps: [QueuePhaseHeader.Step]) -> Set<QueuePhaseHeader.Step> {
+        preparation.union(executed).subtracting([failed]).intersection(steps)
+    }
+
+    static func make(activities: [Activity], isFinished: Bool) -> QueueExecutionState {
+        let installs = activities.filter { !$0.isRemoval }
+        let removals = activities.filter { $0.isRemoval }
+        var completed = Set<QueuePhaseHeader.Step>()
+
+        if isFinished {
+            if !installs.isEmpty { completed.insert(.install) }
+            if !removals.isEmpty { completed.insert(.uninstall) }
+            return QueueExecutionState(current: .finish, completed: completed)
+        }
+
+        if !installs.isEmpty && installs.allSatisfy({ $0.isComplete }) { completed.insert(.install) }
+        if !removals.isEmpty && removals.allSatisfy({ $0.isComplete }) { completed.insert(.uninstall) }
+
+        let activeInstalls = installs.filter { !$0.isComplete }
+        let activeRemovals = removals.filter { !$0.isComplete }
+        let current: QueuePhaseHeader.Step?
+        if !activeInstalls.isEmpty && !activeRemovals.isEmpty {
+            let installTick = activeInstalls.map(\.lastActiveTick).max() ?? 0
+            let removalTick = activeRemovals.map(\.lastActiveTick).max() ?? 0
+            current = removalTick > installTick ? .uninstall : .install
+        } else if !activeInstalls.isEmpty {
+            current = .install
+        } else if !activeRemovals.isEmpty {
+            current = .uninstall
+        } else if !installs.isEmpty || !removals.isEmpty {
+            current = .finish
+        } else {
+            current = nil
+        }
+        return QueueExecutionState(current: current, completed: completed)
     }
 }

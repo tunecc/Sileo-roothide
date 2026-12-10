@@ -1,0 +1,2431 @@
+# comet-execution: managed-run
+change_id: 93c76e59-c3c3-4f87-969a-01d817f900ed
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: autonomous
+build_pause: null
+subagent_dispatch: null
+tdd_mode: tdd
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: true
+base_ref: f36f675d7ef9d62f3c31d38e1dd19c589a6274dd
+design_doc: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/design.md
+plan: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+branch_status: pending
+created_at: 2026-12-10
+verified_at: 2026-12-10
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: 1f4a01ef222b016e0d672952a09453896bd354ea6ce073be632bd8f642838c59
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: queue-phase-header-all-operations
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: dc6ce035a699434bd9bdbff10df0fbb0929da1f05b3416944c0acdb1b4721594
+    input:
+      change: queue-phase-header-all-operations
+      changeDir: docs/openspec/changes/queue-phase-header-all-operations
+      workspaceBaseline:
+        ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: f36f675d7ef9d62f3c31d38e1dd19c589a6274dd
+      boundBranch: main
+      branchStatus: pending
+      buildMode: autonomous
+      buildPause: null
+      checkEpoch: 6
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-10
+      designDoc: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/proposal.md
+      handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: tdd
+      verificationReport: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+      verifiedAt: 2026-12-10
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 20
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-ac379b184e1526af335dd96710e50aceed5e3b2f8f0643099430938b73c34539
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:1
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+        outcome:
+          actionId: queue-phase-header-all-operations:1
+          attempt: 1
+          claimToken: portable-ac379b184e1526af335dd96710e50aceed5e3b2f8f0643099430938b73c34539
+          inputHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+          outcomeId: 55b72e7d-5199-4f14-b63b-d2f80eea1721
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 26539e14c2a971ae947b6a438152765e8fcfee7b4e2e56404268725a646e55f0
+            outcomeId: 55b72e7d-5199-4f14-b63b-d2f80eea1721
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-201065c2225e01a20c4c0f692eb835109844eb7922cdcefc484e62d8b64711a4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:4
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 5fdc4f7a3e108e59b7837ee67ce87988e44ae7d25ce1b1cf13f01ee20bd448fe
+        outcome:
+          actionId: queue-phase-header-all-operations:4
+          attempt: 1
+          claimToken: portable-201065c2225e01a20c4c0f692eb835109844eb7922cdcefc484e62d8b64711a4
+          inputHash: 5fdc4f7a3e108e59b7837ee67ce87988e44ae7d25ce1b1cf13f01ee20bd448fe
+          outcomeId: queue-phase-header-all-operations:4:1:executor-result
+          output:
+            contentHash: 5fdc4f7a3e108e59b7837ee67ce87988e44ae7d25ce1b1cf13f01ee20bd448fe
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4df44ef6fe32c07bc8b3924b50e31c51a7bab0cace3183a0e5546255819d84c5
+            outcomeId: queue-phase-header-all-operations:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-9b8ef7965503c6dd048ed79dcae8e74afe79fa4c5e00b0fc0528bfbe7294e657
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:5
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+        outcome:
+          actionId: queue-phase-header-all-operations:5
+          attempt: 1
+          claimToken: portable-9b8ef7965503c6dd048ed79dcae8e74afe79fa4c5e00b0fc0528bfbe7294e657
+          inputHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+          outcomeId: b2b3befe-2776-4d95-a78d-86a942cb6fb2
+          output:
+            handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+            handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+            proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+              (Prepare/Download/Convert/Install/Uninstall/Finish) instead of
+              fixed allCases, preserving adaptive layout, accessibility and
+              Reduce Motion. QueuePhasePlan composes only the steps present in
+              the confirmed batch and is frozen at confirmation.
+              QueueExecutionState derives active/completed install vs uninstall
+              steps from Action types and progress, with the completion callback
+              as final authority; mixed activity shows the most recently
+              reported step. Header visibility is decoupled from mixedBatch:
+              visible for conversion preparation rows or a confirmed
+              in-progress/finished batch, hidden when the queue is empty or
+              cleared. Add Queue_StepUninstall to Base and zh-Hans strings.
+              Trade-offs: six columns rely on the existing vertical fallback at
+              narrow widths; install and removal activity can interleave, so the
+              header reports active operations rather than a strict global
+              order; recompute the plan only while idle to avoid layout shifts.
+              Risks: existing mixedBatch tests need updating; counter thresholds
+              must never override the completion callback. No Spec Patch."
+            requirementsEvidence:
+              ref: docs/openspec/changes/queue-phase-header-all-operations
+            sourceEvidence:
+              ref: docs/openspec/changes/queue-phase-header-all-operations
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 5d5160a3a6dd72666bff0fa04aedbbf8c74ca852dfcc9045c8d6f1eafea535da
+            outcomeId: b2b3befe-2776-4d95-a78d-86a942cb6fb2
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-38f45127d703e3af8dd2d9bf8d996181a9e2fb5afa2616aa58e4b16a4bce3096
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:7
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+        outcome:
+          actionId: queue-phase-header-all-operations:7
+          attempt: 1
+          claimToken: portable-38f45127d703e3af8dd2d9bf8d996181a9e2fb5afa2616aa58e4b16a4bce3096
+          inputHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+          outcomeId: 34fc0f52-14cb-4372-bf7d-15d05c69aa55
+          output:
+            designDoc: docs/openspec/changes/queue-phase-header-all-operations/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2fbacdd7a7ffe67f08370c9f8ceb0a24a43d5c85c8fe5cc9b4b7902335eff5db
+            outcomeId: 34fc0f52-14cb-4372-bf7d-15d05c69aa55
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-a1dbe7bd34266a95418b1f36ab9c409c38cbf6ba2592fe13fd07b72c4e274fc5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:9
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 143cc3159eec0b054698a4d2e8d168bc87928dbb67ab9ed23d3980d300adc3cc
+        outcome:
+          actionId: queue-phase-header-all-operations:9
+          attempt: 1
+          claimToken: portable-a1dbe7bd34266a95418b1f36ab9c409c38cbf6ba2592fe13fd07b72c4e274fc5
+          inputHash: 143cc3159eec0b054698a4d2e8d168bc87928dbb67ab9ed23d3980d300adc3cc
+          outcomeId: d39a3543-19cc-44bd-ac6e-10a593d44e2a
+          output:
+            boundBranch: main
+            buildMode: autonomous
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: tdd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 80fdeb1fb766a7fdbd4ed2641ffec3006052bbd679d2058e0ea74f45dc3fb23a
+            outcomeId: d39a3543-19cc-44bd-ac6e-10a593d44e2a
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-625a33469992d28ba4131318c73df760468857b2d24d387ebd70788e167965d5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:11
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+        outcome:
+          actionId: queue-phase-header-all-operations:11
+          attempt: 1
+          claimToken: portable-625a33469992d28ba4131318c73df760468857b2d24d387ebd70788e167965d5
+          inputHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+          outcomeId: 53618ac3-3123-4f40-9a7d-6103485cabd2
+          output:
+            designEvidence:
+              contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+              ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+            plan: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+            planEvidence:
+              contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+              ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 78aa3649cd1c7f35677b139970cf93f29cf5c02bf04e8a2c84f9debfcde11647
+            outcomeId: 53618ac3-3123-4f40-9a7d-6103485cabd2
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/queue-phase-header-all-operations:13/1
+          token: portable-2106b91ca4f07a905d3ba771bdcda35dcb3af37e3f7049569df907b5349fb498
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:13
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: a9e94a377fce3c2018daa83a76a255195c79c1d78c84ec6486216cc931749583
+        outcome:
+          actionId: queue-phase-header-all-operations:13
+          attempt: 1
+          claimToken: portable-2106b91ca4f07a905d3ba771bdcda35dcb3af37e3f7049569df907b5349fb498
+          inputHash: a9e94a377fce3c2018daa83a76a255195c79c1d78c84ec6486216cc931749583
+          outcomeId: 170495cb-a104-4bbb-a860-2e7ff33d9a93
+          output:
+            checks:
+              - name: Focused backend tests (Sileo Backend Tests/PackageConversionTests)
+                note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath /tmp/sileo-queue-dd
+                  -disableAutomaticPackageResolution -only-testing:"Sileo
+                  Backend Tests/PackageConversionTests" -> Executed 21 tests, 0
+                  failures, TEST SUCCEEDED.
+                result: passed
+              - name: Full backend test target
+                note: Same xcodebuild test command with -only-testing:"Sileo Backend Tests" ->
+                  Executed 49 tests, 0 failures, TEST SUCCEEDED.
+                result: passed
+              - name: Sileo app simulator build
+                note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+                  'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath /tmp/sileo-queue-dd
+                  -disableAutomaticPackageResolution -> BUILD SUCCEEDED.
+                result: passed
+              - name: Localization keys
+                note: grep confirmed Queue_StepUninstall, Queue_Uninstalling and
+                  Queue_UninstallFailed exist with non-empty values in Base and
+                  zh-Hans Localizable.strings.
+                result: passed
+              - name: TDD RED evidence
+                note: The new QueuePhasePresentation visibility/freeze tests first failed to
+                  compile with "Cannot find 'QueuePhasePresentation' in scope"
+                  (TEST FAILED), then passed after the minimal implementation.
+                result: passed
+              - name: Task-level review (standard)
+                note: "Reviewed the final diff: header visibility is a dedicated predicate
+                  independent of mixedBatch; the plan freezes at confirmation
+                  and clears on cancel/complete/queue completion; execution
+                  state derives from Action type and progress with the APT
+                  completion callback as final authority; no CRITICAL/IMPORTANT
+                  findings."
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d8874ee53110f73ffc942253d81266ed1d9ff3723f513bd0991fb7785ca17a9d
+            outcomeId: 170495cb-a104-4bbb-a860-2e7ff33d9a93
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-3c13518e015d211b6ca511f9167e33bea6f4c92a3d68ff69e18f1a5eb2775e7a
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:14
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: a306f6f857fd55acaa9e743118806899d7e8b1d5b9bea2850ed679b764bfe39b
+        outcome:
+          actionId: queue-phase-header-all-operations:14
+          attempt: 1
+          claimToken: portable-3c13518e015d211b6ca511f9167e33bea6f4c92a3d68ff69e18f1a5eb2775e7a
+          inputHash: a306f6f857fd55acaa9e743118806899d7e8b1d5b9bea2850ed679b764bfe39b
+          outcomeId: 69f07dd6-5a1b-446d-9cab-b29c5dc5b27e
+          output:
+            checks:
+              - name: Full backend test target
+                note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath /tmp/sileo-queue-dd
+                  -disableAutomaticPackageResolution -only-testing:"Sileo
+                  Backend Tests" -> Executed 53 tests, 0 failures, TEST
+                  SUCCEEDED (25 PackageConversionTests plus parser,
+                  installed-file, archive, contents-tree and update-block
+                  suites).
+                result: passed
+              - name: Sileo app simulator build
+                note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+                  'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath /tmp/sileo-queue-dd
+                  -disableAutomaticPackageResolution -> BUILD SUCCEEDED on the
+                  final working tree.
+                result: passed
+              - name: OpenSpec artifact status
+                note: "comet classic openspec --agent-json -- status --change
+                  queue-phase-header-all-operations --json ->
+                  artifactRequirements.problems: [], required
+                  proposal/specs/design/tasks all present."
+                result: passed
+              - name: Localization table lint
+                note: plutil -lint Sileo/Sileo/Base.lproj/Localizable.strings
+                  Sileo/Sileo/zh-Hans.lproj/Localizable.strings -> both OK;
+                  Queue_StepUninstall, Queue_Uninstalling,
+                  Queue_UninstallFailed, Queue_UninstallCompleted,
+                  Queue_OperationsCompleted and Queue_Processing present in both
+                  tables.
+                result: passed
+              - name: Whitespace / diff hygiene
+                note: git diff --check exited 0 on the final working tree.
+                result: passed
+              - name: Independent final integration review
+                note: "Separate read-only reviewer completed four rounds over the final diff
+                  plus proposal/spec/design/tasks. Final verdict: mergeable; no
+                  CRITICAL, no IMPORTANT. Earlier CRITICAL/IMPORTANT findings
+                  were fixed and re-verified; remaining WARNING is the
+                  documented mixed-failure attribution heuristic."
+                result: passed
+              - name: Manual jailbreak-device transaction walkthrough
+                note: APT install/uninstall transactions cannot run in the iOS simulator.
+                  Ordinary install, uninstall, conversion and mixed batches were
+                  verified through unit/view tests, code inspection and the
+                  project build; a device pass is recommended before release and
+                  recorded in verification.md.
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fab5d43db34b2ad46eb665740f9222474aaa4d73106bbadc59d5386fe8b992a8
+            outcomeId: 69f07dd6-5a1b-446d-9cab-b29c5dc5b27e
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-a00623e2bf3adc0883a861f3079f8751d8812b0ffbbd6be8f36c260d20f38424
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:16
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 6d1de1077f7e3fbc65693b85e02e945f5642c06767bbcf15628038c9a5fb7e0f
+        outcome:
+          actionId: queue-phase-header-all-operations:16
+          attempt: 1
+          claimToken: portable-a00623e2bf3adc0883a861f3079f8751d8812b0ffbbd6be8f36c260d20f38424
+          inputHash: 6d1de1077f7e3fbc65693b85e02e945f5642c06767bbcf15628038c9a5fb7e0f
+          outcomeId: 97113b52-03ca-4b72-93bf-900cb6e0b56b
+          output:
+            summary: "Archive queue-phase-header-all-operations: the queue phase header now
+              covers every confirmed batch with only occurring steps
+              (install/uninstall/conversion, mixed batches show both), 53
+              backend tests pass, simulator build succeeds. Archive the change
+              artifacts and publish the delta spec; then commit the five source
+              files plus test, localization, plan and verification materials on
+              main."
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: ca93f5ae16c78997b93b9c5cdf1606bd2b279579cfb57e829d46d40b8a799d26
+            outcomeId: 97113b52-03ca-4b72-93bf-900cb6e0b56b
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-7ffc516921bd562c87d6e09df3ea03ce6644c85ea20b431b52658aa363659f8a
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:18
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 58212d9879ffa0d0933b3bba51af44580f2badcd2779aa151754fc4448f8928a
+        outcome:
+          actionId: queue-phase-header-all-operations:18
+          attempt: 1
+          claimToken: portable-7ffc516921bd562c87d6e09df3ea03ce6644c85ea20b431b52658aa363659f8a
+          inputHash: 58212d9879ffa0d0933b3bba51af44580f2badcd2779aa151754fc4448f8928a
+          outcomeId: a4727a20-3161-47fd-880e-e38ecbe1e0c8
+          output:
+            baseCommit: f36f675d7ef9d62f3c31d38e1dd19c589a6274dd
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageConversionTests.swift
+              - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+              - Sileo/Sileo/Base.lproj/Localizable.strings
+              - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+              - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4ae66e39457bee9f6147258512a6d70067d6a3c26723a5a2dbb110ee7aa73597
+            outcomeId: a4727a20-3161-47fd-880e-e38ecbe1e0c8
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-526fea6f98247ac8af5f489a0e5a879eeaa7958c403af7a6028643da092ba8ae
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: queue-phase-header-all-operations:19
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 07a0ed6c9956c30742456cdf71c7af14eb7f37ff11a150e31c7f24c25ff2018f
+        outcome:
+          actionId: queue-phase-header-all-operations:19
+          artifacts: []
+          attempt: 1
+          claimToken: portable-526fea6f98247ac8af5f489a0e5a879eeaa7958c403af7a6028643da092ba8ae
+          inputHash: 07a0ed6c9956c30742456cdf71c7af14eb7f37ff11a150e31c7f24c25ff2018f
+          outcomeId: ca93871f-5114-4173-ae4a-d5e32c3782a3
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2579bfa5b66a2d9df7996ea33d31b70ac4d1dbb37c2e5fbafe6c7738a709cd3a
+            outcomeId: ca93871f-5114-4173-ae4a-d5e32c3782a3
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: queue-phase-header-all-operations:20
+        input:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs: {}
+        inputHash: 508028e0612450ccec2d7616b8ae196f137eb28d0d0c08254e798eba1ae574e4
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: queue-phase-header-all-operations
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      queue-phase-header-all-operations:1:
+        results: {}
+        sequence: 1
+      queue-phase-header-all-operations:11:
+        results: {}
+        sequence: 11
+      queue-phase-header-all-operations:13:
+        results: {}
+        sequence: 13
+      queue-phase-header-all-operations:14:
+        results: {}
+        sequence: 14
+      queue-phase-header-all-operations:16:
+        results: {}
+        sequence: 16
+      queue-phase-header-all-operations:18:
+        results: {}
+        sequence: 18
+      queue-phase-header-all-operations:19:
+        results: {}
+        sequence: 19
+      queue-phase-header-all-operations:20:
+        results: {}
+        sequence: 20
+      queue-phase-header-all-operations:4:
+        results: {}
+        sequence: 4
+      queue-phase-header-all-operations:5:
+        results: {}
+        sequence: 5
+      queue-phase-header-all-operations:7:
+        results: {}
+        sequence: 7
+      queue-phase-header-all-operations:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: queue-phase-header-all-operations:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+              ref: docs/openspec/changes/queue-phase-header-all-operations
+        proposalHash: f851efb8c56a94289b21a6f07fbc46484ec1d10c07ce1e6a96dae7759c82cf5e
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+          choice: approved
+          proposalHash: f851efb8c56a94289b21a6f07fbc46484ec1d10c07ce1e6a96dae7759c82cf5e
+      - id: queue-phase-header-all-operations:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+              handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+              proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+                (Prepare/Download/Convert/Install/Uninstall/Finish) instead of
+                fixed allCases, preserving adaptive layout, accessibility and
+                Reduce Motion. QueuePhasePlan composes only the steps present in
+                the confirmed batch and is frozen at confirmation.
+                QueueExecutionState derives active/completed install vs
+                uninstall steps from Action types and progress, with the
+                completion callback as final authority; mixed activity shows the
+                most recently reported step. Header visibility is decoupled from
+                mixedBatch: visible for conversion preparation rows or a
+                confirmed in-progress/finished batch, hidden when the queue is
+                empty or cleared. Add Queue_StepUninstall to Base and zh-Hans
+                strings. Trade-offs: six columns rely on the existing vertical
+                fallback at narrow widths; install and removal activity can
+                interleave, so the header reports active operations rather than
+                a strict global order; recompute the plan only while idle to
+                avoid layout shifts. Risks: existing mixedBatch tests need
+                updating; counter thresholds must never override the completion
+                callback. No Spec Patch."
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-phase-header-all-operations
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-phase-header-all-operations
+        proposalHash: 6a883c076f6a27620973b7202fd1c61f7ab82615e64628fc1e2212bdf6e0894e
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-6a883c076f6a27620973b7202fd1c61f7ab82615e64628fc1e2212bdf6e0894e-approved
+          choice: approved
+          proposalHash: 6a883c076f6a27620973b7202fd1c61f7ab82615e64628fc1e2212bdf6e0894e
+      - id: queue-phase-header-all-operations:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+        proposalHash: 84ff520de96b55d2b3e284aa4af97b75d15b54162f8f1a44082405720e5cb430
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: bbe5aa95-080f-48db-b48f-68b17f627f6b
+          choice: approved
+          proposalHash: 84ff520de96b55d2b3e284aa4af97b75d15b54162f8f1a44082405720e5cb430
+      - id: queue-phase-header-all-operations:17
+        stepId: full.archive.confirm
+        sequence: 17
+        status: resolved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.archive.prepare:
+              summary: "Archive queue-phase-header-all-operations: the queue phase header now
+                covers every confirmed batch with only occurring steps
+                (install/uninstall/conversion, mixed batches show both), 53
+                backend tests pass, simulator build succeeds. Archive the change
+                artifacts and publish the delta spec; then commit the five
+                source files plus test, localization, plan and verification
+                materials on main."
+              targetBranch: main
+        proposalHash: f3d97137fb1b85d0fa8542b68a759cf41cb4ff92c12b62ad3e4de7dda1462e32
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-f3d97137fb1b85d0fa8542b68a759cf41cb4ff92c12b62ad3e4de7dda1462e32-local
+          choice: local
+          proposalHash: f3d97137fb1b85d0fa8542b68a759cf41cb4ff92c12b62ad3e4de7dda1462e32
+    evidenceWaits:
+      - id: queue-phase-header-all-operations:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/queue-phase-header-all-operations
+          contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+          submissionId: 7f5b5a2c-4968-4227-9eb9-b50475b7ab02
+      - id: queue-phase-header-all-operations:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+          contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+          submissionId: a935b98a-a64e-46d7-b143-c1409f7d1a4d
+      - id: queue-phase-header-all-operations:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+          contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+          submissionId: e23b3c10-7268-408a-b1a8-803c066a695d
+      - id: queue-phase-header-all-operations:15
+        stepId: full.verify.report.evidence
+        sequence: 15
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+          contentHash: a306f6f857fd55acaa9e743118806899d7e8b1d5b9bea2850ed679b764bfe39b
+          submissionId: bf2cff3b-68f8-47fc-ac58-4ba219eec1e4
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 31
+  sourceHash: c4e826dea84593756207a9580b8c578dda54165fdc81c1b42229eb118cc2c03c
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+              ref: docs/openspec/changes/queue-phase-header-all-operations
+      - contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+        ref: docs/openspec/changes/queue-phase-header-all-operations
+      - contentHash: 5fdc4f7a3e108e59b7837ee67ce87988e44ae7d25ce1b1cf13f01ee20bd448fe
+      - choice: approved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+              handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+              proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+                (Prepare/Download/Convert/Install/Uninstall/Finish) instead of
+                fixed allCases, preserving adaptive layout, accessibility and
+                Reduce Motion. QueuePhasePlan composes only the steps present in
+                the confirmed batch and is frozen at confirmation.
+                QueueExecutionState derives active/completed install vs
+                uninstall steps from Action types and progress, with the
+                completion callback as final authority; mixed activity shows the
+                most recently reported step. Header visibility is decoupled from
+                mixedBatch: visible for conversion preparation rows or a
+                confirmed in-progress/finished batch, hidden when the queue is
+                empty or cleared. Add Queue_StepUninstall to Base and zh-Hans
+                strings. Trade-offs: six columns rely on the existing vertical
+                fallback at narrow widths; install and removal activity can
+                interleave, so the header reports active operations rather than
+                a strict global order; recompute the plan only while idle to
+                avoid layout shifts. Risks: existing mixedBatch tests need
+                updating; counter thresholds must never override the completion
+                callback. No Spec Patch."
+              requirementsEvidence:
+                ref: docs/openspec/changes/queue-phase-header-all-operations
+              sourceEvidence:
+                ref: docs/openspec/changes/queue-phase-header-all-operations
+      - handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+        handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+        proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+          (Prepare/Download/Convert/Install/Uninstall/Finish) instead of fixed
+          allCases, preserving adaptive layout, accessibility and Reduce Motion.
+          QueuePhasePlan composes only the steps present in the confirmed batch
+          and is frozen at confirmation. QueueExecutionState derives
+          active/completed install vs uninstall steps from Action types and
+          progress, with the completion callback as final authority; mixed
+          activity shows the most recently reported step. Header visibility is
+          decoupled from mixedBatch: visible for conversion preparation rows or
+          a confirmed in-progress/finished batch, hidden when the queue is empty
+          or cleared. Add Queue_StepUninstall to Base and zh-Hans strings.
+          Trade-offs: six columns rely on the existing vertical fallback at
+          narrow widths; install and removal activity can interleave, so the
+          header reports active operations rather than a strict global order;
+          recompute the plan only while idle to avoid layout shifts. Risks:
+          existing mixedBatch tests need updating; counter thresholds must never
+          override the completion callback. No Spec Patch."
+        requirementsEvidence:
+          ref: docs/openspec/changes/queue-phase-header-all-operations
+        sourceEvidence:
+          ref: docs/openspec/changes/queue-phase-header-all-operations
+      - designDoc: docs/openspec/changes/queue-phase-header-all-operations/design.md
+      - contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+        ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+      - boundBranch: main
+        buildMode: autonomous
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: tdd
+      - choice: approved
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.build.configure:
+              boundBranch: main
+              buildMode: autonomous
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+      - designEvidence:
+          contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+          ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+        plan: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+        planEvidence:
+          contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+          ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+      - contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+        ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+      - checks:
+          - name: Focused backend tests (Sileo Backend Tests/PackageConversionTests)
+            note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+              -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+              -derivedDataPath /tmp/sileo-queue-dd
+              -disableAutomaticPackageResolution -only-testing:"Sileo Backend
+              Tests/PackageConversionTests" -> Executed 21 tests, 0 failures,
+              TEST SUCCEEDED.
+            result: passed
+          - name: Full backend test target
+            note: Same xcodebuild test command with -only-testing:"Sileo Backend Tests" ->
+              Executed 49 tests, 0 failures, TEST SUCCEEDED.
+            result: passed
+          - name: Sileo app simulator build
+            note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+              'platform=iOS Simulator,OS=18.6,name=iPhone 16' -derivedDataPath
+              /tmp/sileo-queue-dd -disableAutomaticPackageResolution -> BUILD
+              SUCCEEDED.
+            result: passed
+          - name: Localization keys
+            note: grep confirmed Queue_StepUninstall, Queue_Uninstalling and
+              Queue_UninstallFailed exist with non-empty values in Base and
+              zh-Hans Localizable.strings.
+            result: passed
+          - name: TDD RED evidence
+            note: The new QueuePhasePresentation visibility/freeze tests first failed to
+              compile with "Cannot find 'QueuePhasePresentation' in scope" (TEST
+              FAILED), then passed after the minimal implementation.
+            result: passed
+          - name: Task-level review (standard)
+            note: "Reviewed the final diff: header visibility is a dedicated predicate
+              independent of mixedBatch; the plan freezes at confirmation and
+              clears on cancel/complete/queue completion; execution state
+              derives from Action type and progress with the APT completion
+              callback as final authority; no CRITICAL/IMPORTANT findings."
+            result: passed
+        event: build-complete
+      - contentHash: a306f6f857fd55acaa9e743118806899d7e8b1d5b9bea2850ed679b764bfe39b
+        ref: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+      - checks:
+          - name: Full backend test target
+            note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+              -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+              -derivedDataPath /tmp/sileo-queue-dd
+              -disableAutomaticPackageResolution -only-testing:"Sileo Backend
+              Tests" -> Executed 53 tests, 0 failures, TEST SUCCEEDED (25
+              PackageConversionTests plus parser, installed-file, archive,
+              contents-tree and update-block suites).
+            result: passed
+          - name: Sileo app simulator build
+            note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+              'platform=iOS Simulator,OS=18.6,name=iPhone 16' -derivedDataPath
+              /tmp/sileo-queue-dd -disableAutomaticPackageResolution -> BUILD
+              SUCCEEDED on the final working tree.
+            result: passed
+          - name: OpenSpec artifact status
+            note: "comet classic openspec --agent-json -- status --change
+              queue-phase-header-all-operations --json ->
+              artifactRequirements.problems: [], required
+              proposal/specs/design/tasks all present."
+            result: passed
+          - name: Localization table lint
+            note: plutil -lint Sileo/Sileo/Base.lproj/Localizable.strings
+              Sileo/Sileo/zh-Hans.lproj/Localizable.strings -> both OK;
+              Queue_StepUninstall, Queue_Uninstalling, Queue_UninstallFailed,
+              Queue_UninstallCompleted, Queue_OperationsCompleted and
+              Queue_Processing present in both tables.
+            result: passed
+          - name: Whitespace / diff hygiene
+            note: git diff --check exited 0 on the final working tree.
+            result: passed
+          - name: Independent final integration review
+            note: "Separate read-only reviewer completed four rounds over the final diff
+              plus proposal/spec/design/tasks. Final verdict: mergeable; no
+              CRITICAL, no IMPORTANT. Earlier CRITICAL/IMPORTANT findings were
+              fixed and re-verified; remaining WARNING is the documented
+              mixed-failure attribution heuristic."
+            result: passed
+          - name: Manual jailbreak-device transaction walkthrough
+            note: APT install/uninstall transactions cannot run in the iOS simulator.
+              Ordinary install, uninstall, conversion and mixed batches were
+              verified through unit/view tests, code inspection and the project
+              build; a device pass is recommended before release and recorded in
+              verification.md.
+            result: not-run
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+      - choice: local
+        proposal:
+          input:
+            change: queue-phase-header-all-operations
+            changeDir: docs/openspec/changes/queue-phase-header-all-operations
+            workspaceBaseline:
+              ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+          outputs:
+            full.archive.prepare:
+              summary: "Archive queue-phase-header-all-operations: the queue phase header now
+                covers every confirmed batch with only occurring steps
+                (install/uninstall/conversion, mixed batches show both), 53
+                backend tests pass, simulator build succeeds. Archive the change
+                artifacts and publish the delta spec; then commit the five
+                source files plus test, localization, plan and verification
+                materials on main."
+              targetBranch: main
+      - summary: "Archive queue-phase-header-all-operations: the queue phase header now
+          covers every confirmed batch with only occurring steps
+          (install/uninstall/conversion, mixed batches show both), 53 backend
+          tests pass, simulator build succeeds. Archive the change artifacts and
+          publish the delta spec; then commit the five source files plus test,
+          localization, plan and verification materials on main."
+        targetBranch: main
+      - baseCommit: f36f675d7ef9d62f3c31d38e1dd19c589a6274dd
+        deliveryAction: local
+        deliveryPaths:
+          - Sileo Backend Tests/PackageConversionTests.swift
+          - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+          - Sileo/Sileo/Base.lproj/Localizable.strings
+          - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+          - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+        targetBranch: main
+        verifiedBranch: main
+      - archiveDirectory: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations
+      - sequence: 9
+        value:
+          boundBranch: main
+          buildMode: autonomous
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: tdd
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-phase-header-all-operations
+              changeDir: docs/openspec/changes/queue-phase-header-all-operations
+              workspaceBaseline:
+                ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+            outputs:
+              full.build.configure:
+                boundBranch: main
+                buildMode: autonomous
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: tdd
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-phase-header-all-operations
+              changeDir: docs/openspec/changes/queue-phase-header-all-operations
+              workspaceBaseline:
+                ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+                handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+                proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+                  (Prepare/Download/Convert/Install/Uninstall/Finish) instead of
+                  fixed allCases, preserving adaptive layout, accessibility and
+                  Reduce Motion. QueuePhasePlan composes only the steps present
+                  in the confirmed batch and is frozen at confirmation.
+                  QueueExecutionState derives active/completed install vs
+                  uninstall steps from Action types and progress, with the
+                  completion callback as final authority; mixed activity shows
+                  the most recently reported step. Header visibility is
+                  decoupled from mixedBatch: visible for conversion preparation
+                  rows or a confirmed in-progress/finished batch, hidden when
+                  the queue is empty or cleared. Add Queue_StepUninstall to Base
+                  and zh-Hans strings. Trade-offs: six columns rely on the
+                  existing vertical fallback at narrow widths; install and
+                  removal activity can interleave, so the header reports active
+                  operations rather than a strict global order; recompute the
+                  plan only while idle to avoid layout shifts. Risks: existing
+                  mixedBatch tests need updating; counter thresholds must never
+                  override the completion callback. No Spec Patch."
+                requirementsEvidence:
+                  ref: docs/openspec/changes/queue-phase-header-all-operations
+                sourceEvidence:
+                  ref: docs/openspec/changes/queue-phase-header-all-operations
+      - sequence: 7
+        value:
+          designDoc: docs/openspec/changes/queue-phase-header-all-operations/design.md
+      - sequence: 8
+        value:
+          contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+          ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/queue-phase-header-all-operations/proposal.md
+          handoffHash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+          proposal: "Dynamic header steps: QueuePhaseHeader renders an ordered steps array
+            (Prepare/Download/Convert/Install/Uninstall/Finish) instead of fixed
+            allCases, preserving adaptive layout, accessibility and Reduce
+            Motion. QueuePhasePlan composes only the steps present in the
+            confirmed batch and is frozen at confirmation. QueueExecutionState
+            derives active/completed install vs uninstall steps from Action
+            types and progress, with the completion callback as final authority;
+            mixed activity shows the most recently reported step. Header
+            visibility is decoupled from mixedBatch: visible for conversion
+            preparation rows or a confirmed in-progress/finished batch, hidden
+            when the queue is empty or cleared. Add Queue_StepUninstall to Base
+            and zh-Hans strings. Trade-offs: six columns rely on the existing
+            vertical fallback at narrow widths; install and removal activity can
+            interleave, so the header reports active operations rather than a
+            strict global order; recompute the plan only while idle to avoid
+            layout shifts. Risks: existing mixedBatch tests need updating;
+            counter thresholds must never override the completion callback. No
+            Spec Patch."
+          requirementsEvidence:
+            ref: docs/openspec/changes/queue-phase-header-all-operations
+          sourceEvidence:
+            ref: docs/openspec/changes/queue-phase-header-all-operations
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: queue-phase-header-all-operations
+              changeDir: docs/openspec/changes/queue-phase-header-all-operations
+              workspaceBaseline:
+                ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+                ref: docs/openspec/changes/queue-phase-header-all-operations
+      - sequence: 2
+        value:
+          contentHash: 20b915c450946f8ec44165d6a76f8ee28ec7e37463df4095965e8adcae358094
+          ref: docs/openspec/changes/queue-phase-header-all-operations
+      - sequence: 4
+        value:
+          contentHash: 5fdc4f7a3e108e59b7837ee67ce87988e44ae7d25ce1b1cf13f01ee20bd448fe
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: 6f898e27c03057e323486ecd552a420efe2c4b630b30fd9ed72ae21b40f6ad4f
+            ref: docs/openspec/changes/queue-phase-header-all-operations/design.md
+          plan: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+          planEvidence:
+            contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+            ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+      - sequence: 12
+        value:
+          contentHash: fd69876cf0c43cd548fda8ca812bf4076dce2f8195844e8a3eeb522b63895785
+          ref: docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md
+      - sequence: 13
+        value:
+          checks:
+            - name: Focused backend tests (Sileo Backend Tests/PackageConversionTests)
+              note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                -derivedDataPath /tmp/sileo-queue-dd
+                -disableAutomaticPackageResolution -only-testing:"Sileo Backend
+                Tests/PackageConversionTests" -> Executed 21 tests, 0 failures,
+                TEST SUCCEEDED.
+              result: passed
+            - name: Full backend test target
+              note: Same xcodebuild test command with -only-testing:"Sileo Backend Tests" ->
+                Executed 49 tests, 0 failures, TEST SUCCEEDED.
+              result: passed
+            - name: Sileo app simulator build
+              note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+                'platform=iOS Simulator,OS=18.6,name=iPhone 16' -derivedDataPath
+                /tmp/sileo-queue-dd -disableAutomaticPackageResolution -> BUILD
+                SUCCEEDED.
+              result: passed
+            - name: Localization keys
+              note: grep confirmed Queue_StepUninstall, Queue_Uninstalling and
+                Queue_UninstallFailed exist with non-empty values in Base and
+                zh-Hans Localizable.strings.
+              result: passed
+            - name: TDD RED evidence
+              note: The new QueuePhasePresentation visibility/freeze tests first failed to
+                compile with "Cannot find 'QueuePhasePresentation' in scope"
+                (TEST FAILED), then passed after the minimal implementation.
+              result: passed
+            - name: Task-level review (standard)
+              note: "Reviewed the final diff: header visibility is a dedicated predicate
+                independent of mixedBatch; the plan freezes at confirmation and
+                clears on cancel/complete/queue completion; execution state
+                derives from Action type and progress with the APT completion
+                callback as final authority; no CRITICAL/IMPORTANT findings."
+              result: passed
+          event: build-complete
+      - sequence: 15
+        value:
+          contentHash: a306f6f857fd55acaa9e743118806899d7e8b1d5b9bea2850ed679b764bfe39b
+          ref: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+      - sequence: 14
+        value:
+          checks:
+            - name: Full backend test target
+              note: xcodebuild test -project Sileo.xcodeproj -scheme "Sileo (Test Handler)"
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                -derivedDataPath /tmp/sileo-queue-dd
+                -disableAutomaticPackageResolution -only-testing:"Sileo Backend
+                Tests" -> Executed 53 tests, 0 failures, TEST SUCCEEDED (25
+                PackageConversionTests plus parser, installed-file, archive,
+                contents-tree and update-block suites).
+              result: passed
+            - name: Sileo app simulator build
+              note: xcodebuild build -project Sileo.xcodeproj -scheme "Sileo" -destination
+                'platform=iOS Simulator,OS=18.6,name=iPhone 16' -derivedDataPath
+                /tmp/sileo-queue-dd -disableAutomaticPackageResolution -> BUILD
+                SUCCEEDED on the final working tree.
+              result: passed
+            - name: OpenSpec artifact status
+              note: "comet classic openspec --agent-json -- status --change
+                queue-phase-header-all-operations --json ->
+                artifactRequirements.problems: [], required
+                proposal/specs/design/tasks all present."
+              result: passed
+            - name: Localization table lint
+              note: plutil -lint Sileo/Sileo/Base.lproj/Localizable.strings
+                Sileo/Sileo/zh-Hans.lproj/Localizable.strings -> both OK;
+                Queue_StepUninstall, Queue_Uninstalling, Queue_UninstallFailed,
+                Queue_UninstallCompleted, Queue_OperationsCompleted and
+                Queue_Processing present in both tables.
+              result: passed
+            - name: Whitespace / diff hygiene
+              note: git diff --check exited 0 on the final working tree.
+              result: passed
+            - name: Independent final integration review
+              note: "Separate read-only reviewer completed four rounds over the final diff
+                plus proposal/spec/design/tasks. Final verdict: mergeable; no
+                CRITICAL, no IMPORTANT. Earlier CRITICAL/IMPORTANT findings were
+                fixed and re-verified; remaining WARNING is the documented
+                mixed-failure attribution heuristic."
+              result: passed
+            - name: Manual jailbreak-device transaction walkthrough
+              note: APT install/uninstall transactions cannot run in the iOS simulator.
+                Ordinary install, uninstall, conversion and mixed batches were
+                verified through unit/view tests, code inspection and the
+                project build; a device pass is recommended before release and
+                recorded in verification.md.
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-10-queue-phase-header-all-operations-verify.md
+      - sequence: 17
+        value:
+          choice: local
+          proposal:
+            input:
+              change: queue-phase-header-all-operations
+              changeDir: docs/openspec/changes/queue-phase-header-all-operations
+              workspaceBaseline:
+                ref: ebc0bc5f-9e4b-497c-bfc9-9c1440643504
+            outputs:
+              full.archive.prepare:
+                summary: "Archive queue-phase-header-all-operations: the queue phase header now
+                  covers every confirmed batch with only occurring steps
+                  (install/uninstall/conversion, mixed batches show both), 53
+                  backend tests pass, simulator build succeeds. Archive the
+                  change artifacts and publish the delta spec; then commit the
+                  five source files plus test, localization, plan and
+                  verification materials on main."
+                targetBranch: main
+      - sequence: 16
+        value:
+          summary: "Archive queue-phase-header-all-operations: the queue phase header now
+            covers every confirmed batch with only occurring steps
+            (install/uninstall/conversion, mixed batches show both), 53 backend
+            tests pass, simulator build succeeds. Archive the change artifacts
+            and publish the delta spec; then commit the five source files plus
+            test, localization, plan and verification materials on main."
+          targetBranch: main
+      - sequence: 18
+        value:
+          baseCommit: f36f675d7ef9d62f3c31d38e1dd19c589a6274dd
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageConversionTests.swift
+            - Sileo/Backend/Download Manager/QueuePhaseHeader.swift
+            - Sileo/Sileo/Base.lproj/Localizable.strings
+            - Sileo/Sileo/zh-Hans.lproj/Localizable.strings
+            - Sileo/UI/DownloadsViewController/DownloadsTableViewController.swift
+          targetBranch: main
+          verifiedBranch: main
+      - sequence: 19
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 33
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 34
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 35
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 16
+        left: 38
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 41
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 36
+        height: 5
+      - key: full.archive.preflight
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: 44
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 39
+        right: 27
+        height: 2
+      - key: full.archive.prepare
+        value: 16
+        left: 45
+        right: 46
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 47
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 48
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 18
+        left: 50
+        right: 51
+        height: 2
+      - key: full.archive.prepare
+        value: 16
+        left: 52
+        right: 46
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 53
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 54
+        right: 36
+        height: 5
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 57
+        height: 2
+      - key: full.design.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 59
+        right: 60
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 62
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 61
+        right: 63
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 58
+        right: 64
+        height: 4
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 30
+        left: 66
+        right: 67
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 68
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 69
+        right: 64
+        height: 4
+      - key: full.build.execute
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 56
+        right: 71
+        height: 2
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: 67
+        height: 2
+      - key: full.build.plan
+        value: 29
+        left: 72
+        right: 73
+        height: 3
+      - key: full.design.document
+        value: 22
+        left: 74
+        right: 64
+        height: 4
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 32
+        left: null
+        right: 77
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: 76
+        right: 78
+        height: 3
+      - key: full.open.confirm
+        value: 26
+        left: 61
+        right: 79
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 74
+        right: 80
+        height: 5
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 35
+        left: 82
+        right: 83
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 84
+        right: 71
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 85
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 86
+        right: 80
+        height: 5
+      - key: full.archive.preflight
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: 88
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 83
+        right: 71
+        height: 2
+      - key: full.archive.prepare
+        value: 35
+        left: 89
+        right: 90
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 91
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 92
+        right: 80
+        height: 5
+      - key: full.archive.confirm
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 37
+        left: 94
+        right: 95
+        height: 2
+      - key: full.archive.prepare
+        value: 35
+        left: 96
+        right: 90
+        height: 3
+      - key: full.build.plan
+        value: 29
+        left: 97
+        right: 73
+        height: 4
+      - key: full.design.document
+        value: 22
+        left: 98
+        right: 80
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: 100
+        right: 101
+        height: 2
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: 103
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 100
+        right: 104
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: 106
+        right: 107
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: 108
+        right: 104
+        height: 3
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 110
+        right: 111
+        height: 2
+      - key: full.design.handoff
+        value: 24
+        left: 112
+        right: 107
+        height: 3
+      - key: full.open.confirm
+        value: 26
+        left: 113
+        right: 104
+        height: 4
+      - key: full.open.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 25
+        left: null
+        right: 115
+        height: 2
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 118
+        right: 119
+        height: 2
+      - key: full.open
+        value: 25
+        left: 117
+        right: 120
+        height: 3
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 123
+        right: 124
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 122
+        right: 125
+        height: 3
+      - key: full.open
+        value: 25
+        left: 126
+        right: 120
+        height: 4
+      - key: full.archive.prepare
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 19
+        left: 128
+        right: 129
+        height: 2
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: 131
+        height: 2
+      - key: full.build.execute
+        value: 31
+        left: 130
+        right: 132
+        height: 3
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 32
+        left: 134
+        right: 135
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 118
+        right: 136
+        height: 3
+      - key: full.open
+        value: 25
+        left: 125
+        right: 137
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 133
+        right: 138
+        height: 5
+      - key: full.open
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 22
+        left: 141
+        right: 142
+        height: 2
+      - key: full.open.confirm
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 27
+        left: 144
+        right: 145
+        height: 2
+      - key: full.open
+        value: 25
+        left: 143
+        right: 146
+        height: 3
+      - key: full.build.configure
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 20
+        left: 148
+        right: 149
+        height: 2
+      - key: full.design.document
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 23
+        left: 151
+        right: 152
+        height: 2
+      - key: full.design.confirm
+        value: 21
+        left: 150
+        right: 153
+        height: 3
+      - key: full.open
+        value: 25
+        left: 154
+        right: 146
+        height: 4
+      - key: full.build.execute
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 29
+        left: 156
+        right: 157
+        height: 2
+      - key: full.build.confirm
+        value: 20
+        left: 148
+        right: 158
+        height: 3
+      - key: full.verify.run
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 28
+        left: null
+        right: 160
+        height: 2
+      - key: full.open.evidence
+        value: 27
+        left: 144
+        right: 161
+        height: 3
+      - key: full.open
+        value: 25
+        left: 153
+        right: 162
+        height: 4
+      - key: full.design.confirm
+        value: 21
+        left: 159
+        right: 163
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 37
+      - 43
+      - 49
+      - 55
+      - 65
+      - 70
+      - 75
+      - 81
+      - 87
+      - 93
+      - 99
+      - 102
+      - 105
+      - 109
+      - 114
+      - 116
+      - 121
+      - 127
+      - 139
+      - 140
+      - 147
+      - 155
+      - 164
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:11
+          - results
+        map: 12
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:13
+          - results
+        map: 13
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:14
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:16
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:18
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:19
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:20
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:4
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:5
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:7
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - queue-phase-header-all-operations:9
+          - results
+        map: 22
+      - path:
+          - outputs
+        map: 18
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 23
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 24
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 25
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 26
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 27
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 28
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 29
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 30
+  storageHash: 011225b47d1b5ab83803e663da1a977275d4414d98e383c912c8c72fce765548
+direct_override: false
+handoff_context: docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/proposal.md
+handoff_hash: be22d4564fa9b3e806988c9637c6b5ce392141f53ef015936d1d0e0ce9a5ac4e
+classic_profile: null
+classic_migration: null
+check_epoch: 6

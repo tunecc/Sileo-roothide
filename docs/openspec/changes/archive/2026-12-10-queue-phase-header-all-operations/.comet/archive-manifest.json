@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "queue-phase-header-all-operations",
+    "actionId": "queue-phase-header-all-operations:19",
+    "attempt": 1,
+    "inputHash": "07a0ed6c9956c30742456cdf71c7af14eb7f37ff11a150e31c7f24c25ff2018f",
+    "claimToken": "portable-526fea6f98247ac8af5f489a0e5a879eeaa7958c403af7a6028643da092ba8ae"
+  },
+  "activeRef": "docs/openspec/changes/queue-phase-header-all-operations",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations",
+  "stateRef": "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/.comet/handoff/build-config.json",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/design.md",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/proposal.md",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/specs/queue-preparation/spec.md",
+    "docs/openspec/changes/archive/2026-12-10-queue-phase-header-all-operations/tasks.md",
+    "docs/openspec/specs/queue-preparation/spec.md",
+    "docs/superpowers/plans/2026-12-10-queue-phase-header-all-operations.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/queue-phase-header-all-operations/.comet/archive-requirements.json",
+    "docs/openspec/changes/queue-phase-header-all-operations/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/queue-phase-header-all-operations/.comet/handoff/build-config.json",
+    "docs/openspec/changes/queue-phase-header-all-operations/.openspec.yaml",
+    "docs/openspec/changes/queue-phase-header-all-operations/design.md",
+    "docs/openspec/changes/queue-phase-header-all-operations/proposal.md",
+    "docs/openspec/changes/queue-phase-header-all-operations/specs/queue-preparation/spec.md",
+    "docs/openspec/changes/queue-phase-header-all-operations/tasks.md"
+  ]
+}

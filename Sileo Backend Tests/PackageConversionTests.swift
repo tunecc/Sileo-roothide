@@ -233,6 +233,198 @@ extension PackageConversionTests {
     }
 
     @MainActor
+    func testQueuePhasePlanOnlyIncludesOccurringSteps() {
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                           needsDownload: true, hasConversion: false).steps,
+                       [.prepare, .download, .install, .finish])
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                           needsDownload: false, hasConversion: false).steps,
+                       [.prepare, .install, .finish])
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                           needsDownload: true, hasConversion: true).steps,
+                       [.prepare, .download, .convert, .install, .finish])
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: false, hasUninstall: true,
+                                           needsDownload: false, hasConversion: false).steps,
+                       [.prepare, .uninstall, .finish])
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: true, hasUninstall: true,
+                                           needsDownload: true, hasConversion: false).steps,
+                       [.prepare, .download, .install, .uninstall, .finish])
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: false, hasUninstall: false,
+                                           needsDownload: false, hasConversion: false).steps,
+                       [])
+    }
+
+    @MainActor
+    func testQueueExecutionStateTracksActiveAndCompletedSteps() {
+        let installing = QueueExecutionState.make(
+            activities: [.init(isRemoval: false, isComplete: false, lastActiveTick: 1)], isFinished: false)
+        XCTAssertEqual(installing.current, .install)
+        XCTAssertTrue(installing.completed.isEmpty)
+
+        let installDone = QueueExecutionState.make(
+            activities: [.init(isRemoval: false, isComplete: true, lastActiveTick: 1)], isFinished: false)
+        XCTAssertEqual(installDone.current, .finish)
+        XCTAssertEqual(installDone.completed, [.install])
+
+        let removing = QueueExecutionState.make(
+            activities: [.init(isRemoval: true, isComplete: false, lastActiveTick: 1)], isFinished: false)
+        XCTAssertEqual(removing.current, .uninstall)
+        XCTAssertTrue(removing.completed.isEmpty)
+    }
+
+    @MainActor
+    func testQueueExecutionStateUsesMostRecentMixedActivity() {
+        let removalLast = QueueExecutionState.make(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 1),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 2)
+        ], isFinished: false)
+        XCTAssertEqual(removalLast.current, .uninstall)
+
+        let installLast = QueueExecutionState.make(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 3),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 2)
+        ], isFinished: false)
+        XCTAssertEqual(installLast.current, .install)
+    }
+
+    @MainActor
+    func testQueueExecutionStateMarksBothCompleteWhenFinished() {
+        let finished = QueueExecutionState.make(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 1),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 2)
+        ], isFinished: true)
+        XCTAssertEqual(finished.current, .finish)
+        XCTAssertEqual(finished.completed, [.install, .uninstall])
+    }
+
+    @MainActor
+    func testQueueHeaderRendersOnlyProvidedSteps() {
+        let header = QueuePhaseHeader()
+        header.display(title: "Removing", current: .uninstall, completed: [.prepare], failed: false,
+                       count: "", width: 320, steps: [.prepare, .uninstall, .finish])
+        let names = Set([QueuePhaseHeader.Step.prepare.name,
+                         QueuePhaseHeader.Step.uninstall.name,
+                         QueuePhaseHeader.Step.finish.name])
+        let captions = queueHeaderCaptions(header).filter { names.contains($0) }
+        XCTAssertEqual(captions, [QueuePhaseHeader.Step.prepare.name,
+                                  QueuePhaseHeader.Step.uninstall.name,
+                                  QueuePhaseHeader.Step.finish.name])
+        XCTAssertFalse(queueHeaderCaptions(header).contains(QueuePhaseHeader.Step.convert.name))
+    }
+
+    @MainActor
+    func testQueueHeaderFitsSixStepsAtNarrowWidth() {
+        let header = QueuePhaseHeader()
+        header.display(title: "Working", current: .convert, completed: [.prepare], failed: false,
+                       count: "1 / 2", width: 320)
+        XCTAssertEqual(header.bounds.width, 320)
+        XCTAssertGreaterThan(header.bounds.height, 44)
+        XCTAssertEqual(queueHeaderCaptions(header).filter { QueuePhaseHeader.Step.allCases.map(\.name).contains($0) },
+                       QueuePhaseHeader.Step.allCases.map(\.name))
+    }
+
+    @MainActor
+    func testQueueHeaderUsesVerticalLayoutForAccessibilitySizes() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("traitOverrides requires iOS 17") }
+        let header = QueuePhaseHeader()
+        header.traitOverrides.preferredContentSizeCategory = .accessibilityExtraLarge
+        header.display(title: "Working", current: .convert, completed: [.prepare], failed: false,
+                       count: "1 / 2", width: 390)
+        XCTAssertGreaterThan(header.bounds.height, 200)
+        for step in QueuePhaseHeader.Step.allCases {
+            XCTAssertTrue(header.accessibilityValue?.contains(step.name) == true)
+        }
+    }
+
+    @MainActor
+    func testQueueUninstallStepNameIsLocalized() {
+        let name = QueuePhaseHeader.Step.uninstall.name
+        XCTAssertFalse(name.isEmpty)
+        XCTAssertNotEqual(name, "Queue_StepUninstall")
+    }
+
+    @MainActor
+    func testQueuePhasePlanIncludesDownloadForConversionSource() {
+        XCTAssertEqual(QueuePhasePlan.make(hasInstall: false, hasUninstall: false,
+                                           needsDownload: false, hasConversion: true).steps,
+                       [.prepare, .download, .convert, .install, .finish])
+    }
+
+    @MainActor
+    func testQueueExecutionStateFindsMostRecentFailureStep() {
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: []), nil)
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 4),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 5)
+        ]), .uninstall)
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 6),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 3)
+        ]), .install)
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 1),
+            .init(isRemoval: true, isComplete: true, lastActiveTick: 5)
+        ]), nil)
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: [
+            .init(isRemoval: false, isComplete: true, lastActiveTick: 2),
+            .init(isRemoval: true, isComplete: true, lastActiveTick: 1)
+        ]), nil)
+        XCTAssertEqual(QueueExecutionState.failedStep(activities: [
+            .init(isRemoval: false, isComplete: false, lastActiveTick: 0),
+            .init(isRemoval: true, isComplete: false, lastActiveTick: 0)
+        ]), .uninstall)
+    }
+
+    @MainActor
+    func testQueueFailureCompletionExcludesFailedStep() {
+        let steps: [QueuePhaseHeader.Step] = [.prepare, .download, .install, .uninstall, .finish]
+        XCTAssertEqual(QueueExecutionState.completedBeforeFailure(
+            preparation: [.prepare, .download], executed: [.install, .uninstall],
+            failed: .install, steps: steps), [.prepare, .download, .uninstall])
+        XCTAssertEqual(QueueExecutionState.completedBeforeFailure(
+            preparation: [.prepare, .uninstall], executed: [],
+            failed: .uninstall, steps: [.prepare, .uninstall, .finish]), [.prepare])
+        XCTAssertEqual(QueueExecutionState.completedBeforeFailure(
+            preparation: [.prepare], executed: [.install],
+            failed: .install, steps: [.prepare, .install, .finish]), [.prepare])
+    }
+
+    @MainActor
+    func testQueueHeaderVisibilityRequiresPreparationOrConfirmedBatch() {
+        let install = QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                          needsDownload: true, hasConversion: false)
+        XCTAssertFalse(QueuePhasePresentation.shouldShow(hasPreparationRows: false,
+                                                         isBatchConfirmed: false, plan: install))
+        XCTAssertTrue(QueuePhasePresentation.shouldShow(hasPreparationRows: false,
+                                                        isBatchConfirmed: true, plan: install))
+        XCTAssertFalse(QueuePhasePresentation.shouldShow(hasPreparationRows: false,
+                                                         isBatchConfirmed: true, plan: QueuePhasePlan(steps: [])))
+        XCTAssertTrue(QueuePhasePresentation.shouldShow(hasPreparationRows: true,
+                                                        isBatchConfirmed: false, plan: install))
+    }
+
+    @MainActor
+    func testQueuePhasePresentationFreezesConfirmedPlan() {
+        let frozen = QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                         needsDownload: true, hasConversion: false)
+        let current = QueuePhasePlan.make(hasInstall: true, hasUninstall: false,
+                                          needsDownload: false, hasConversion: false)
+        XCTAssertEqual(QueuePhasePresentation.plan(frozen: frozen, current: current), frozen)
+        XCTAssertEqual(QueuePhasePresentation.plan(frozen: nil, current: current), current)
+    }
+
+    @MainActor
+    private func queueHeaderCaptions(_ header: QueuePhaseHeader) -> [String] {
+        func descendants(_ view: UIView) -> [UIView] {
+            view.subviews + view.subviews.flatMap(descendants)
+        }
+        return descendants(header).compactMap { view -> String? in
+            guard let label = view as? UILabel, !label.isHidden else { return nil }
+            return label.text
+        }
+    }
+
+    @MainActor
     func testQueueHeaderUsesReadableStatusAndAdaptsToWidth() {
         let header = QueuePhaseHeader()
         header.display(title: "Converting", current: .convert, completed: [.prepare], failed: false, count: "2 / 3", width: 320)
