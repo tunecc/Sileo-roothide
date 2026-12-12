@@ -361,6 +361,111 @@ extension PackageArchiveExportTests {
     }
 
     @MainActor
+    func testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController() throws {
+        let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
+        let serverQueue = DispatchQueue(label: "archive-search.fixture")
+        let params = NWParameters.tcp
+        params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        let server = try NWListener(using: params)
+        defer { server.cancel() }
+        let listening = expectation(description: "HTTP fixture listening")
+        server.stateUpdateHandler = { if case .ready = $0 { listening.fulfill() } }
+        let bytes = Data("search list archive".utf8)
+        server.newConnectionHandler = { connection in
+            connection.start(queue: serverQueue)
+            connection.receive(minimumIncompleteLength: 1, maximumLength: 8192) { _, _, _, _ in
+                // Keep the progress alert on screen long enough to observe it.
+                serverQueue.asyncAfter(deadline: .now() + 0.8) {
+                    let header = Data("HTTP/1.1 200 OK\r\nContent-Length: \(bytes.count)\r\nConnection: close\r\n\r\n".utf8)
+                    connection.send(content: header + bytes, completion: .contentProcessed { _ in connection.cancel() })
+                }
+            }
+        }
+        server.start(queue: serverQueue)
+        wait(for: [listening], timeout: 5)
+        let port = try XCTUnwrap(server.port)
+        let package = Package(package: "fixture.search.export", version: "2.0")
+        package.sourceFile = repo.rawEntry
+        package.filename = "http://127.0.0.1:\(port.rawValue)/fixture.deb"
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try bytes.write(to: source)
+        defer { try? FileManager.default.removeItem(at: source) }
+        package.rawControl["sha256"] = try XCTUnwrap(source.hash(ofType: .sha256))
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let previous = scene.windows.first { $0.isKeyWindow }
+        defer { window.isHidden = true; previous?.makeKey() }
+        let list = UIViewController()
+        let search = UISearchController(searchResultsController: nil)
+        window.rootViewController = list
+        window.makeKeyAndVisible()
+        let opened = expectation(description: "Search controller presented")
+        list.present(search, animated: false) { opened.fulfill() }
+        wait(for: [opened], timeout: 3)
+        XCTAssertTrue(list.presentedViewController === search, "The search page keeps a presented controller")
+
+        func topmost(_ controller: UIViewController) -> UIViewController? {
+            var current: UIViewController? = controller
+            while let next = current?.presentedViewController { current = next }
+            return current
+        }
+        func dismissAll(from root: UIViewController) {
+            var remaining = 4
+            while let presented = root.presentedViewController, remaining > 0 {
+                remaining -= 1
+                let closed = expectation(description: "Dismiss \(type(of: presented))")
+                presented.dismiss(animated: false) { closed.fulfill() }
+                wait(for: [closed], timeout: 3)
+            }
+        }
+
+        let old = Package(package: package.package, version: "1.0")
+        old.sourceFile = repo.rawEntry
+        old.filename = package.filename
+        old.rawControl["sha256"] = package.rawControl["sha256"]
+        let versions = PackageVersionList(displayed: package, candidates: [old, package])
+        XCTAssertNil(versions.singleVersion, "Two versions must use the picker")
+        let download = PackageArchiveDownload()
+        var picked: Package?
+        let selected = expectation(description: "Pick the 2.0 version")
+        let picker = PackageVersionPicker(title: String(localizationKey: "Choose Download Version"),
+                                          displayed: package, choices: versions) { choice in
+            picked = choice
+            selected.fulfill()
+            download.start(package: choice, from: list) { nil }
+        }
+        let openedPicker = expectation(description: "Version picker presented")
+        // The search page presents its modals above the active search controller.
+        search.present(picker.sheet(), animated: false) { openedPicker.fulfill() }
+        wait(for: [openedPicker], timeout: 3)
+        XCTAssertTrue(topmost(list) is UINavigationController, "The picker must be on top of the search controller")
+        picker.tableView(picker.tableView, didSelectRowAt: IndexPath(row: 0, section: 0))
+        wait(for: [selected], timeout: 5)
+        XCTAssertTrue(picked === package)
+
+        let progress = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            (topmost(list) as? UIAlertController)?.title == String(localizationKey: "Download Package")
+        }, object: nil)
+        wait(for: [progress], timeout: 5)
+        let shared = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            topmost(list) is UIActivityViewController
+        }, object: nil)
+        wait(for: [shared], timeout: 12)
+        dismissAll(from: list)
+
+        // Lists without a search controller (installed and updates) keep the
+        // direct presenter path.
+        XCTAssertNil(list.presentedViewController)
+        let direct = PackageArchiveDownload()
+        direct.start(package: package, from: list) { nil }
+        let directShared = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            list.presentedViewController is UIActivityViewController
+        }, object: nil)
+        wait(for: [directShared], timeout: 12)
+        dismissAll(from: list)
+    }
+
+    @MainActor
     func testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure() throws {
         let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
         let serverQueue = DispatchQueue(label: "archive-export.fixture")

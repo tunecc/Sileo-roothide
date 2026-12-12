@@ -1,0 +1,2622 @@
+# comet-execution: managed-run
+change_id: 589d5d07-6aa6-406c-80e3-f98ef89fe556
+workflow: hotfix
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: 99af2dd185f66ae96e5db885763fa44f3f95446a
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+branch_status: pending
+created_at: 2026-12-12
+verified_at: 2026-12-12
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 10943943edad6459144d386affe79629f7563f14ec25e7695ec2ccd6a2ed9fd4
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: fix-list-download-version-selection
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: 08a2affb92f1f2d1685385dc587c1b1a11ed2f1b5f83679f39364f46a90266ad
+    input:
+      change: fix-list-download-version-selection
+      changeDir: docs/openspec/changes/fix-list-download-version-selection
+      workspaceBaseline:
+        ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 99af2dd185f66ae96e5db885763fa44f3f95446a
+      boundBranch: main
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-12
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+      verifiedAt: 2026-12-12
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-e8fec10e25f4b4bec73cabfc350ad8fe4e9077b67ee03292e8af0a2925746138
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:1
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs: {}
+        inputHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+        outcome:
+          actionId: fix-list-download-version-selection:1
+          attempt: 1
+          claimToken: portable-e8fec10e25f4b4bec73cabfc350ad8fe4e9077b67ee03292e8af0a2925746138
+          inputHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+          outcomeId: 645febad-7317-4d07-b334-3fdda96e3de1
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d003a2d028ef7341252eba27dcd6c5b40779d3e1d5b877cf09dd196044b32cb1
+            outcomeId: 645febad-7317-4d07-b334-3fdda96e3de1
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/fix-list-download-version-selection:3/1
+          token: portable-5a3ab354bb5b6ecf87a2b552a9be144e0589810339d1438033e24c1d889e57d6
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:3
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+        inputHash: eff84e5c010d265ba35fcc344bd844d20b7aefd9c8cb7d5541d1505ba6d45f16
+        outcome:
+          actionId: fix-list-download-version-selection:3
+          attempt: 1
+          claimToken: portable-5a3ab354bb5b6ecf87a2b552a9be144e0589810339d1438033e24c1d889e57d6
+          inputHash: eff84e5c010d265ba35fcc344bd844d20b7aefd9c8cb7d5541d1505ba6d45f16
+          outcomeId: 1affe680-f48e-403a-94ad-7dec26c124dd
+          output:
+            checks:
+              - name: "Pre-fix reproduction: list download dropped when the search controller is
+                  presented"
+                note: Temporary diagnostics in the simulator build logged
+                  `presented=Optional(<UISearchController>)` from
+                  PackageArchiveDownload.start, which returned silently; the
+                  XCUITest selecting version 2.0 showed neither the progress
+                  alert nor the share sheet.
+                result: passed
+              - name: Regression test fails on the pre-fix implementation and passes with the
+                  fix (iPhone 16 / iOS 18.6)
+                note: With the HEAD implementation restored,
+                  testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                  failed both waits (5s progress, 12s share sheet). With the fix
+                  it passed in 3.5-6.1s, covering the
+                  presented-search-controller host and the plain list presenter.
+                result: passed
+              - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath <patched-DerivedData>
+                  -disableAutomaticPackageResolution -only-testing:'Sileo
+                  Backend Tests': Executed 60 tests, 0 failures."
+                result: passed
+              - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                  failures."
+                result: passed
+              - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                  18.6)
+                note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                  apt fixture: Search -> long-press Fixture Tweak -> Download
+                  Package -> 2.0 -> ActivityListView share sheet containing
+                  com.example.fixture_2.0_iphoneos-arm.deb. Passed after the fix
+                  (previously no alert or share sheet)."
+                result: passed
+              - name: Installed/updates list path without a presented controller
+                note: Second half of the regression test dismisses the search controller and
+                  starts from the plain list presenter, then observes the share
+                  sheet, covering the same PackageListViewController path used
+                  by the installed and updates lists. The simulator cannot
+                  install the synthetic fixture .deb, so the installed tab was
+                  not exercised end-to-end.
+                result: passed
+              - name: Detail page share flow unchanged
+                note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                  passed in both full-suite runs, including its iPad popover
+                  anchor assertion. Authorization, verification, cancellation
+                  and temp-file tests also passed.
+                result: passed
+              - name: Sileo Debug simulator build
+                note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  build: BUILD SUCCEEDED."
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e5278a2e0efa66ed5e81bac2c791ef28d95f95595dc0bd92991bad44cc096f66
+            outcomeId: 1affe680-f48e-403a-94ad-7dec26c124dd
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-a137c63e38fa4ecdfeb1f950760115d6f00c63f8ba2c2fc07daf66f44b7f77d8
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:4
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+        inputHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+        outcome:
+          actionId: fix-list-download-version-selection:4
+          attempt: 1
+          claimToken: portable-a137c63e38fa4ecdfeb1f950760115d6f00c63f8ba2c2fc07daf66f44b7f77d8
+          inputHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+          outcomeId: 321d6152-ed07-4c66-a1ed-f8b811a98764
+          output:
+            checks:
+              - name: Pre-fix failure evidence
+                note: Restoring the HEAD implementation made
+                  testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                  fail at both waits (5s progress alert, 12s share sheet) after
+                  choosing version 2.0 in PackageVersionPicker. Diagnostics
+                  before the fix showed presenter.presentedViewController was
+                  the active UISearchController.
+                result: passed
+              - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                  presents a two-version PackageVersionPicker above the search
+                  controller, selects 2.0, observes the progress alert and share
+                  sheet, then dismisses the search controller and checks the
+                  plain-list presenter path. Passed in 3.5-6.9s.
+                result: passed
+              - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  -derivedDataPath <patched-DerivedData>
+                  -disableAutomaticPackageResolution -only-testing:'Sileo
+                  Backend Tests': Executed 60 tests, 0 failures on the final
+                  working tree."
+                result: passed
+              - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                  failures on the final working tree."
+                result: passed
+              - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                  18.6)
+                note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                  apt fixture: Search -> long-press Fixture Tweak -> Download
+                  Package -> 2.0 -> ActivityListView share sheet containing
+                  com.example.fixture_2.0_iphoneos-arm.deb. Passed on the final
+                  product code; the pre-fix build showed no alert and no share
+                  sheet."
+                result: passed
+              - name: Installed/updates list presenter path
+                note: The regression test dismisses the search controller and starts the export
+                  from the plain list presenter, then observes the share sheet.
+                  The installed and updates lists share this
+                  PackageListViewController path. The simulator cannot install
+                  the synthetic fixture .deb, so the installed tab itself was
+                  not exercised.
+                result: passed
+              - name: Detail page flow unchanged
+                note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                  both full-suite runs, including the 404 failure alert, retry,
+                  activity share presentation and iPad popover anchor assertion.
+                  Authorization, verification, cancellation and temp-file tests
+                  also passed.
+                result: passed
+              - name: Sileo Debug simulator build
+                note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                  -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                  build: BUILD SUCCEEDED."
+                result: passed
+              - name: OpenSpec strict validation
+                note: "comet classic openspec -- validate fix-list-download-version-selection
+                  --strict --json: 1 item passed, 0 failed."
+                result: passed
+              - name: Diff hygiene
+                note: git diff --check exited 0.
+                result: passed
+              - name: Final integration review
+                note: review_mode is off for this hotfix, so no independent reviewer was
+                  engaged. The implementer self-review found no CRITICAL or
+                  IMPORTANT issue; the reviewed points are listed in the
+                  verification report.
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 91d0af494650946c44a7aeab7a58714fb472f1887b20476a7078352a98c90e79
+            outcomeId: 321d6152-ed07-4c66-a1ed-f8b811a98764
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-2f482662a9264eb35cf893dbe4c59d46edb0226121534192b6e07f909943f764
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:6
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.verify.report.evidence:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        inputHash: e5ee161ad2c4883a7bb70e010711ea7f6621b0a2b54368887d76d3c772a2ad0e
+        outcome:
+          actionId: fix-list-download-version-selection:6
+          attempt: 1
+          claimToken: portable-2f482662a9264eb35cf893dbe4c59d46edb0226121534192b6e07f909943f764
+          inputHash: e5ee161ad2c4883a7bb70e010711ea7f6621b0a2b54368887d76d3c772a2ad0e
+          outcomeId: ba61fe73-6680-4185-896c-9586da47d1a4
+          output:
+            summary: "Fix list long-press archive downloads: resolve the deepest live
+              presentation host so the search page's UISearchController no
+              longer silently blocks the progress alert, share sheet, and
+              failure alert; add a picker-driven regression test. Archive the
+              change into the package-archive-sharing spec and commit the
+              implementation, tests, OpenSpec artifacts, and verification
+              report."
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: bf05d095f99c77c02be4bc2feeb5f3a0de811fa97ecab1b69b6e8f9b8c493f03
+            outcomeId: ba61fe73-6680-4185-896c-9586da47d1a4
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-1f3d7f672eecdc67bbe66876925ead99b961d6c5461768ffe3a7a3b562646b79
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:8
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+            hotfix.archive.prepare:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.verify.report.evidence:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        inputHash: d90748cdb4dbcd08c02b665b2ced3d8f1725f95170a31d9d0198db34339c47f1
+        outcome:
+          actionId: fix-list-download-version-selection:8
+          attempt: 1
+          claimToken: portable-1f3d7f672eecdc67bbe66876925ead99b961d6c5461768ffe3a7a3b562646b79
+          inputHash: d90748cdb4dbcd08c02b665b2ced3d8f1725f95170a31d9d0198db34339c47f1
+          outcomeId: 3da5f9b7-350e-4fb3-9a58-d29411bd5982
+          output:
+            baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageArchiveExportTests.swift
+              - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 98ca4d0d6bdebe6a091131008a69634df89413c9a1e114a283989f843805b410
+            outcomeId: 3da5f9b7-350e-4fb3-9a58-d29411bd5982
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-259febbc60d354cfa70b0e5fdf9b41afb9d232f8598eb8e2341b808a89d880b0
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-list-download-version-selection:9
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+            hotfix.archive.preflight:
+              baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageArchiveExportTests.swift
+                - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              targetBranch: main
+              verifiedBranch: main
+            hotfix.archive.prepare:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.verify.report.evidence:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        inputHash: 283e952bfe771e48128beaf1581727848d0239b94daad0fb42845816f9e83a33
+        outcome:
+          actionId: fix-list-download-version-selection:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-259febbc60d354cfa70b0e5fdf9b41afb9d232f8598eb8e2341b808a89d880b0
+          inputHash: 283e952bfe771e48128beaf1581727848d0239b94daad0fb42845816f9e83a33
+          outcomeId: fa624242-91f3-4419-a032-2a34a26c72bb
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8460263d24d033361268f87212ab8b8287374460b2b932bcc10d540548bfc227
+            outcomeId: fa624242-91f3-4419-a032-2a34a26c72bb
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: fix-list-download-version-selection:10
+        input:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+            hotfix.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection
+            hotfix.archive.preflight:
+              baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageArchiveExportTests.swift
+                - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              targetBranch: main
+              verifiedBranch: main
+            hotfix.archive.prepare:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.open.evidence:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+            hotfix.verify.report.evidence:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        inputHash: 385ae0c45a657f500da08a6572bc6c4503ec569e1dc1cf04504ac457f1641d3e
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-list-download-version-selection
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      fix-list-download-version-selection:1:
+        results: {}
+        sequence: 1
+      fix-list-download-version-selection:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageArchiveExportTests.swift
+                - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              targetBranch: main
+              verifiedBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        sequence: 10
+      fix-list-download-version-selection:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+        sequence: 3
+      fix-list-download-version-selection:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+        sequence: 4
+      fix-list-download-version-selection:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        sequence: 6
+      fix-list-download-version-selection:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        sequence: 8
+      fix-list-download-version-selection:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-list-download-version-selection
+                  changeDir: docs/openspec/changes/fix-list-download-version-selection
+                  workspaceBaseline:
+                    ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "Fix list long-press archive downloads: resolve the deepest live
+                      presentation host so the search page's UISearchController
+                      no longer silently blocks the progress alert, share sheet,
+                      and failure alert; add a picker-driven regression test.
+                      Archive the change into the package-archive-sharing spec
+                      and commit the implementation, tests, OpenSpec artifacts,
+                      and verification report."
+                    targetBranch: main
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageArchiveExportTests.swift
+                - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+              targetBranch: main
+              verifiedBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        sequence: 9
+    waits:
+      - id: fix-list-download-version-selection:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: fix-list-download-version-selection
+            changeDir: docs/openspec/changes/fix-list-download-version-selection
+            workspaceBaseline:
+              ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+          outputs:
+            hotfix.archive.prepare:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+        proposalHash: 8e6903deeb30d0f68da0b5a351eb75871556f336245f9e202fcc4619e2d2e700
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Fix list long-press archive downloads: resolve the deepest live
+                presentation host so the search page's UISearchController no
+                longer silently blocks the progress alert, share sheet, and
+                failure alert; add a picker-driven regression test. Archive the
+                change into the package-archive-sharing spec and commit the
+                implementation, tests, OpenSpec artifacts, and verification
+                report."
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+              ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        decision:
+          id: classic-archive-8e6903deeb30d0f68da0b5a351eb75871556f336245f9e202fcc4619e2d2e700-local
+          choice: local
+          proposalHash: 8e6903deeb30d0f68da0b5a351eb75871556f336245f9e202fcc4619e2d2e700
+    evidenceWaits:
+      - id: fix-list-download-version-selection:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+        receipt:
+          ref: docs/openspec/changes/fix-list-download-version-selection
+          contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+          submissionId: 0c16e6fa-8119-4ee9-b060-42d35a8669c3
+      - id: fix-list-download-version-selection:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: "Pre-fix reproduction: list download dropped when the search controller is
+                    presented"
+                  note: Temporary diagnostics in the simulator build logged
+                    `presented=Optional(<UISearchController>)` from
+                    PackageArchiveDownload.start, which returned silently; the
+                    XCUITest selecting version 2.0 showed neither the progress
+                    alert nor the share sheet.
+                  result: passed
+                - name: Regression test fails on the pre-fix implementation and passes with the
+                    fix (iPhone 16 / iOS 18.6)
+                  note: With the HEAD implementation restored,
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    failed both waits (5s progress, 12s share sheet). With the
+                    fix it passed in 3.5-6.1s, covering the
+                    presented-search-controller host and the plain list
+                    presenter.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed after the
+                    fix (previously no alert or share sheet)."
+                  result: passed
+                - name: Installed/updates list path without a presented controller
+                  note: Second half of the regression test dismisses the search controller and
+                    starts from the plain list presenter, then observes the
+                    share sheet, covering the same PackageListViewController
+                    path used by the installed and updates lists. The simulator
+                    cannot install the synthetic fixture .deb, so the installed
+                    tab was not exercised end-to-end.
+                  result: passed
+                - name: Detail page share flow unchanged
+                  note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                    passed in both full-suite runs, including its iPad popover
+                    anchor assertion. Authorization, verification, cancellation
+                    and temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+              ref: docs/openspec/changes/fix-list-download-version-selection
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: Pre-fix failure evidence
+                  note: Restoring the HEAD implementation made
+                    testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    fail at both waits (5s progress alert, 12s share sheet)
+                    after choosing version 2.0 in PackageVersionPicker.
+                    Diagnostics before the fix showed
+                    presenter.presentedViewController was the active
+                    UISearchController.
+                  result: passed
+                - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+                  note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                    presents a two-version PackageVersionPicker above the search
+                    controller, selects 2.0, observes the progress alert and
+                    share sheet, then dismisses the search controller and checks
+                    the plain-list presenter path. Passed in 3.5-6.9s.
+                  result: passed
+                - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+                  note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    -derivedDataPath <patched-DerivedData>
+                    -disableAutomaticPackageResolution -only-testing:'Sileo
+                    Backend Tests': Executed 60 tests, 0 failures on the final
+                    working tree."
+                  result: passed
+                - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+                  note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                    failures on the final working tree."
+                  result: passed
+                - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                    18.6)
+                  note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                    apt fixture: Search -> long-press Fixture Tweak -> Download
+                    Package -> 2.0 -> ActivityListView share sheet containing
+                    com.example.fixture_2.0_iphoneos-arm.deb. Passed on the
+                    final product code; the pre-fix build showed no alert and no
+                    share sheet."
+                  result: passed
+                - name: Installed/updates list presenter path
+                  note: The regression test dismisses the search controller and starts the export
+                    from the plain list presenter, then observes the share
+                    sheet. The installed and updates lists share this
+                    PackageListViewController path. The simulator cannot install
+                    the synthetic fixture .deb, so the installed tab itself was
+                    not exercised.
+                  result: passed
+                - name: Detail page flow unchanged
+                  note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                    both full-suite runs, including the 404 failure alert,
+                    retry, activity share presentation and iPad popover anchor
+                    assertion. Authorization, verification, cancellation and
+                    temp-file tests also passed.
+                  result: passed
+                - name: Sileo Debug simulator build
+                  note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                    -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                    build: BUILD SUCCEEDED."
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: "comet classic openspec -- validate fix-list-download-version-selection
+                    --strict --json: 1 item passed, 0 failed."
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: Final integration review
+                  note: review_mode is off for this hotfix, so no independent reviewer was
+                    engaged. The implementer self-review found no CRITICAL or
+                    IMPORTANT issue; the reviewed points are listed in the
+                    verification report.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+        receipt:
+          ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+          contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+          submissionId: 3366f8a5-58d6-4768-af48-4a6b7d9aa618
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: fix-list-download-version-selection
+              changeDir: docs/openspec/changes/fix-list-download-version-selection
+              workspaceBaseline:
+                ref: f606bdc1-f271-49b2-adbd-e1f0c388c3bd
+            outputs:
+              hotfix.archive.prepare:
+                summary: "Fix list long-press archive downloads: resolve the deepest live
+                  presentation host so the search page's UISearchController no
+                  longer silently blocks the progress alert, share sheet, and
+                  failure alert; add a picker-driven regression test. Archive
+                  the change into the package-archive-sharing spec and commit
+                  the implementation, tests, OpenSpec artifacts, and
+                  verification report."
+                targetBranch: main
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 99af2dd185f66ae96e5db885763fa44f3f95446a
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageArchiveExportTests.swift
+            - Sileo/UI/PackageViewController/PackageButton/PackageQueueButton.swift
+          targetBranch: main
+          verifiedBranch: main
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          summary: "Fix list long-press archive downloads: resolve the deepest live
+            presentation host so the search page's UISearchController no longer
+            silently blocks the progress alert, share sheet, and failure alert;
+            add a picker-driven regression test. Archive the change into the
+            package-archive-sharing spec and commit the implementation, tests,
+            OpenSpec artifacts, and verification report."
+          targetBranch: main
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: "Pre-fix reproduction: list download dropped when the search controller is
+                presented"
+              note: Temporary diagnostics in the simulator build logged
+                `presented=Optional(<UISearchController>)` from
+                PackageArchiveDownload.start, which returned silently; the
+                XCUITest selecting version 2.0 showed neither the progress alert
+                nor the share sheet.
+              result: passed
+            - name: Regression test fails on the pre-fix implementation and passes with the
+                fix (iPhone 16 / iOS 18.6)
+              note: With the HEAD implementation restored,
+                testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                failed both waits (5s progress, 12s share sheet). With the fix
+                it passed in 3.5-6.1s, covering the presented-search-controller
+                host and the plain list presenter.
+              result: passed
+            - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+              note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                -derivedDataPath <patched-DerivedData>
+                -disableAutomaticPackageResolution -only-testing:'Sileo Backend
+                Tests': Executed 60 tests, 0 failures."
+              result: passed
+            - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+              note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                failures."
+              result: passed
+            - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                18.6)
+              note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                apt fixture: Search -> long-press Fixture Tweak -> Download
+                Package -> 2.0 -> ActivityListView share sheet containing
+                com.example.fixture_2.0_iphoneos-arm.deb. Passed after the fix
+                (previously no alert or share sheet)."
+              result: passed
+            - name: Installed/updates list path without a presented controller
+              note: Second half of the regression test dismisses the search controller and
+                starts from the plain list presenter, then observes the share
+                sheet, covering the same PackageListViewController path used by
+                the installed and updates lists. The simulator cannot install
+                the synthetic fixture .deb, so the installed tab was not
+                exercised end-to-end.
+              result: passed
+            - name: Detail page share flow unchanged
+              note: Existing testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure
+                passed in both full-suite runs, including its iPad popover
+                anchor assertion. Authorization, verification, cancellation and
+                temp-file tests also passed.
+              result: passed
+            - name: Sileo Debug simulator build
+              note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                build: BUILD SUCCEEDED."
+              result: passed
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/fix-list-download-version-selection
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: c30ef4314701a2e88c326946f4668495ca9c4f1087db055366ef88071a207571
+          ref: docs/openspec/changes/fix-list-download-version-selection
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: b631a49c53dc3e1b6611081beda36394b938b5b627860b7b7efd8c33c6ba3ee6
+          ref: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: Pre-fix failure evidence
+              note: Restoring the HEAD implementation made
+                testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                fail at both waits (5s progress alert, 12s share sheet) after
+                choosing version 2.0 in PackageVersionPicker. Diagnostics before
+                the fix showed presenter.presentedViewController was the active
+                UISearchController.
+              result: passed
+            - name: Regression test with the fix (iPhone 16 / iOS 18.6)
+              note: testArchiveDownloadStartsWhenPresenterAlreadyShowsSearchController
+                presents a two-version PackageVersionPicker above the search
+                controller, selects 2.0, observes the progress alert and share
+                sheet, then dismisses the search controller and checks the
+                plain-list presenter path. Passed in 3.5-6.9s.
+              result: passed
+            - name: Sileo Backend Tests on iPhone 16 / iOS 18.6
+              note: "xcodebuild test -project Sileo.xcodeproj -scheme 'Sileo (Test Handler)'
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                -derivedDataPath <patched-DerivedData>
+                -disableAutomaticPackageResolution -only-testing:'Sileo Backend
+                Tests': Executed 60 tests, 0 failures on the final working
+                tree."
+              result: passed
+            - name: Sileo Backend Tests on iPad Pro 11-inch (M4) / iOS 18.6
+              note: "Same scheme and test target on the iPad simulator: Executed 60 tests, 0
+                failures on the final working tree."
+              result: passed
+            - name: Search page long-press download end-to-end (XCUITest, iPhone 16 / iOS
+                18.6)
+              note: "Temporary XCUITest harness launched com.amywhile.sileo against a local
+                apt fixture: Search -> long-press Fixture Tweak -> Download
+                Package -> 2.0 -> ActivityListView share sheet containing
+                com.example.fixture_2.0_iphoneos-arm.deb. Passed on the final
+                product code; the pre-fix build showed no alert and no share
+                sheet."
+              result: passed
+            - name: Installed/updates list presenter path
+              note: The regression test dismisses the search controller and starts the export
+                from the plain list presenter, then observes the share sheet.
+                The installed and updates lists share this
+                PackageListViewController path. The simulator cannot install the
+                synthetic fixture .deb, so the installed tab itself was not
+                exercised.
+              result: passed
+            - name: Detail page flow unchanged
+              note: testDetailDownloadPresentsSystemFileSharingAndReportsHTTPFailure passed in
+                both full-suite runs, including the 404 failure alert, retry,
+                activity share presentation and iPad popover anchor assertion.
+                Authorization, verification, cancellation and temp-file tests
+                also passed.
+              result: passed
+            - name: Sileo Debug simulator build
+              note: "xcodebuild -project Sileo.xcodeproj -scheme Sileo -configuration Debug
+                -destination 'platform=iOS Simulator,OS=18.6,name=iPhone 16'
+                build: BUILD SUCCEEDED."
+              result: passed
+            - name: OpenSpec strict validation
+              note: "comet classic openspec -- validate fix-list-download-version-selection
+                --strict --json: 1 item passed, 0 failed."
+              result: passed
+            - name: Diff hygiene
+              note: git diff --check exited 0.
+              result: passed
+            - name: Final integration review
+              note: review_mode is off for this hotfix, so no independent reviewer was
+                engaged. The implementer self-review found no CRITICAL or
+                IMPORTANT issue; the reviewed points are listed in the
+                verification report.
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/fix-list-download-version-selection-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: d1209433d4120349a2f7e95ef9e643d0f6b50a83f9890d475325a20c62156757
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

@@ -768,9 +768,7 @@ final class PackageArchiveDownload {
     }
 
     func start(package: Package, from presenter: UIViewController, anchor: @escaping () -> UIView?) {
-        guard export == nil, let repo = package.sourceRepo,
-              presenter.viewIfLoaded?.window != nil,
-              presenter.presentedViewController == nil else { return }
+        guard export == nil, let repo = package.sourceRepo else { return }
         let request = PackageArchiveExport()
         export = request
         // Resolve the popover anchor now; the source cell may be reused by the
@@ -782,33 +780,84 @@ final class PackageArchiveDownload {
             request.cancel()
             if self?.export === request { self?.export = nil }
         })
-        presenter.present(alert, animated: true) { [weak self, weak alert, weak presenter] in
+        // The list already presents its search controller while searching, so
+        // wait for any dismissing sheet and use the deepest live controller.
+        present(alert, from: presenter, retries: 3, onUnavailable: { [weak self] in
+            if self?.export === request { self?.export = nil }
+        }) { [weak self, weak alert, weak presenter] host in
             guard let self = self, self.export === request else { return }
+            guard let alert = alert else {
+                self.export = nil
+                return
+            }
             request.download(package: package, repo: repo, progress: { [weak alert] update in
                 alert?.message = update.expected > 0 ? "\(Int(update.fractionCompleted * 100))%" :
                     ByteCountFormatter.string(fromByteCount: update.total, countStyle: .file)
-            }, completion: { [weak self, weak alert, weak presenter] result in
+            }, completion: { [weak self, weak alert, weak presenter, weak host] result in
                 guard let self = self, self.export === request else { return }
                 guard let alert = alert, alert.presentingViewController != nil, !alert.isBeingDismissed else {
                     self.export = nil
                     return
                 }
-                alert.dismiss(animated: true) { [weak self, weak presenter] in
+                alert.dismiss(animated: true) { [weak self, weak presenter, weak host] in
                     guard let self = self, self.export === request else { return }
                     self.export = nil
-                    guard let presenter = presenter, presenter.viewIfLoaded?.window != nil,
-                          presenter.presentedViewController == nil else { return }
+                    guard let presenter = presenter,
+                          let host = self.resultHost(from: presenter, preferring: host) else { return }
                     switch result {
                     case .success(let archive):
-                        presenter.present(self.shareSheet(for: archive, from: presenter, anchor: source), animated: true)
+                        host.present(self.shareSheet(for: archive, from: host, anchor: source), animated: true)
                     case .failure(let error):
                         let failure = UIAlertController(title: title, message: error.localizedDescription, preferredStyle: .alert)
                         failure.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
-                        presenter.present(failure, animated: true)
+                        host.present(failure, animated: true)
                     }
                 }
             })
         }
+    }
+
+    /// Presents the progress alert from the deepest controller that can still
+    /// show it. A sheet that is dismissing is skipped on a later main-queue turn.
+    private func present(_ alert: UIAlertController, from presenter: UIViewController, retries: Int,
+                         onUnavailable: @escaping () -> Void,
+                         completion: @escaping (UIViewController) -> Void) {
+        guard let host = presentationHost(from: presenter) else {
+            guard retries > 0 else {
+                onUnavailable()
+                return
+            }
+            DispatchQueue.main.async { [weak self, weak presenter, weak alert] in
+                guard let self = self, let presenter = presenter, let alert = alert else {
+                    onUnavailable()
+                    return
+                }
+                self.present(alert, from: presenter, retries: retries - 1, onUnavailable: onUnavailable, completion: completion)
+            }
+            return
+        }
+        host.present(alert, animated: true) { completion(host) }
+    }
+
+    /// Follows the presentation chain to the topmost controller that is not
+    /// leaving the window, mirroring where UIKit would put a new modal.
+    private func presentationHost(from presenter: UIViewController) -> UIViewController? {
+        var host = presenter
+        while let presented = host.presentedViewController {
+            guard !presented.isBeingDismissed else { return nil }
+            host = presented
+        }
+        return host.viewIfLoaded?.window != nil && !host.isBeingPresented ? host : nil
+    }
+
+    /// Keeps the progress alert's host for the result when it is still live,
+    /// otherwise resolves a fresh host from the presenter that started the flow.
+    private func resultHost(from presenter: UIViewController, preferring host: UIViewController?) -> UIViewController? {
+        if let host = host, host.presentedViewController == nil,
+           !host.isBeingDismissed, host.viewIfLoaded?.window != nil {
+            return host
+        }
+        return presentationHost(from: presenter)
     }
 
     private func shareSheet(for archive: ExportedPackageArchive, from presenter: UIViewController, anchor: UIView?) -> UIActivityViewController {

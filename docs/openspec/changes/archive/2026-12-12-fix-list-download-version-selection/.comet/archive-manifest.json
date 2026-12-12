@@ -1,0 +1,35 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "fix-list-download-version-selection",
+    "actionId": "fix-list-download-version-selection:9",
+    "attempt": 1,
+    "inputHash": "283e952bfe771e48128beaf1581727848d0239b94daad0fb42845816f9e83a33",
+    "claimToken": "portable-259febbc60d354cfa70b0e5fdf9b41afb9d232f8598eb8e2341b808a89d880b0"
+  },
+  "activeRef": "docs/openspec/changes/fix-list-download-version-selection",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection",
+  "stateRef": "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/design.md",
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/proposal.md",
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/archive/2026-12-12-fix-list-download-version-selection/tasks.md",
+    "docs/openspec/specs/package-archive-sharing/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/fix-list-download-version-selection/.comet/archive-requirements.json",
+    "docs/openspec/changes/fix-list-download-version-selection/.openspec.yaml",
+    "docs/openspec/changes/fix-list-download-version-selection/design.md",
+    "docs/openspec/changes/fix-list-download-version-selection/proposal.md",
+    "docs/openspec/changes/fix-list-download-version-selection/specs/package-archive-sharing/spec.md",
+    "docs/openspec/changes/fix-list-download-version-selection/tasks.md"
+  ]
+}
