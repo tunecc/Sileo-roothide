@@ -1,0 +1,147 @@
+# release-changelog
+
+## Purpose
+
+为用户和贡献者提供一份按版本维护的中英双语更新日志，并让“当前版本必须有更新日志”成为发布三线安装包之前的可执行门禁。更新日志是 GitHub Release 正文的唯一来源，Release 继续保留适用环境、验证状态和 SHA-256。
+
+## Requirements
+
+### Requirement: 仓库根目录维护 Keep a Changelog 格式的更新日志
+
+`CHANGELOG.md` 必须位于仓库根目录，使用 Keep a Changelog 的版本节和变更分类结构，最新版本在前。文件头部说明格式来源、版本方案（Debian 风格的上游版本 + 包修订号，不采用 SemVer）以及中英双语的书写约定。
+
+#### Scenario: 文件结构有效
+
+- **WHEN** 读取 `CHANGELOG.md`
+- **THEN** 顶部存在 `## [Unreleased]`
+- **AND** 其后每个已发布版本使用 `## [<版本>] - YYYY-MM-DD` 标题
+- **AND** 版本按从新到旧排列
+- **AND** 文件底部为 `Unreleased` 和各版本提供 compare 或 releases 链接
+
+#### Scenario: 变更分类固定
+
+- **WHEN** 版本节内出现分类标题
+- **THEN** 只允许 `### 新增 / Added`、`### 变更 / Changed`、`### 弃用 / Deprecated`、`### 移除 / Removed`、`### 修复 / Fixed`、`### 安全 / Security`
+- **AND** 不出现空分类；没有内容的分类直接省略
+- **AND** 不新增 `性能`、`内部`、`依赖` 等 Keep a Changelog 之外的分类
+
+### Requirement: 每条变更同时提供中文和英文
+
+每个版本节中的每个顶层列表项使用中文说明在前、`<br>` 换行、英文说明在后。两种语言表达同一件用户可见的变化；不得只更新一种语言或让两种语言描述不同内容。
+
+#### Scenario: 双语条目有效
+
+- **WHEN** 校验某个版本节
+- **THEN** 每个顶层列表项都包含 `<br>`
+- **AND** `<br>` 两侧都有非空文本
+- **AND** 条目描述用户可感知的变化，而不是提交哈希、文件重命名或纯内部重构
+
+### Requirement: 已发布版本具备完整历史
+
+当前回填 `2.5.1-16`（2026-12-09）和 `2.5.1-18`（2026-12-13）两个已公开发布的版本。条目依据对应提交和归档材料整理，只记录用户可见变化。
+
+#### Scenario: 2.5.1-18 条目准确
+
+- **WHEN** 阅读 `2.5.1-18` 条目
+- **THEN** 至少覆盖：新安装默认使用“系统”主题、升级包时提供 RootHide 转换、从搜索列表下载安装包、更新屏蔽规则在重装后保留、安装/卸载队列显示阶段进度
+- **AND** 不把 `build:`、`chore:`、归档文档等内部改动写成用户更新内容
+
+#### Scenario: 2.5.1-16 条目准确
+
+- **WHEN** 阅读 `2.5.1-16` 条目
+- **THEN** 至少覆盖：在 Sileo 内转换兼容插件、从详情页下载和分享原始安装包、已安装文件树与大小、屏蔽更新、源管理增强和 522 处理
+- **AND** 不把上游同步本身或未验证的能力写成已验证
+
+### Requirement: 校验脚本检查当前版本条目
+
+`Scripts/changelog.py` 只使用 Python 标准库，默认从脚本位置解析仓库根目录，并允许用 `--root` 指定其他根目录以便测试。`--check` 默认读取 `Sileo.xcodeproj/project.pbxproj` 中唯一的 `MARKETING_VERSION`，确认 `CHANGELOG.md` 中存在对应版本节且结构有效。
+
+#### Scenario: 当前版本存在且有效
+
+- **WHEN** 运行 `python3 Scripts/changelog.py --check`
+- **THEN** 退出码为 0
+- **AND** 不输出错误信息
+
+#### Scenario: 当前版本缺失
+
+- **WHEN** `CHANGELOG.md` 中没有当前 `MARKETING_VERSION` 的版本节
+- **THEN** 退出码非 0
+- **AND** 错误信息包含缺失的版本号和应添加的标题 `## [<版本>] - YYYY-MM-DD`
+
+#### Scenario: 结构无效
+
+- **WHEN** 版本日期不是 `YYYY-MM-DD`、版本重复、版本顺序不是从新到旧、出现未知分类、空分类或缺少双语分隔
+- **THEN** 退出码非 0
+- **AND** 错误信息指出具体文件、版本和问题
+
+### Requirement: 提取单个版本的 Release 正文
+
+`Scripts/changelog.py --notes <版本>` 输出该版本节的 Markdown 正文，供 GitHub Release 使用；输出不包含其他版本、`[Unreleased]`、文件头部说明或底部链接。加 `--github` 时，在其后追加适用环境与验证状态表、三线附件 SHA-256 占位，形成完整 Release 正文。
+
+#### Scenario: 提取 2.5.1-18
+
+- **WHEN** 运行 `python3 Scripts/changelog.py --notes 2.5.1-18`
+- **THEN** 输出以该版本节第一个分类标题或条目开始
+- **AND** 输出在下一个 `## [` 标题前结束
+- **AND** 不包含其他版本标题和 `[Unreleased]`
+
+#### Scenario: 生成完整 Release 正文
+
+- **WHEN** 运行 `python3 Scripts/changelog.py --notes 2.5.1-18 --github`
+- **THEN** 更新内容位于正文开头
+- **AND** 其后是 rootful、rootless、RootHide 的适用环境与验证状态表，状态为待填写
+- **AND** 最后是三个附件的 SHA-256 占位，文件名包含 `2.5.1-18`
+
+#### Scenario: 提取不存在的版本
+
+- **WHEN** `--notes` 指定的版本不存在
+- **THEN** 退出码非 0
+- **AND** 错误信息列出可用版本或明确说明该版本缺失
+
+### Requirement: 三线构建前执行发布门禁
+
+`Scripts/build_packages.sh` 在创建任何 scheme 的构建之前调用 `Scripts/changelog.py --check`。校验失败时脚本立即退出，不开始 rootful、rootless 或 RootHide 构建。
+
+#### Scenario: 缺少更新日志时提前失败
+
+- **WHEN** 当前 `MARKETING_VERSION` 没有对应的 `CHANGELOG.md` 版本节
+- **THEN** `build_packages.sh` 在第一个 scheme 构建前以非 0 退出
+- **AND** 输出包含缺失版本和修复提示
+
+#### Scenario: 更新日志有效时正常构建
+
+- **WHEN** 当前版本条目存在且结构有效
+- **THEN** 校验通过并继续原有的三线构建流程
+- **AND** 不改变构建产物、架构、签名、命名或包内容
+
+### Requirement: GitHub Release 使用更新日志并保留现有信息
+
+每次发布 GitHub Release 时，正文以 `--notes <版本>` 的输出开头，其后保留现有适用环境与验证状态表、附件 SHA-256。不得把未验证的 scheme 写成已通过真机测试。
+
+#### Scenario: Release 正文结构
+
+- **WHEN** 创建某个版本的 GitHub Release
+- **THEN** 正文开头是该版本的中英双语更新内容
+- **AND** 之后是适用环境与验证状态表
+- **AND** 最后是三个附件的 SHA-256
+- **AND** 更新内容与 `CHANGELOG.md` 对应版本节一致
+- **AND** 可使用 `--notes <版本> --github` 生成该结构，再填写实际验证状态和 SHA
+
+### Requirement: 维护规则可被后续会话执行
+
+`AGENTS.md` 增加简短的发版与更新日志规则：修改 `MARKETING_VERSION` 时同步更新 `CHANGELOG.md`；发布前运行 `--check`；用 `--notes` 生成 Release 正文；没有条目不得发版。
+
+#### Scenario: 后续会话遵循规则
+
+- **WHEN** 后续 Agent 会话准备发布新版本
+- **THEN** 能在 `AGENTS.md` 找到版本号、changelog、校验和 Release 正文的对应步骤
+- **AND** 规则不要求引入第三方工具或联网
+
+## Non-goals
+
+- 不自动推断版本号或自动发版。
+- 不引入 semantic-release、release-please、git-cliff、Node 工具链或 CI 发布流程。
+- 不修改 `SileoDepiction`、应用内 depiction 或应用 UI。
+- 不修改 `Scripts/package_release.sh`（主检出存在未提交改动，避免冲突）。
+- 不改变安装包内容、三线产物命名、签名或架构。
+- 不逐条翻译全部提交，只记录用户可见变化。
