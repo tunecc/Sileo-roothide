@@ -4,6 +4,22 @@
 
 This edition of Sileo is maintained for RootHide users. Convert tweaks in the install queue, choose a version from any enabled source, or download the original package to save or share.
 
+## Differences from upstream
+
+This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/Sileo-roothide) and adds the following user-visible changes. See [CHANGELOG](./CHANGELOG.md) for the per-version record.
+
+- **Convert inside the install queue.** Compatible tweaks can be converted in the queue, including packages with mixed-case IDs such as WCRefine, without a separate converter. Upgrades also offer RootHide conversion.
+- **Download and share archives.** Long-press in package details or search results to download the original `.deb` and save or share it with the iOS share sheet.
+- **Choose versions across sources.** Long-press Install or Modify to see versions of the same tweak from enabled sources and choose one to install or download.
+- **Queue progress.** Every install and uninstall batch shows its prepare, download, convert, install or uninstall, and finish phases.
+- **Block updates.** Block all updates for a tweak or skip only the current version; rules survive reinstalling Sileo.
+- **Description translation.** Package details support full-page translation, translation only, and bilingual comparison, and you can choose whether Sileo or an external tweak handles a long press.
+- **Installed file tree.** Installed files appear as a tree with sizes; copy a path or open it in Filza or Fila.
+- **Source management.** Search, disable, and export sources; timeouts and website errors have separate auto-disable settings, and HTTP 522 can be classified either way.
+- **Package size.** Package details show the archive size in one line, falling back to the known installed size when needed.
+- **Default theme.** New installs use the System theme and follow the system light or dark appearance.
+- **More conservative privacy defaults.** Download analytics is off by default, the background app refresh prompt is removed, and notification permission is requested from Settings instead of on launch.
+
 ## Convert and install tweaks in Sileo
 
 - **Queue packages from sources or local files.** Select a tweak from a source or open a local `.deb` in Sileo. You can queue it alongside ordinary packages. When you confirm, Sileo downloads the files it needs, converts compatible tweaks, and installs the batch. Your original local file is preserved.

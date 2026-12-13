@@ -2,23 +2,11 @@
 
 本项目的所有重要变更都记录在此文件。
 
-格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；六类变更与 2.0.0 规范一致。版本号使用 Debian 风格：`上游版本-包修订号`（例如 `2.5.1-18`），不采用 Semantic Versioning。
+格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；六类变更与 2.0.0 规范一致。版本号使用 Debian 风格：`上游版本-包修订号`（例如 `2.5.1-18`），不采用 Semantic Versioning；Git 发布标签使用 `v` 前缀（例如 `v2.5.1-18`），包版本和本文件版本节仍写 `2.5.1-18`。
 
-每个版本先列中文分类和条目，空行之后再列对应的英文分类（`Added`、`Changed`、`Deprecated`、`Removed`、`Fixed`、`Security`）和条目；两种语言表达同一组用户可见变化。这里只记录用户可见的变化，不粘贴 git log。发布前运行 `python3 Scripts/changelog.py --check`，并用 `python3 Scripts/changelog.py --notes <版本> --github` 生成 GitHub Release 正文（更新内容、环境表和 SHA 占位）。
+每个版本先列中文分类和条目，空行之后再列对应的英文分类（`Added`、`Changed`、`Deprecated`、`Removed`、`Fixed`、`Security`）和条目；两种语言表达同一组用户可见变化。这里只记录用户可见的变化，不粘贴 git log。发布前运行 `python3 Scripts/changelog.py --check`，并用 `python3 Scripts/changelog.py --notes <版本> --github` 生成 GitHub Release 正文（更新内容、环境表和 SHA 占位）；生成的正文会在中文块与英文块之间插入 `---` 分割线，本文件内不加。
 
 ## [Unreleased]
-
-### 变更
-
-- 下载分析默认关闭，不再在启动时自动弹窗；可在「设置 → 关于 → Download Analytics」中手动开启。
-- 移除后台 App 刷新提示弹窗，后台刷新功能保持不变。
-- 启动时不再请求通知权限，改为在设置页的「更新通知」开关中手动开启；已允许通知的用户保持开启。
-
-### Changed
-
-- Download analytics is now off by default and no longer prompts on launch; you can opt in from Settings → About → Download Analytics.
-- Removed the background app refresh prompt; background refresh itself is unchanged.
-- Notification permission is no longer requested on launch; enable update notifications with the Update Notifications switch in Settings. Users who already allowed notifications stay enabled.
 
 ## [2.5.1-18] - 2026-12-13
 
@@ -30,6 +18,9 @@
 ### 变更
 
 - 新安装默认使用「系统」主题，跟随系统浅色或深色外观；已保存的主题选择保持不变。
+- 下载分析默认关闭，不再在启动时自动弹窗；可在「设置 → 关于 → Download Analytics」中手动开启。
+- 移除后台 App 刷新提示弹窗，后台刷新功能保持不变。
+- 启动时不再请求通知权限，改为在设置页的「更新通知」开关中手动开启；已允许通知的用户保持开启。
 
 ### 修复
 
@@ -45,6 +36,9 @@
 ### Changed
 
 - New installs default to the System theme and follow the system light or dark appearance; existing theme choices are unchanged.
+- Download analytics is now off by default and no longer prompts on launch; you can opt in from Settings → About → Download Analytics.
+- Removed the background app refresh prompt; background refresh itself is unchanged.
+- Notification permission is no longer requested on launch; enable update notifications with the Update Notifications switch in Settings. Users who already allowed notifications stay enabled.
 
 ### Fixed
 

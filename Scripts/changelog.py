@@ -3,7 +3,9 @@
 
 The project keeps a bilingual changelog in the Keep a Changelog layout. Each
 version lists its Chinese categories and entries first, then the matching
-English categories and entries below. `--check` is also called by
+English categories and entries below. Extracted release notes insert a
+Markdown horizontal rule between those two language blocks; CHANGELOG.md
+itself stays free of separators. `--check` is also called by
 build_packages.sh before any package scheme is built, so a release cannot ship
 without an entry for the current MARKETING_VERSION.
 """
@@ -300,11 +302,32 @@ def resolve_marketing_version(root: Path, override: str | None) -> str:
 
 def render_notes(section: VersionSection) -> str:
     body = list(section.body)
-    while body and not body[0].strip():
-        body.pop(0)
-    while body and not body[-1].strip():
-        body.pop()
-    return "\n".join(body)
+    first_en = next(
+        (block for block in section.blocks if block.language == "en"), None
+    )
+
+    if first_en is None:
+        lines = body
+    else:
+        index = first_en.heading_line - section.heading_line - 1
+        zh_lines = body[:index]
+        en_lines = body[index:]
+        while zh_lines and not zh_lines[-1].strip():
+            zh_lines.pop()
+        while en_lines and not en_lines[0].strip():
+            en_lines.pop(0)
+        if any(line.strip() for line in zh_lines) and any(
+            line.strip() for line in en_lines
+        ):
+            lines = zh_lines + ["", "---", ""] + en_lines
+        else:
+            lines = zh_lines + en_lines
+
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
 
 
 def render_github_body(section: VersionSection) -> str:

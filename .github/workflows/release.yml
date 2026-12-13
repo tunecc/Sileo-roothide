@@ -3,11 +3,11 @@ name: Release
 on:
   push:
     tags:
-      - "[0-9]*"
+      - "v*"
   workflow_dispatch:
     inputs:
       tag:
-        description: "要构建并发布的标签，例如 2.5.1-18"
+        description: "要构建并发布的标签，例如 v2.5.1-18"
         required: true
         type: string
 
@@ -33,6 +33,15 @@ jobs:
           ref: ${{ github.event.inputs.tag || github.ref }}
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Normalize release tag
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          case "$TAG" in
+            v*) ;;
+            *) TAG="v$TAG" ;;
+          esac
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
@@ -97,8 +106,8 @@ jobs:
           set -eu
           VERSION="${RELEASE_TAG#v}"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release edit "$RELEASE_TAG" --title "Sileo ${VERSION}" --notes-file out/release-notes.md
+            gh release edit "$RELEASE_TAG" --title "$RELEASE_TAG" --notes-file out/release-notes.md
           else
-            gh release create "$RELEASE_TAG" --title "Sileo ${VERSION}" --notes-file out/release-notes.md
+            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes-file out/release-notes.md
           fi
           gh release upload "$RELEASE_TAG" out/Sileo_"${VERSION}"_* --clobber
