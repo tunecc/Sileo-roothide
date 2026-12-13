@@ -233,7 +233,9 @@ final class CanisterResolver {
     }
     
     public func ingest(packages: [Package]) {
-        print("Ingesating?")
+        guard UserDefaults.standard.bool(forKey: "CanisterIngest", fallback: false) else {
+            return
+        }
         guard !packages.isEmpty else {
             return
         }

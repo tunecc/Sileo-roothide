@@ -112,27 +112,7 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDe
         tabBarController.delegate = self
         tabBarController.tabBar._blurEnabled = true
         tabBarController.tabBar.tag = WHITE_BLUR_TAG
-        
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + .seconds(3)) {
-            let updatesPrompt = UserDefaults.standard.bool(forKey: "updatesPrompt")
-            if !updatesPrompt {
-                if UIApplication.shared.backgroundRefreshStatus == .denied {
-                    DispatchQueue.main.async {
-                        let title = String(localizationKey: "Background_App_Refresh")
-                        let msg = String(localizationKey: "Background_App_Refresh_Message")
-                        
-                        let alert = UIAlertController(title: title, message: msg, preferredStyle: .alert)
-                        let okAction = UIAlertAction(title: String(localizationKey: "OK"), style: .cancel) { _ in
-                            UserDefaults.standard.set(true, forKey: "updatesPrompt")
-                            alert.dismiss(animated: true, completion: nil)
-                        }
-                        alert.addAction(okAction)
-                        SileoAppDelegate.presentController(alert)
-                    }
-                }
-            }
-        }
-        
+
         if #available(iOS 13.0, *) {
             
             let bgtaskregisted = BGTaskScheduler.shared.register(forTaskWithIdentifier: "sileo.backgroundrefresh",
