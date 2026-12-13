@@ -1,0 +1,1817 @@
+# comet-execution: managed-run
+change_id: b50871ff-776d-4edc-a55b-a3877843eac7
+workflow: tweak
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+branch_status: pending
+created_at: 2026-12-13
+verified_at: 2026-12-13
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: eea9923a244a1e3f0629ba59773fcb49c9e5d30e9d5ab277de2be0c87c74d2d5
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: default-theme-system
+    revision: 1
+    workflow:
+      id: comet-classic-tweak
+      version: "2"
+      hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    definitionHashes:
+      '["comet-classic-tweak","2"]': 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    initialStateHash: 5eefeeb010739e8d328ae2c3c384140b0344844bc717ec6a3d008d6bf7533756
+    input:
+      change: default-theme-system
+      changeDir: docs/openspec/changes/default-theme-system
+      workspaceBaseline:
+        ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+      boundBranch: main
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-13
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+      verifiedAt: 2026-12-13
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: tweak
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-160261a568997e4980ea00af7c118337ffa8d620daef18cf43f57fde6623590f
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:1
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs: {}
+        inputHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+        outcome:
+          actionId: default-theme-system:1
+          attempt: 1
+          claimToken: portable-160261a568997e4980ea00af7c118337ffa8d620daef18cf43f57fde6623590f
+          inputHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+          outcomeId: 07fb97e7-8a32-4bec-b4bd-9508931f44b2
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/default-theme-system
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 18569058a14e93f784363f0cf8ee84de40ef7254bdb24e478d822d89057e0209
+            outcomeId: 07fb97e7-8a32-4bec-b4bd-9508931f44b2
+        reconciliations: []
+        ref: comet-tweak
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: 8bde7c50-9939-42ca-ba12-0ad108c3748c
+          token: portable-0f7e4c0779ab772dc6b58e1bc08ed005fc308dd604b32a5f8f26bb650eac58d3
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:3
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+        inputHash: 0be65981bdec9a232adf4bf8806f1e191cea62fbd7415f9e541c498a1dacc3ae
+        outcome:
+          actionId: default-theme-system:3
+          attempt: 1
+          claimToken: portable-0f7e4c0779ab772dc6b58e1bc08ed005fc308dd604b32a5f8f26bb650eac58d3
+          inputHash: 0be65981bdec9a232adf4bf8806f1e191cea62fbd7415f9e541c498a1dacc3ae
+          outcomeId: 126d3c64-a79f-4a7a-92b4-1ffd233f333c
+          output:
+            checks:
+              - name: Theme manager tests
+                note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                  Sileo_Dark is preserved, activation writes through injected
+                  UserDefaults (/tmp/theme-tests.log)."
+                result: passed
+              - name: Full Sileo backend suite
+                note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                result: passed
+              - name: Diff hygiene
+                note: git diff --check exited 0.
+                result: passed
+              - name: OpenSpec validation
+                note: comet classic openspec -- validate default-theme-system reported the
+                  change is valid.
+                result: passed
+              - name: RootHide release build
+                note: Scripts/build_packages.sh roothide produced
+                  out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                  SHA256
+                  017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                result: passed
+              - name: Device install identity
+                note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                  org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                  /Applications/Sileo.app/Sileo SHA256
+                  8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                  matches the built package payload.
+                result: passed
+              - name: Device theme preference
+                note: org.coolstar.SileoStore preferences on the test iPhone contain
+                  currentTheme = System, so the installed build starts on the
+                  system appearance.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 945f12c9a9315f7397f69bc3ba26dc52686eb734faa75d37f541a3c61108cd77
+            outcomeId: 126d3c64-a79f-4a7a-92b4-1ffd233f333c
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-1e22e566e6b143feb973ce51d4320b9d954be23fa6eca734d7e6c0512955d024
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:4
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+        inputHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+        outcome:
+          actionId: default-theme-system:4
+          attempt: 1
+          claimToken: portable-1e22e566e6b143feb973ce51d4320b9d954be23fa6eca734d7e6c0512955d024
+          inputHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+          outcomeId: 419ee85c-99f0-4318-9b90-9228fb0cfba0
+          output:
+            checks:
+              - name: SileoThemeManagerTests
+                note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                result: passed
+              - name: Full Sileo backend suite (verify rerun)
+                note: 65 tests passed, 0 failures, All tests passed
+                  (/tmp/theme-verify-tests.log).
+                result: passed
+              - name: Diff hygiene
+                note: git diff --check exited 0.
+                result: passed
+              - name: OpenSpec validation
+                note: comet classic openspec -- validate default-theme-system reported the
+                  change is valid.
+                result: passed
+              - name: RootHide package artifact
+                note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                  017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                result: passed
+              - name: Device install identity
+                note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                  SHA256
+                  8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                  matches the packaged payload.
+                result: passed
+              - name: Device theme preference
+                note: org.coolstar.SileoStore preferences on the test iPhone contain
+                  currentTheme = System.
+                result: passed
+              - name: Independent final integration review
+                note: review_mode is off for this tweak Run; final diff checked manually and
+                  with git diff --check.
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 9f727937605dcb5492daa24ca7a1d2c43f90fffc8850aad4422542a5aff4ad96
+            outcomeId: 419ee85c-99f0-4318-9b90-9228fb0cfba0
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d24035f9e23c7391b50995849482304c0caf2f84e0bd15caa23ebd3a58741a1f
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:6
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+            tweak.verify.report.evidence:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+            tweak.verify.run:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        inputHash: 1e926b4e97ecf11daee8a161697d8836373c13ab3693124f897f189429ab35ea
+        outcome:
+          actionId: default-theme-system:6
+          attempt: 1
+          claimToken: portable-d24035f9e23c7391b50995849482304c0caf2f84e0bd15caa23ebd3a58741a1f
+          inputHash: 1e926b4e97ecf11daee8a161697d8836373c13ab3693124f897f189429ab35ea
+          outcomeId: 21dc1acb-b524-4c9a-a1fc-3db0e8a7866b
+          output:
+            summary: "Default Sileo theme is now System: add an explicit default theme name,
+              inject UserDefaults into SileoThemeManager, add first-run and
+              stored-theme tests, bump the RootHide package to 2.5.1-18 and
+              install it on the test iPhone."
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: aa00defad63116b7cdd81e5e65ec7808af5e44682d217c39ae8777ae0c8a645b
+            outcomeId: 21dc1acb-b524-4c9a-a1fc-3db0e8a7866b
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-8fa2f972c555a87a0aebdd2941fd51609a9de8c7af9c59c508c734e379197f98
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:8
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+            tweak.archive.prepare:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+            tweak.verify.report.evidence:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+            tweak.verify.run:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        inputHash: de91cd015ac32db0a67c563739fd3cc2af316f120d94ae16a933a12e22fc1403
+        outcome:
+          actionId: default-theme-system:8
+          attempt: 1
+          claimToken: portable-8fa2f972c555a87a0aebdd2941fd51609a9de8c7af9c59c508c734e379197f98
+          inputHash: de91cd015ac32db0a67c563739fd3cc2af316f120d94ae16a933a12e22fc1403
+          outcomeId: 20d85fea-b313-4b2e-bc0c-00058bc385ee
+          output:
+            baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/SileoThemeManagerTests.swift
+              - Sileo.xcodeproj/project.pbxproj
+              - Sileo/UI/Utils/SileoThemeManager.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: dd4460a8cccbd34beb7889c29e66fe5a5332ac98610e865e4ccc8a43ddcb8645
+            outcomeId: 20d85fea-b313-4b2e-bc0c-00058bc385ee
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-97ac7c8f80c6a1eb2aab28453920908f4b477feca0ad60c192e6ed71aacf3909
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: default-theme-system:9
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+            tweak.archive.preflight:
+              baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/SileoThemeManagerTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/Utils/SileoThemeManager.swift
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+            tweak.verify.report.evidence:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+            tweak.verify.run:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        inputHash: e0e611770a552fc699da34f0be6f80e956435761b4765f9e7c07b23bee4ae8d1
+        outcome:
+          actionId: default-theme-system:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-97ac7c8f80c6a1eb2aab28453920908f4b477feca0ad60c192e6ed71aacf3909
+          inputHash: e0e611770a552fc699da34f0be6f80e956435761b4765f9e7c07b23bee4ae8d1
+          outcomeId: e94fb143-6c4f-4538-846f-825c3992fb5b
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-13-default-theme-system
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e37db48ab5f5a4e515853c35358c295b0c5120e638ad167eaa18b128a9b79760
+            outcomeId: e94fb143-6c4f-4538-846f-825c3992fb5b
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: succeeded
+        stepId: tweak.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: default-theme-system:10
+        input:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+            tweak.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-13-default-theme-system
+            tweak.archive.preflight:
+              baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/SileoThemeManagerTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/Utils/SileoThemeManager.swift
+              targetBranch: main
+              verifiedBranch: main
+            tweak.archive.prepare:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+            tweak.build.execute:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+            tweak.open.evidence:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+            tweak.verify.report.evidence:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+            tweak.verify.run:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        inputHash: aa050cd6b0605d67a55c38f6af5b8b7b7900f72a3cccad96198bd7173f747e8a
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: default-theme-system
+        status: pending
+        stepId: tweak.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      default-theme-system:1:
+        results: {}
+        sequence: 1
+      default-theme-system:10:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+          tweak.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-13-default-theme-system
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/SileoThemeManagerTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/Utils/SileoThemeManager.swift
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        sequence: 10
+      default-theme-system:3:
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+        sequence: 3
+      default-theme-system:4:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+        sequence: 4
+      default-theme-system:6:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        sequence: 6
+      default-theme-system:8:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        sequence: 8
+      default-theme-system:9:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: default-theme-system
+                  changeDir: docs/openspec/changes/default-theme-system
+                  workspaceBaseline:
+                    ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+                outputs:
+                  tweak.archive.prepare:
+                    summary: "Default Sileo theme is now System: add an explicit default theme name,
+                      inject UserDefaults into SileoThemeManager, add first-run
+                      and stored-theme tests, bump the RootHide package to
+                      2.5.1-18 and install it on the test iPhone."
+                    targetBranch: main
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/SileoThemeManagerTests.swift
+                - Sileo.xcodeproj/project.pbxproj
+                - Sileo/UI/Utils/SileoThemeManager.swift
+              targetBranch: main
+              verifiedBranch: main
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        sequence: 9
+    waits:
+      - id: default-theme-system:7
+        stepId: tweak.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: default-theme-system
+            changeDir: docs/openspec/changes/default-theme-system
+            workspaceBaseline:
+              ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+          outputs:
+            tweak.archive.prepare:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+        proposalHash: 7db802eb2c070d49f583b0603776cb8c72696f03e193cd9bb909ebcd7b1f6f49
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              summary: "Default Sileo theme is now System: add an explicit default theme name,
+                inject UserDefaults into SileoThemeManager, add first-run and
+                stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                install it on the test iPhone."
+              targetBranch: main
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+              ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        decision:
+          id: classic-archive-7db802eb2c070d49f583b0603776cb8c72696f03e193cd9bb909ebcd7b1f6f49-local
+          choice: local
+          proposalHash: 7db802eb2c070d49f583b0603776cb8c72696f03e193cd9bb909ebcd7b1f6f49
+    evidenceWaits:
+      - id: default-theme-system:2
+        stepId: tweak.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+        receipt:
+          ref: docs/openspec/changes/default-theme-system
+          contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+          submissionId: 14161195-d9be-4b27-ba89-463a041015c6
+      - id: default-theme-system:5
+        stepId: tweak.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Theme manager tests
+                  note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                    Sileo_Dark is preserved, activation writes through injected
+                    UserDefaults (/tmp/theme-tests.log)."
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes,
+                    SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+                  result: passed
+                - name: Device install identity
+                  note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                    org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                    /Applications/Sileo.app/Sileo SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the built package payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System, so the installed build starts on the
+                    system appearance.
+                  result: passed
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/default-theme-system
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+              ref: docs/openspec/changes/default-theme-system
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: SileoThemeManagerTests
+                  note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 65 tests passed, 0 failures, All tests passed
+                    (/tmp/theme-verify-tests.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate default-theme-system reported the
+                    change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                    017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                    SHA256
+                    8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                    matches the packaged payload.
+                  result: passed
+                - name: Device theme preference
+                  note: org.coolstar.SileoStore preferences on the test iPhone contain
+                    currentTheme = System.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this tweak Run; final diff checked manually and
+                    with git diff --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+          contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+          submissionId: 9c7b3ad4-04c5-4411-b47e-250edbc5ed1a
+    ready: []
+    joins: {}
+    outputs:
+      tweak.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: default-theme-system
+              changeDir: docs/openspec/changes/default-theme-system
+              workspaceBaseline:
+                ref: fc150f4f-8d58-4ac7-9d86-57f4b84d5b49
+            outputs:
+              tweak.archive.prepare:
+                summary: "Default Sileo theme is now System: add an explicit default theme name,
+                  inject UserDefaults into SileoThemeManager, add first-run and
+                  stored-theme tests, bump the RootHide package to 2.5.1-18 and
+                  install it on the test iPhone."
+                targetBranch: main
+      tweak.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-13-default-theme-system
+      tweak.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 098a98fd147bae5ecaf50ccee9e97da20abbe588
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/SileoThemeManagerTests.swift
+            - Sileo.xcodeproj/project.pbxproj
+            - Sileo/UI/Utils/SileoThemeManager.swift
+          targetBranch: main
+          verifiedBranch: main
+      tweak.archive.prepare:
+        sequence: 6
+        value:
+          summary: "Default Sileo theme is now System: add an explicit default theme name,
+            inject UserDefaults into SileoThemeManager, add first-run and
+            stored-theme tests, bump the RootHide package to 2.5.1-18 and
+            install it on the test iPhone."
+          targetBranch: main
+      tweak.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: Theme manager tests
+              note: "SileoThemeManagerTests 3/3 passed: first run resolves System, stored
+                Sileo_Dark is preserved, activation writes through injected
+                UserDefaults (/tmp/theme-tests.log)."
+              result: passed
+            - name: Full Sileo backend suite
+              note: 65 tests passed, 0 failures, All tests passed (/tmp/theme-tests-full.log).
+              result: passed
+            - name: Diff hygiene
+              note: git diff --check exited 0.
+              result: passed
+            - name: OpenSpec validation
+              note: comet classic openspec -- validate default-theme-system reported the
+                change is valid.
+              result: passed
+            - name: RootHide release build
+              note: Scripts/build_packages.sh roothide produced
+                out/Sileo_2.5.1-18_roothide_arm64e.deb (3,475,940 bytes, SHA256
+                017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873).
+              result: passed
+            - name: Device install identity
+              note: Installed on the test iPhone through the iOS MCP; dpkg reports
+                org.tune.sileo 2.5.1-18 iphoneos-arm64e, and
+                /Applications/Sileo.app/Sileo SHA256
+                8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                matches the built package payload.
+              result: passed
+            - name: Device theme preference
+              note: org.coolstar.SileoStore preferences on the test iPhone contain
+                currentTheme = System, so the installed build starts on the
+                system appearance.
+              result: passed
+          event: build-complete
+      tweak.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/default-theme-system
+      tweak.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 337e8b4049532fcd224738eaba6eab6677a2a9bdf77759238a90825eab7fccff
+          ref: docs/openspec/changes/default-theme-system
+      tweak.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: a694697ba7dd70a8ffe9e7fcfc8819e807cb93130d1b65adc920fbdb7783cd4f
+          ref: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+      tweak.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: SileoThemeManagerTests
+              note: 3/3 theme manager tests passed (/tmp/theme-tests.log).
+              result: passed
+            - name: Full Sileo backend suite (verify rerun)
+              note: 65 tests passed, 0 failures, All tests passed
+                (/tmp/theme-verify-tests.log).
+              result: passed
+            - name: Diff hygiene
+              note: git diff --check exited 0.
+              result: passed
+            - name: OpenSpec validation
+              note: comet classic openspec -- validate default-theme-system reported the
+                change is valid.
+              result: passed
+            - name: RootHide package artifact
+              note: out/Sileo_2.5.1-18_roothide_arm64e.deb, 3,475,940 bytes, SHA256
+                017e4e0b70ec5c81f68d903ea6274db697839e2c524a6a12012704c8b5751873.
+              result: passed
+            - name: Device install identity
+              note: dpkg reports org.tune.sileo 2.5.1-18 iphoneos-arm64e; installed binary
+                SHA256
+                8c02dc476694acab6aaf53dfacc23814dde9c545d757b249830a2edd4c709a6f
+                matches the packaged payload.
+              result: passed
+            - name: Device theme preference
+              note: org.coolstar.SileoStore preferences on the test iPhone contain
+                currentTheme = System.
+              result: passed
+            - name: Independent final integration review
+              note: review_mode is off for this tweak Run; final diff checked manually and
+                with git diff --check.
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-13-default-theme-system-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: 8c9d3c114dc4056ed78aee9abba372cbed15829e2ade30ca64bf7bda28c33ce1
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

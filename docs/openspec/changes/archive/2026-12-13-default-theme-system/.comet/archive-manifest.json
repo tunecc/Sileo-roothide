@@ -1,0 +1,35 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-tweak",
+      "version": "2",
+      "hash": "518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65"
+    },
+    "runId": "default-theme-system",
+    "actionId": "default-theme-system:9",
+    "attempt": 1,
+    "inputHash": "e0e611770a552fc699da34f0be6f80e956435761b4765f9e7c07b23bee4ae8d1",
+    "claimToken": "portable-97ac7c8f80c6a1eb2aab28453920908f4b477feca0ad60c192e6ed71aacf3909"
+  },
+  "activeRef": "docs/openspec/changes/default-theme-system",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-13-default-theme-system",
+  "stateRef": "docs/openspec/changes/archive/2026-12-13-default-theme-system/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/design.md",
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/proposal.md",
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/specs/settings-defaults/spec.md",
+    "docs/openspec/changes/archive/2026-12-13-default-theme-system/tasks.md",
+    "docs/openspec/specs/settings-defaults/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/default-theme-system/.comet/archive-requirements.json",
+    "docs/openspec/changes/default-theme-system/.openspec.yaml",
+    "docs/openspec/changes/default-theme-system/design.md",
+    "docs/openspec/changes/default-theme-system/proposal.md",
+    "docs/openspec/changes/default-theme-system/specs/settings-defaults/spec.md",
+    "docs/openspec/changes/default-theme-system/tasks.md"
+  ]
+}
