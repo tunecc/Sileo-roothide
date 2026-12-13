@@ -8,6 +8,16 @@
 
 ## [Unreleased]
 
+## [2.5.1-19] - 2026-12-13
+
+### 新增
+
+- 在「更新动态」页长按插件条目即可下载安装包，与搜索结果、已安装和更新列表的长按下载行为一致。
+
+### Added
+
+- Long-press a package in the News feed to download its archive, matching the long-press download in search results, installed, and updates lists.
+
 ## [2.5.1-18] - 2026-12-13
 
 ### 新增
@@ -82,6 +92,7 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-18...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-19...HEAD
+[2.5.1-19]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-18...2.5.1-19
 [2.5.1-18]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-16...2.5.1-18
 [2.5.1-16]: https://github.com/tunecc/Sileo-roothide/releases/tag/2.5.1-16
