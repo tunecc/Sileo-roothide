@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Validate CHANGELOG.md and extract one version for GitHub Release notes.
 
-The project keeps a bilingual (Chinese first, then English after <br>) changelog
-in the Keep a Changelog layout. `--check` is also called by build_packages.sh
-before any package scheme is built, so a release cannot ship without an entry
-for the current MARKETING_VERSION.
+The project keeps a bilingual changelog in the Keep a Changelog layout. Each
+version lists its Chinese categories and entries first, then the matching
+English categories and entries below. `--check` is also called by
+build_packages.sh before any package scheme is built, so a release cannot ship
+without an entry for the current MARKETING_VERSION.
 """
 
 from __future__ import annotations
@@ -16,14 +17,9 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ALLOWED_CATEGORIES = (
-    "新增 / Added",
-    "变更 / Changed",
-    "弃用 / Deprecated",
-    "移除 / Removed",
-    "修复 / Fixed",
-    "安全 / Security",
-)
+ZH_CATEGORIES = ("新增", "变更", "弃用", "移除", "修复", "安全")
+EN_CATEGORIES = ("Added", "Changed", "Deprecated", "Removed", "Fixed", "Security")
+ZH_TO_EN = dict(zip(ZH_CATEGORIES, EN_CATEGORIES))
 
 VERSION_RE = re.compile(r"^## \[([^\]]+)\](?: - (\d{4}-\d{2}-\d{2}))?\s*$")
 CATEGORY_RE = re.compile(r"^### (.+?)\s*$")
@@ -38,12 +34,20 @@ class ChangelogError(Exception):
 
 
 @dataclass
+class CategoryBlock:
+    name: str
+    language: str
+    heading_line: int
+    entries: list[tuple[int, str]] = field(default_factory=list)
+
+
+@dataclass
 class VersionSection:
     version: str
     date: str | None
     heading_line: int
     body: list[str] = field(default_factory=list)
-    categories: dict[str, list[tuple[int, str]]] = field(default_factory=dict)
+    blocks: list[CategoryBlock] = field(default_factory=list)
 
 
 @dataclass
@@ -65,11 +69,18 @@ def version_key(version: str) -> tuple[int, ...]:
 
 
 def validate_entry(path: Path, line_number: int, version: str, line: str) -> None:
-    parts = BR_RE.split(line, maxsplit=1)
-    if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
+    if BR_RE.search(line):
         raise ChangelogError(
-            f"{path}:{line_number}: entry in [{version}] must be "
-            "'- Chinese text.<br>English text.' with both sides non-empty"
+            f"{path}:{line_number}: entry in [{version}] must not use <br>; "
+            "list Chinese entries first, then English entries in separate categories"
+        )
+
+
+def finish_block(path: Path, section: VersionSection, block: CategoryBlock | None) -> None:
+    if block is not None and not block.entries:
+        raise ChangelogError(
+            f"{path}:{block.heading_line}: category {block.name!r} in "
+            f"[{section.version}] is empty; remove it"
         )
 
 
@@ -86,25 +97,29 @@ def parse_changelog(path: Path) -> Changelog:
     sections: list[VersionSection] = []
     links: set[str] = set()
     current: VersionSection | None = None
-    current_category: str | None = None
+    current_block: CategoryBlock | None = None
 
     for number, line in enumerate(lines, start=1):
         link_match = VERSION_LINK_RE.match(line)
         if link_match:
+            if current is not None:
+                finish_block(path, current, current_block)
             links.add(link_match.group(1))
             current = None
-            current_category = None
+            current_block = None
             continue
 
         match = VERSION_RE.match(line)
         if match:
+            if current is not None:
+                finish_block(path, current, current_block)
             version = match.group(1).strip()
             date = match.group(2)
             if any(section.version == version for section in sections):
                 raise ChangelogError(f"{path}:{number}: duplicate version section [{version}]")
             current = VersionSection(version=version, date=date, heading_line=number)
             sections.append(current)
-            current_category = None
+            current_block = None
             continue
 
         if line.startswith("## ["):
@@ -117,31 +132,56 @@ def parse_changelog(path: Path) -> Changelog:
             continue
 
         if line.startswith("## "):
+            finish_block(path, current, current_block)
             current = None
-            current_category = None
+            current_block = None
             continue
 
         current.body.append(line)
 
         category_match = CATEGORY_RE.match(line)
         if category_match:
+            finish_block(path, current, current_block)
             name = category_match.group(1).strip()
-            if name not in ALLOWED_CATEGORIES:
+            if name in ZH_CATEGORIES:
+                language = "zh"
+            elif name in EN_CATEGORIES:
+                language = "en"
+            else:
                 raise ChangelogError(
                     f"{path}:{number}: unknown category {name!r} in [{current.version}]; "
-                    f"allowed: {', '.join(ALLOWED_CATEGORIES)}"
+                    f"allowed Chinese: {', '.join(ZH_CATEGORIES)}; "
+                    f"allowed English: {', '.join(EN_CATEGORIES)}"
                 )
-            current_category = name
-            current.categories.setdefault(name, [])
+            if language == "zh" and any(block.language == "en" for block in current.blocks):
+                raise ChangelogError(
+                    f"{path}:{number}: Chinese category {name!r} in [{current.version}] "
+                    "must come before the English categories"
+                )
+            if any(
+                block.name == name and block.language == language
+                for block in current.blocks
+            ):
+                raise ChangelogError(
+                    f"{path}:{number}: duplicate category {name!r} in [{current.version}]"
+                )
+            current_block = CategoryBlock(
+                name=name, language=language, heading_line=number
+            )
+            current.blocks.append(current_block)
             continue
 
         entry_match = ENTRY_RE.match(line)
         if entry_match:
-            if current_category is None:
+            if current_block is None:
                 raise ChangelogError(
                     f"{path}:{number}: entry outside a category in [{current.version}]"
                 )
-            current.categories[current_category].append((number, line))
+            validate_entry(path, number, current.version, line)
+            current_block.entries.append((number, line))
+
+    if current is not None:
+        finish_block(path, current, current_block)
 
     if not sections:
         raise ChangelogError(f"{path}: no version sections found")
@@ -156,42 +196,41 @@ def parse_changelog(path: Path) -> Changelog:
                 raise ChangelogError(
                     f"{path}:{section.heading_line}: [Unreleased] must not have a date"
                 )
-            for name, entries in section.categories.items():
-                if not entries:
-                    raise ChangelogError(
-                        f"{path}:{section.heading_line}: category {name!r} in "
-                        f"[{section.version}] is empty; remove it"
-                    )
-                for line_number, line in entries:
-                    validate_entry(path, line_number, section.version, line)
-            continue
-
-        if section.date is None:
-            raise ChangelogError(
-                f"{path}:{section.heading_line}: [{section.version}] needs a YYYY-MM-DD date"
-            )
-        try:
-            _dt.date.fromisoformat(section.date)
-        except ValueError as exc:
-            raise ChangelogError(
-                f"{path}:{section.heading_line}: [{section.version}] has invalid date "
-                f"{section.date!r}; use YYYY-MM-DD"
-            ) from exc
-
-        if not section.categories:
-            raise ChangelogError(
-                f"{path}:{section.heading_line}: [{section.version}] has no change categories"
-            )
-        for name, entries in section.categories.items():
-            if not entries:
+        else:
+            if section.date is None:
                 raise ChangelogError(
-                    f"{path}:{section.heading_line}: category {name!r} in "
-                    f"[{section.version}] is empty; remove it"
+                    f"{path}:{section.heading_line}: [{section.version}] needs a YYYY-MM-DD date"
                 )
-            for line_number, line in entries:
-                validate_entry(path, line_number, section.version, line)
+            try:
+                _dt.date.fromisoformat(section.date)
+            except ValueError as exc:
+                raise ChangelogError(
+                    f"{path}:{section.heading_line}: [{section.version}] has invalid date "
+                    f"{section.date!r}; use YYYY-MM-DD"
+                ) from exc
 
-        if section.version not in links:
+            if not section.blocks:
+                raise ChangelogError(
+                    f"{path}:{section.heading_line}: [{section.version}] has no change categories"
+                )
+
+        zh_blocks = [block for block in section.blocks if block.language == "zh"]
+        en_blocks = [block for block in section.blocks if block.language == "en"]
+        if section.blocks:
+            if not zh_blocks or not en_blocks:
+                raise ChangelogError(
+                    f"{path}:{section.heading_line}: [{section.version}] must list "
+                    "Chinese categories first and English categories below"
+                )
+            if [ZH_TO_EN[block.name] for block in zh_blocks] != [
+                block.name for block in en_blocks
+            ]:
+                raise ChangelogError(
+                    f"{path}:{section.heading_line}: English categories in "
+                    f"[{section.version}] must mirror the Chinese categories in the same order"
+                )
+
+        if section.version != "Unreleased" and section.version not in links:
             raise ChangelogError(
                 f"{path}: missing link definition for [{section.version}]"
             )
