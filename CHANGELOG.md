@@ -12,6 +12,7 @@
 
 - 下载分析默认关闭，不再在启动时自动弹窗；可在「设置 → 关于 → Download Analytics」中手动开启。<br>Download analytics is now off by default and no longer prompts on launch; you can opt in from Settings → About → Download Analytics.
 - 移除后台 App 刷新提示弹窗，后台刷新功能保持不变。<br>Removed the background app refresh prompt; background refresh itself is unchanged.
+- 启动时不再请求通知权限，改为在设置页的「更新通知」开关中手动开启；已允许通知的用户保持开启。<br>Notification permission is no longer requested on launch; enable update notifications with the Update Notifications switch in Settings. Users who already allowed notifications stay enabled.
 
 ## [2.5.1-18] - 2026-12-13
 

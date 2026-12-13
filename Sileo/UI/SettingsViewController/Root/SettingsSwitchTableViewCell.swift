@@ -18,6 +18,7 @@ class SettingsSwitchTableViewCell: UITableViewCell {
     private var labelLeadingWithIconConstraint: NSLayoutConstraint?
     var viewControllerForPresentation: UIViewController?
     var fallback = false
+    var onToggleWithControl: ((Bool, UISwitch) -> Void)?
     
     var defaultKey: String?
     var iconImage: UIImage? {
@@ -91,6 +92,10 @@ class SettingsSwitchTableViewCell: UITableViewCell {
     
     @objc public func didChange(sender: UISwitch!) {
         if let key = defaultKey {
+            if key == "UpdateNotifications", let onToggle = onToggleWithControl {
+                onToggle(sender.isOn, sender)
+                return
+            }
             if key == "DeveloperMode" && sender.isOn {
                 guard let view = viewControllerForPresentation else { return }
                 let alert = UIAlertController(title: String(localizationKey: "Developer_Mode"), message: String(localizationKey: "Developer_Mode_Explain"), preferredStyle: .alert)

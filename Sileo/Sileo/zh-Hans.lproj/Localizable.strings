@@ -163,6 +163,10 @@
 
 "Settings" = "设置";
 "Settings_Page_Title" = "设置";
+"Update_Notifications" = "更新通知";
+"Notifications_Disabled_Title" = "通知已关闭";
+"Notifications_Disabled_Message" = "请在系统设置中允许 Sileo 发送通知，以接收更新提醒。";
+"Open_Settings" = "打开设置";
 "Dark_Mode_Toggle" = "深色模式";
 "Theme" = "主题";
 "Tint_Color" = "自定义颜色";

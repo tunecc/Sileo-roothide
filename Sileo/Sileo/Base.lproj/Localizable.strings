@@ -164,6 +164,10 @@
 
 "Settings" = "Settings";
 "Settings_Page_Title" = "Settings";
+"Update_Notifications" = "Update Notifications";
+"Notifications_Disabled_Title" = "Notifications Disabled";
+"Notifications_Disabled_Message" = "Allow notifications for Sileo in Settings to receive update alerts.";
+"Open_Settings" = "Open Settings";
 "Dark_Mode_Toggle" = "Dark Mode";
 "Theme" = "Theme";
 "Tint_Color" = "Tint Color";

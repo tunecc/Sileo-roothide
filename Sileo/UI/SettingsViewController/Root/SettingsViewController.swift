@@ -9,6 +9,7 @@
 import Alderis
 import UIKit
 import Evander
+import UserNotifications
 
 class SettingsViewController: BaseSettingsViewController, ThemeSelected {
     private var authenticatedProviders: [PaymentProvider] = Array()
@@ -85,6 +86,19 @@ class SettingsViewController: BaseSettingsViewController, ThemeSelected {
             }
         }
     }
+
+    private func presentNotificationSettingsAlert() {
+        let alert = UIAlertController(title: String(localizationKey: "Notifications_Disabled_Title"),
+                                      message: String(localizationKey: "Notifications_Disabled_Message"),
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Open_Settings"), style: .default) { _ in
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                UIApplication.shared.open(url)
+            }
+        })
+        present(alert, animated: true)
+    }
 }
 
 extension SettingsViewController { // UITableViewDataSource
@@ -99,8 +113,8 @@ extension SettingsViewController { // UITableViewDataSource
         case 1: // Themes
             return 5
         case 2:
-            if #available(iOS 15, *), SystemTranslator.isPresent { return 14 }
-            return 13
+            if #available(iOS 15, *), SystemTranslator.isPresent { return 15 }
+            return 14
         case 3: // About section
             return 5
         default:
@@ -173,7 +187,7 @@ extension SettingsViewController { // UITableViewDataSource
                 fatalError("You done goofed")
             }
         case 2:
-            if indexPath.row == 13 {
+            if indexPath.row == 14 {
                 let cell = self.reusableCell(withStyle: .subtitle, reuseIdentifier: "DetailLongPressProviderCell")
                 cell.textLabel?.text = String(localizationKey: "Description Long Press")
                 cell.detailTextLabel?.text = DetailLongPressProvider.current().title
@@ -192,6 +206,36 @@ extension SettingsViewController { // UITableViewDataSource
                 cell.textLabel?.text = String(localizationKey: "Source_Management")
                 cell.detailTextLabel?.text = "\(RepoManager.shared.disabledRepoList().count)"
                 cell.accessoryType = .disclosureIndicator
+                return cell
+            }
+            if indexPath.row == 13 {
+                let cell = SettingsSwitchTableViewCell()
+                cell.amyPogLabel.text = String(localizationKey: "Update_Notifications")
+                cell.defaultKey = "UpdateNotifications"
+                cell.fallback = false
+                cell.sync()
+                cell.onToggleWithControl = { [weak self] isOn, control in
+                    guard let self = self else { return }
+                    if !isOn {
+                        UserDefaults.standard.setValue(false, forKey: "UpdateNotifications")
+                        let center = UNUserNotificationCenter.current()
+                        center.removeAllPendingNotificationRequests()
+                        center.removeAllDeliveredNotifications()
+                        UIApplication.shared.applicationIconBadgeNumber = 0
+                        return
+                    }
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, _ in
+                        DispatchQueue.main.async {
+                            if granted {
+                                UserDefaults.standard.setValue(true, forKey: "UpdateNotifications")
+                            } else {
+                                control.isOn = false
+                                UserDefaults.standard.setValue(false, forKey: "UpdateNotifications")
+                                self.presentNotificationSettingsAlert()
+                            }
+                        }
+                    }
+                }
                 return cell
             }
             let cell = SettingsSwitchTableViewCell()

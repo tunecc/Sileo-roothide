@@ -127,8 +127,17 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDe
             UIApplication.shared.setMinimumBackgroundFetchInterval(4 * 3600)
         }
         
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) {_, _ in
-            
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let defaults = UserDefaults.standard
+            let status = settings.authorizationStatus
+            let systemAuthorized = status == .authorized || status == .provisional || status == .ephemeral
+            if let stored = defaults.object(forKey: "UpdateNotifications") as? Bool {
+                if stored && !systemAuthorized {
+                    defaults.setValue(false, forKey: "UpdateNotifications")
+                }
+            } else {
+                defaults.setValue(systemAuthorized, forKey: "UpdateNotifications")
+            }
         }
         
         _ = NotificationCenter.default.addObserver(forName: SileoThemeManager.sileoChangedThemeNotification, object: nil, queue: nil) { _ in
@@ -165,7 +174,10 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDe
                 let newUpdates = PackageListManager.shared.availableUpdates().filter({ $0.1?.wantInfo != .hold }).map({ $0.0 })
                 let newPackages = PackageListManager.shared.allPackagesArray
                 if newPackages.isEmpty { return completion() }
-                
+                guard UserDefaults.standard.bool(forKey: "UpdateNotifications", fallback: false) else {
+                    return completion()
+                }
+
                 let diffUpdates = newUpdates.filter { !currentUpdates.contains($0) }
                 if diffUpdates.count > 3 {
                     let content = UNMutableNotificationContent()
