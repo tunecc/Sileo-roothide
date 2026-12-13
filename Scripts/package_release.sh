@@ -80,6 +80,7 @@ exec dpkg-deb --root-owner-group "$@"
 PACK
 chmod 755 "$project/build-deb"
 make -C "$project" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME="$theos_scheme" \
+    THEOS_PLATFORM_DEB_COMPRESSION_LEVEL=6 \
     _THEOS_PLATFORM_DPKG_DEB="$project/build-deb" _THEOS_PLATFORM_DPKG_DEB_COMPRESSION=xz
 deb="$project/packages/${id}_${version}_${arch}.deb"
 test "$(dpkg-deb -f "$deb" Package)" = "$id"
