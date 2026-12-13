@@ -155,6 +155,30 @@ extension PackageArchiveExportTests {
     }
 
     @MainActor
+    func testNewsLongPressMenuOffersArchiveDownloadOnlyWhenAvailable() throws {
+        let repo = try XCTUnwrap(RepoManager.shared.activeRepoList().first)
+        let downloadable = Package(package: "fixture.news.export", version: "2.0")
+        downloadable.sourceFile = repo.rawEntry
+        downloadable.filename = "pool/fixture.deb"
+        let unavailable = Package(package: "fixture.news.no-archive", version: "1.0")
+
+        let presenter = UIViewController()
+        let download = PackageArchiveDownload()
+
+        func menuTitles(for package: Package) throws -> [String] {
+            let controller = PackageViewController(nibName: "PackageViewController",
+                                                   bundle: Bundle(for: PackageViewController.self))
+            controller.package = package
+            return NewsViewController.packageMenuItems(for: controller, presenter: presenter,
+                                                       download: download, anchor: { nil }).map(\.title)
+        }
+
+        let downloadTitle = String(localizationKey: "Download Package")
+        XCTAssertTrue(try menuTitles(for: downloadable).contains(downloadTitle))
+        XCTAssertFalse(try menuTitles(for: unavailable).contains(downloadTitle))
+    }
+
+    @MainActor
     func testTranslationLanguageMenuShowsSelection() {
         let controller = DetailTranslationController()
         let sourceMenu = controller.languageMenu(source: true)

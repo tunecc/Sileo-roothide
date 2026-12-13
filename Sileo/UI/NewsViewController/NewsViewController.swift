@@ -25,6 +25,8 @@ class NewsViewController: SileoViewController, UICollectionViewDataSource, UICol
 
     private var sections = [Int64: [Package]]()
     private var timestamps = [Int64]()
+    private let archiveDownload = PackageArchiveDownload()
+    deinit { archiveDownload.cancel() }
 
     var dateFormatter: DateFormatter = DateFormatter()
     private var updateQueue: DispatchQueue = DispatchQueue(label: "org.coolstar.SileoStore.news-update-queue", qos: .userInitiated)
@@ -420,11 +422,25 @@ extension NewsViewController { // 3D Touch
 
 @available(iOS 13.0, *)
 extension NewsViewController {
+    static func packageMenuItems(for packageViewController: PackageActions, presenter: UIViewController,
+                                 download: PackageArchiveDownload,
+                                 anchor: @escaping () -> UIView?) -> [UIAction] {
+        var menuItems = packageViewController.actions()
+        if let packageController = packageViewController as? PackageViewController,
+           let downloadItem = packageController.archiveDownloadAction(
+               presenter: presenter, download: download, anchor: anchor) {
+            menuItems.append(downloadItem)
+        }
+        return menuItems
+    }
+
     func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
         if currentSection(indexPath.section) != .packages { return nil }
         guard let packageViewController = self.controller(indexPath: indexPath) else { return nil }
-        let menuItems = packageViewController.actions()
-        
+        let menuItems = Self.packageMenuItems(
+            for: packageViewController, presenter: self, download: archiveDownload,
+            anchor: { [weak self] in self?.collectionView?.cellForItem(at: indexPath) })
+
         return UIContextMenuConfiguration(identifier: nil,
                                           previewProvider: {
                                             packageViewController
