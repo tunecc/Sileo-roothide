@@ -5,6 +5,11 @@ umask 022
 export COPYFILE_DISABLE=1
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "python3 is required to validate CHANGELOG.md before building." >&2
+    exit 1
+fi
+python3 "$root/Scripts/changelog.py" --check
 export THEOS="${THEOS:-$HOME/theos-roothide}"
 if [[ ! -f "$THEOS/vendor/mod/roothide/package/deb.mk" ]]; then
     echo "Set THEOS to a roothide-theos checkout." >&2
