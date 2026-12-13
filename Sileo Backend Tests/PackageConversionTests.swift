@@ -10,6 +10,18 @@ final class PackageConversionTests: XCTestCase {
         XCTAssertEqual(PackageConversionMode.choices(for: nil, hasMatchingPatch: true), [])
     }
 
+    func testExplicitUpgradeAttemptsConversionOnRootHide() {
+        XCTAssertTrue(DownloadManager.shouldAttemptConversion(explicitInstall: true, queue: .upgrades, roothide: true, restricted: false))
+    }
+
+    func testConversionGateRejectsNonExplicitAndRestrictedInstalls() {
+        XCTAssertTrue(DownloadManager.shouldAttemptConversion(explicitInstall: true, queue: .installations, roothide: true, restricted: false))
+        XCTAssertFalse(DownloadManager.shouldAttemptConversion(explicitInstall: false, queue: .installations, roothide: true, restricted: false))
+        XCTAssertFalse(DownloadManager.shouldAttemptConversion(explicitInstall: true, queue: .installations, roothide: true, restricted: true))
+        XCTAssertFalse(DownloadManager.shouldAttemptConversion(explicitInstall: true, queue: .installations, roothide: false, restricted: false))
+        XCTAssertFalse(DownloadManager.shouldAttemptConversion(explicitInstall: true, queue: .uninstallations, roothide: true, restricted: false))
+    }
+
     func testDynamicPatchIsOptionalAndVersionSpecific() {
         XCTAssertEqual(PackageConversionMode.choices(for: .rootless, hasMatchingPatch: true), [.compatibility, .direct, .dynamic])
         XCTAssertEqual(PackageConversionMode.dynamic.outputVersion(for: "1:2.3-4"), "1:2.3-4~roothide")

@@ -1,0 +1,1864 @@
+# comet-execution: managed-run
+change_id: 003a0bbb-3416-41b9-a88c-64c1606b9ebd
+workflow: hotfix
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: aa02617c515b6a5dcff73327d5370d9044300d6d
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+branch_status: pending
+created_at: 2026-12-13
+verified_at: 2026-12-13
+archive_confirmation: confirmed
+archived: true
+bound_branch: main
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: ce72d83f9de571c5dcdce5eaf5dc8598882be32b2bcfa7cc76bbfbe8593215a6
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: convert-upgraded-packages
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: c0d6e872d5b5f2c82f1334eb6cfd7eee2b278800a9e11e4a4a0ed0b02437f8fb
+    input:
+      change: convert-upgraded-packages
+      changeDir: docs/openspec/changes/convert-upgraded-packages
+      workspaceBaseline:
+        ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: aa02617c515b6a5dcff73327d5370d9044300d6d
+      boundBranch: main
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-13
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+      verifiedAt: 2026-12-13
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-99a19e15ea353e9fc342cfe1226f1bea8c6b7a9c187a36d34bc4a0e815f16a50
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:1
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs: {}
+        inputHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+        outcome:
+          actionId: convert-upgraded-packages:1
+          attempt: 1
+          claimToken: portable-99a19e15ea353e9fc342cfe1226f1bea8c6b7a9c187a36d34bc4a0e815f16a50
+          inputHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+          outcomeId: c48fe0c3-7fe9-4190-9a4b-78a4fb93bd85
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/convert-upgraded-packages
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 5554db41b1943b816d8403327ab27b4dd2c81ca946ffd0254e2086d4a241b5df
+            outcomeId: c48fe0c3-7fe9-4190-9a4b-78a4fb93bd85
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/convert-upgraded-packages:3/1
+          token: portable-e904e6ff1e58c4adc85908c69b750b88482d6ab21966ac4e7236039ef01b6eb9
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:3
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+        inputHash: 99a089ef24cace596121f147a1e1894cc63e5504f5670aea7298b81e2eb96808
+        outcome:
+          actionId: convert-upgraded-packages:3
+          attempt: 1
+          claimToken: portable-e904e6ff1e58c4adc85908c69b750b88482d6ab21966ac4e7236039ef01b6eb9
+          inputHash: 99a089ef24cace596121f147a1e1894cc63e5504f5670aea7298b81e2eb96808
+          outcomeId: e1c94a9d-bfb6-4e01-a988-eb686e197afc
+          output:
+            checks:
+              - name: Regression red before fix
+                note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                  failed before the predicate change (/tmp/wcrefine-red.log).
+                result: passed
+              - name: PackageConversionTests after fix
+                note: All 27 PackageConversionTests passed, including upgrade gate and
+                  restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                result: passed
+              - name: Full Sileo backend suite
+                note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                result: passed
+              - name: RootHide release build
+                note: Scripts/build_packages.sh roothide produced
+                  out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                result: passed
+              - name: Device install identity
+                note: Installed /Applications/Sileo.app/Sileo SHA256
+                  44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                  matches the built package payload; dpkg reports org.tune.sileo
+                  2.5.1-17 iphoneos-arm64e.
+                result: passed
+              - name: Device upgrade acceptance
+                note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                  installed, chose MODIFY > Upgrade; Package preparation
+                  converted WCRefine, then installed it; dpkg reports
+                  com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                result: passed
+              - name: OpenSpec validation
+                note: comet classic openspec -- validate convert-upgraded-packages --strict
+                  reported the change is valid.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 56a98640ac186efb6e67da8e4b2bfc0c9cad5569d310ddefc056d0e6d72bff36
+            outcomeId: e1c94a9d-bfb6-4e01-a988-eb686e197afc
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-8378e533f765bc91572b3ec6d3d9e20bfc078e21682d52e697ce6ede977c8851
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:4
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+        inputHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+        outcome:
+          actionId: convert-upgraded-packages:4
+          attempt: 1
+          claimToken: portable-8378e533f765bc91572b3ec6d3d9e20bfc078e21682d52e697ce6ede977c8851
+          inputHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+          outcomeId: 50391f97-5597-40ee-a1b3-9fcabf6b6d50
+          output:
+            checks:
+              - name: PackageConversionTests (verify rerun)
+                note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                  (/tmp/wcrefine-verify-tests.log).
+                result: passed
+              - name: Full Sileo backend suite (verify rerun)
+                note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                  (/tmp/wcrefine-verify-full.log).
+                result: passed
+              - name: Diff hygiene
+                note: git diff --check exited 0 on the final working tree.
+                result: passed
+              - name: OpenSpec strict validation
+                note: comet classic openspec -- validate convert-upgraded-packages --strict
+                  reported the change is valid.
+                result: passed
+              - name: RootHide package artifact
+                note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                  e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                result: passed
+              - name: Device install identity
+                note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                  SHA256
+                  44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                  matches the packaged payload.
+                result: passed
+              - name: Device upgrade acceptance
+                note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                  preparation/Converting instead of the Not Updated alert; dpkg
+                  now reports com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                result: passed
+              - name: Independent final integration review
+                note: review_mode is off for this hotfix Run; no independent review was
+                  required. Final diff was checked manually and with git diff
+                  --check.
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 04477e7d86ef1c4446322f5f067d602d719ac54d977ecadd1f95336d8dec2387
+            outcomeId: 50391f97-5597-40ee-a1b3-9fcabf6b6d50
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-7578f52d5f3c10f7e0ba051e62eab5a0ab3577677435fc3660aebf2ad031d120
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:6
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.verify.report.evidence:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        inputHash: a5fb869e0bbef7f0d1685a0b9d7aac722c1b1d9a444007940ed3dc26d3551dde
+        outcome:
+          actionId: convert-upgraded-packages:6
+          attempt: 1
+          claimToken: portable-7578f52d5f3c10f7e0ba051e62eab5a0ab3577677435fc3660aebf2ad031d120
+          inputHash: a5fb869e0bbef7f0d1685a0b9d7aac722c1b1d9a444007940ed3dc26d3551dde
+          outcomeId: 75d319ee-e71e-43d5-8052-44f15c0eab08
+          output:
+            summary: Allow explicit upgrades of installed packages to enter the RootHide
+              conversion flow; regression test red-to-green, 62 backend tests
+              pass, built package installed on the test iPhone, and WCRefine
+              upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive the
+              change materials, delta spec and verification report, then commit
+              locally.
+            targetBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 585f63db97e675f2a68cad658246d24effb920c042f50e80d51458d89f0c2785
+            outcomeId: 75d319ee-e71e-43d5-8052-44f15c0eab08
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-7169877bb08f0dbad0ec6eec1705f4541ab72eaa47b5668313b0c5ecf8a45812
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:8
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+            hotfix.archive.prepare:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.verify.report.evidence:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        inputHash: 051456a6f045c18b70336a6e9bf1ed5b50bd22dac58a9053a8ccd84dad47f48c
+        outcome:
+          actionId: convert-upgraded-packages:8
+          attempt: 1
+          claimToken: portable-7169877bb08f0dbad0ec6eec1705f4541ab72eaa47b5668313b0c5ecf8a45812
+          inputHash: 051456a6f045c18b70336a6e9bf1ed5b50bd22dac58a9053a8ccd84dad47f48c
+          outcomeId: edb8ef5f-b677-4987-9a79-0792c0c454cc
+          output:
+            baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+            deliveryAction: local
+            deliveryPaths:
+              - Sileo Backend Tests/PackageConversionTests.swift
+              - Sileo/Backend/Download Manager/DownloadManager.swift
+            targetBranch: main
+            verifiedBranch: main
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: f657f3a52bbd7ec0ecff4933d776ce9c5b9babc9ccfaa768dd452e7acbca6a90
+            outcomeId: edb8ef5f-b677-4987-9a79-0792c0c454cc
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-bd983323afaf46670f8079459e1beb41d4ec9935a0f057188a4df97fe425614a
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: convert-upgraded-packages:9
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+            hotfix.archive.preflight:
+              baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+              targetBranch: main
+              verifiedBranch: main
+            hotfix.archive.prepare:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.verify.report.evidence:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        inputHash: 0be0b9fefe14d077baf33b9419a45498fd51bde8cf688aa5dd7d687bb720f574
+        outcome:
+          actionId: convert-upgraded-packages:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-bd983323afaf46670f8079459e1beb41d4ec9935a0f057188a4df97fe425614a
+          inputHash: 0be0b9fefe14d077baf33b9419a45498fd51bde8cf688aa5dd7d687bb720f574
+          outcomeId: c4c31acd-b70d-4c31-afd8-292c5f9de0d2
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fef9856371638d8e1eff94962f8ed2f8445aaffa727e71eb4ddda932555a80b6
+            outcomeId: c4c31acd-b70d-4c31-afd8-292c5f9de0d2
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: convert-upgraded-packages:10
+        input:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+            hotfix.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages
+            hotfix.archive.preflight:
+              baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+              targetBranch: main
+              verifiedBranch: main
+            hotfix.archive.prepare:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+            hotfix.build.execute:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.open.evidence:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+            hotfix.verify.report.evidence:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        inputHash: 74a75ed62debca3368494c053c12288d34f0268f240b81ad5d89eb6a3557da3e
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: convert-upgraded-packages
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      convert-upgraded-packages:1:
+        results: {}
+        sequence: 1
+      convert-upgraded-packages:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+              targetBranch: main
+              verifiedBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        sequence: 10
+      convert-upgraded-packages:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+        sequence: 3
+      convert-upgraded-packages:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+        sequence: 4
+      convert-upgraded-packages:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        sequence: 6
+      convert-upgraded-packages:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        sequence: 8
+      convert-upgraded-packages:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: convert-upgraded-packages
+                  changeDir: docs/openspec/changes/convert-upgraded-packages
+                  workspaceBaseline:
+                    ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: Allow explicit upgrades of installed packages to enter the RootHide
+                      conversion flow; regression test red-to-green, 62 backend
+                      tests pass, built package installed on the test iPhone,
+                      and WCRefine upgraded from 2.2-2beta18 to a converted
+                      2.2-2beta22. Archive the change materials, delta spec and
+                      verification report, then commit locally.
+                    targetBranch: main
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+              deliveryAction: local
+              deliveryPaths:
+                - Sileo Backend Tests/PackageConversionTests.swift
+                - Sileo/Backend/Download Manager/DownloadManager.swift
+              targetBranch: main
+              verifiedBranch: main
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        sequence: 9
+    waits:
+      - id: convert-upgraded-packages:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: convert-upgraded-packages
+            changeDir: docs/openspec/changes/convert-upgraded-packages
+            workspaceBaseline:
+              ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+          outputs:
+            hotfix.archive.prepare:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+        proposalHash: 31e9b56756159db2de7eca714e360c3ca8aa8ef05c2019b8452e6c73a9f50af1
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: Allow explicit upgrades of installed packages to enter the RootHide
+                conversion flow; regression test red-to-green, 62 backend tests
+                pass, built package installed on the test iPhone, and WCRefine
+                upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive
+                the change materials, delta spec and verification report, then
+                commit locally.
+              targetBranch: main
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+              ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        decision:
+          id: classic-archive-31e9b56756159db2de7eca714e360c3ca8aa8ef05c2019b8452e6c73a9f50af1-local
+          choice: local
+          proposalHash: 31e9b56756159db2de7eca714e360c3ca8aa8ef05c2019b8452e6c73a9f50af1
+    evidenceWaits:
+      - id: convert-upgraded-packages:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+        receipt:
+          ref: docs/openspec/changes/convert-upgraded-packages
+          contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+          submissionId: 8f8c4118-727f-40a4-90b1-9e1c2fda4729
+      - id: convert-upgraded-packages:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: Regression red before fix
+                  note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                    failed before the predicate change (/tmp/wcrefine-red.log).
+                  result: passed
+                - name: PackageConversionTests after fix
+                  note: All 27 PackageConversionTests passed, including upgrade gate and
+                    restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+                  result: passed
+                - name: Full Sileo backend suite
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+                  result: passed
+                - name: RootHide release build
+                  note: Scripts/build_packages.sh roothide produced
+                    out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+                  result: passed
+                - name: Device install identity
+                  note: Installed /Applications/Sileo.app/Sileo SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the built package payload; dpkg reports
+                    org.tune.sileo 2.5.1-17 iphoneos-arm64e.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                    installed, chose MODIFY > Upgrade; Package preparation
+                    converted WCRefine, then installed it; dpkg reports
+                    com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+                  result: passed
+                - name: OpenSpec validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+              ref: docs/openspec/changes/convert-upgraded-packages
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: PackageConversionTests (verify rerun)
+                  note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-tests.log).
+                  result: passed
+                - name: Full Sileo backend suite (verify rerun)
+                  note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                    (/tmp/wcrefine-verify-full.log).
+                  result: passed
+                - name: Diff hygiene
+                  note: git diff --check exited 0 on the final working tree.
+                  result: passed
+                - name: OpenSpec strict validation
+                  note: comet classic openspec -- validate convert-upgraded-packages --strict
+                    reported the change is valid.
+                  result: passed
+                - name: RootHide package artifact
+                  note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                    e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+                  result: passed
+                - name: Device install identity
+                  note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                    SHA256
+                    44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                    matches the packaged payload.
+                  result: passed
+                - name: Device upgrade acceptance
+                  note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                    preparation/Converting instead of the Not Updated alert;
+                    dpkg now reports com.qimiao.wcrefine 2.2-2beta22
+                    iphoneos-arm64e.
+                  result: passed
+                - name: Independent final integration review
+                  note: review_mode is off for this hotfix Run; no independent review was
+                    required. Final diff was checked manually and with git diff
+                    --check.
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+          contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+          submissionId: 71ef2a75-e99e-4127-95c8-f5e51daa4e81
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: convert-upgraded-packages
+              changeDir: docs/openspec/changes/convert-upgraded-packages
+              workspaceBaseline:
+                ref: 19c72a0b-e852-4bac-b5ce-22e406d76b0d
+            outputs:
+              hotfix.archive.prepare:
+                summary: Allow explicit upgrades of installed packages to enter the RootHide
+                  conversion flow; regression test red-to-green, 62 backend
+                  tests pass, built package installed on the test iPhone, and
+                  WCRefine upgraded from 2.2-2beta18 to a converted 2.2-2beta22.
+                  Archive the change materials, delta spec and verification
+                  report, then commit locally.
+                targetBranch: main
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: aa02617c515b6a5dcff73327d5370d9044300d6d
+          deliveryAction: local
+          deliveryPaths:
+            - Sileo Backend Tests/PackageConversionTests.swift
+            - Sileo/Backend/Download Manager/DownloadManager.swift
+          targetBranch: main
+          verifiedBranch: main
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          summary: Allow explicit upgrades of installed packages to enter the RootHide
+            conversion flow; regression test red-to-green, 62 backend tests
+            pass, built package installed on the test iPhone, and WCRefine
+            upgraded from 2.2-2beta18 to a converted 2.2-2beta22. Archive the
+            change materials, delta spec and verification report, then commit
+            locally.
+          targetBranch: main
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: Regression red before fix
+              note: testExplicitUpgradeAttemptsConversionOnRootHide failed with XCTAssertTrue
+                failed before the predicate change (/tmp/wcrefine-red.log).
+              result: passed
+            - name: PackageConversionTests after fix
+              note: All 27 PackageConversionTests passed, including upgrade gate and
+                restricted/non-explicit rejection (/tmp/wcrefine-green.log).
+              result: passed
+            - name: Full Sileo backend suite
+              note: 62 tests passed, 0 failures, TEST SUCCEEDED (/tmp/wcrefine-full.log).
+              result: passed
+            - name: RootHide release build
+              note: Scripts/build_packages.sh roothide produced
+                out/Sileo_2.5.1-17_roothide_arm64e.deb (3,471,728 bytes).
+              result: passed
+            - name: Device install identity
+              note: Installed /Applications/Sileo.app/Sileo SHA256
+                44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                matches the built package payload; dpkg reports org.tune.sileo
+                2.5.1-17 iphoneos-arm64e.
+              result: passed
+            - name: Device upgrade acceptance
+              note: Opened WCRefine_2.2-2beta22_016.deb in Sileo while 2.2-2beta18 was
+                installed, chose MODIFY > Upgrade; Package preparation converted
+                WCRefine, then installed it; dpkg reports com.qimiao.wcrefine
+                2.2-2beta22 iphoneos-arm64e.
+              result: passed
+            - name: OpenSpec validation
+              note: comet classic openspec -- validate convert-upgraded-packages --strict
+                reported the change is valid.
+              result: passed
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/convert-upgraded-packages
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 89e00845a34b2c05fb902cc9481bc62c446217d2a81401f4730456a152ddb6a1
+          ref: docs/openspec/changes/convert-upgraded-packages
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: 08ea0b989d07df9c306739e07b6331489792e563a1187fb3b8beab9a6b803f49
+          ref: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: PackageConversionTests (verify rerun)
+              note: 27 tests passed, 0 failures, TEST SUCCEEDED
+                (/tmp/wcrefine-verify-tests.log).
+              result: passed
+            - name: Full Sileo backend suite (verify rerun)
+              note: 62 tests passed, 0 failures, TEST SUCCEEDED
+                (/tmp/wcrefine-verify-full.log).
+              result: passed
+            - name: Diff hygiene
+              note: git diff --check exited 0 on the final working tree.
+              result: passed
+            - name: OpenSpec strict validation
+              note: comet classic openspec -- validate convert-upgraded-packages --strict
+                reported the change is valid.
+              result: passed
+            - name: RootHide package artifact
+              note: out/Sileo_2.5.1-17_roothide_arm64e.deb, 3,471,728 bytes, SHA256
+                e65fbff11efdf8deb4ab8ab2dd72eb007ed41df9dfdbf84a76407847c3dde119.
+              result: passed
+            - name: Device install identity
+              note: dpkg reports org.tune.sileo 2.5.1-17 iphoneos-arm64e; installed binary
+                SHA256
+                44a45eecdaabd947a6d456c44b5833975a5f4355120375e37f11fa90ddcd87bf
+                matches the packaged payload.
+              result: passed
+            - name: Device upgrade acceptance
+              note: MODIFY > Upgrade on WCRefine_2.2-2beta22_016.deb showed Package
+                preparation/Converting instead of the Not Updated alert; dpkg
+                now reports com.qimiao.wcrefine 2.2-2beta22 iphoneos-arm64e.
+              result: passed
+            - name: Independent final integration review
+              note: review_mode is off for this hotfix Run; no independent review was
+                required. Final diff was checked manually and with git diff
+                --check.
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-13-convert-upgraded-packages-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: db09bf21c3aeaeb7fadc6498a346368c7bf56ef2827113cb11936bda8d2c00b7
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

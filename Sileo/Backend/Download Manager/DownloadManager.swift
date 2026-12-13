@@ -1344,6 +1344,10 @@ final class DownloadManager {
     
 
     
+    static func shouldAttemptConversion(explicitInstall: Bool, queue: DownloadManagerQueue, roothide: Bool, restricted: Bool) -> Bool {
+        explicitInstall && (queue == .installations || queue == .upgrades) && roothide && !restricted
+    }
+
     public func add(package: Package, queue: DownloadManagerQueue, explicitInstall: Bool = false, approved: Bool = false, completion: (() -> Void)?=nil) {
         NSLog("SileoLog: addPackage=\(package.name), queue=\(queue.rawValue), approved=\(approved) package=\(package.package), repo=\(package.sourceRepo?.url) depends=\(package.rawControl["depends"]) arch=\(package.architecture)")
 //        Thread.callStackSymbols.forEach{NSLog("SileoLog: callstack=\($0)")}
@@ -1360,15 +1364,15 @@ final class DownloadManager {
         
         if queue != .uninstallations && queue != .uninstalldeps {
             if !checkRootHide(package) {
-                
+
                 if Bootstrap.roothide && package.tags.contains(.roothide) && FileManager.default.fileExists(atPath: jbroot("/usr/lib/libroot.dylib")) {
                     NSLog("SileoLog: roothide suppport: \(package.package)")
                     self.downloadDeb(package:package, msg: String(localizationKey: "Loading"), handler: self.checkRootlessV2)
                     return
                 }
-                
+
                 let restricted = ["apt.procurs.us", "ellekit.space"].contains(package.sourceRepo?.url?.host)
-                if explicitInstall && queue == .installations && Bootstrap.roothide && !restricted {
+                if DownloadManager.shouldAttemptConversion(explicitInstall: explicitInstall, queue: queue, roothide: Bootstrap.roothide, restricted: restricted) {
                     self.enqueueConversion(package, completion: completion)
                 } else {
                     DispatchQueue.main.async {

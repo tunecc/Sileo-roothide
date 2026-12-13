@@ -1,0 +1,35 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "convert-upgraded-packages",
+    "actionId": "convert-upgraded-packages:9",
+    "attempt": 1,
+    "inputHash": "0be0b9fefe14d077baf33b9419a45498fd51bde8cf688aa5dd7d687bb720f574",
+    "claimToken": "portable-bd983323afaf46670f8079459e1beb41d4ec9935a0f057188a4df97fe425614a"
+  },
+  "activeRef": "docs/openspec/changes/convert-upgraded-packages",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages",
+  "stateRef": "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/design.md",
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/proposal.md",
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/specs/package-conversion/spec.md",
+    "docs/openspec/changes/archive/2026-12-13-convert-upgraded-packages/tasks.md",
+    "docs/openspec/specs/package-conversion/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/convert-upgraded-packages/.comet/archive-requirements.json",
+    "docs/openspec/changes/convert-upgraded-packages/.openspec.yaml",
+    "docs/openspec/changes/convert-upgraded-packages/design.md",
+    "docs/openspec/changes/convert-upgraded-packages/proposal.md",
+    "docs/openspec/changes/convert-upgraded-packages/specs/package-conversion/spec.md",
+    "docs/openspec/changes/convert-upgraded-packages/tasks.md"
+  ]
+}
