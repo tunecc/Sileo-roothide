@@ -77,8 +77,10 @@ class PackageQueueButton: PackageButton {
     }
 
     @available(iOS 15, *)
-    func detailActions(for package: Package, translation: UIMenu?) -> [UIMenuElement] {
-        let installed = PackageListManager.shared.installedPackage(identifier: package.package)
+    func detailActions(for package: Package, translation: UIMenu?,
+                       installedPackageOverride: Package? = nil,
+                       blockActionOverride: UpdateBlockAction? = nil) -> [UIMenuElement] {
+        let installed = installedPackageOverride ?? PackageListManager.shared.installedPackage(identifier: package.package)
         let candidates = RepoManager.shared.activeRepoList().flatMap { $0.allVersions(identifier: package.package, ignoreArch: true) }
         let choices = installVersions(for: package, candidates: candidates)
         let archives = archiveVersions(for: package, candidates: [package] + candidates)
@@ -140,17 +142,17 @@ class PackageQueueButton: PackageButton {
             button.viewControllerForPresentation?.show(reader, sender: button)
         })
         var tools = [UIMenuElement]()
-        let blocked = UpdateBlockManager.shared.rule(for: package.package) != nil
-        let rules = blockItems(for: package).map { item in
-            UIAction(title: item.title, image: item.image) { [weak self] _ in
-                guard let self = self, self.package === package,
-                      let current = self.blockItems(for: package).first(where: { $0.title == item.title }) else { return }
-                current.handler()
-            }
-        }
-        if blocked { tools.append(contentsOf: rules) }
-        else if !rules.isEmpty {
-            tools.append(UIMenu(title: String(localizationKey: "Block Updates"), image: UIImage(systemName: "hand.raised"), children: rules))
+        let blockAction = blockActionOverride ?? updateBlockAction(for: installed)
+        if installed != nil || blockActionOverride != nil {
+            let entry = blockAction.entry
+            let blockTitle = entry == .unblock ? blockAction.unblockTitle : blockAction.entryTitle
+            let blockImage = entry == .unblock ? "hand.raised.slash" : "hand.raised"
+            tools.append(UIAction(title: blockTitle, image: UIImage(systemName: blockImage)) { [weak self] _ in
+                guard let self, self.package === package else { return }
+                blockAction.perform(entry, sourceView: self) { sheet in
+                    self.viewControllerForPresentation?.present(sheet, animated: true)
+                }
+            })
         }
         if !archives.sections.isEmpty {
             tools.append(action("Download Package", "arrow.down.circle") { button in
@@ -363,7 +365,8 @@ class PackageQueueButton: PackageButton {
         self.setTitle(title.uppercased(), for: .normal)
     }
     
-    func actionItems() -> [CSActionItem] {
+    func actionItems(installedPackageOverride: Package? = nil,
+                     blockActionOverride: UpdateBlockAction? = nil) -> [CSActionItem] {
         guard let package = self.package else {
                 return []
         }
@@ -386,8 +389,9 @@ class PackageQueueButton: PackageButton {
         
         if downloadManager.queueRunning { return [] }
 
+        let effectiveInstalled = installedPackageOverride ?? PackageListManager.shared.installedPackage(identifier: package.package)
         //self.installedPackage may not be ready yet
-        if let installedPackage = PackageListManager.shared.installedPackage(identifier: package.package) {
+        if let installedPackage = effectiveInstalled {
             if !package.commercial || (paymentInfo?.available ?? false) {
                 var repo: Repo?
                 for repoEntry in RepoManager.shared.repoList where
@@ -438,52 +442,31 @@ class PackageQueueButton: PackageButton {
         }
         actionItems.append(copyBundleIDAction)
 
-        return actionItems + blockItems(for: package)
-    }
-
-    private func blockItems(for package: Package) -> [CSActionItem] {
-        var actionItems = [CSActionItem]()
-        // App-layer update block (not dpkg hold)
-        if PackageListManager.shared.installedPackage(identifier: package.package) != nil {
-            if UpdateBlockManager.shared.rule(for: package.package) != nil {
-                let unblock = CSActionItem(
-                    title: String(localizationKey: "Package_Block_Update_Unblock"),
-                    image: UIImage(systemNameOrNil: "hand.raised.slash"),
-                    style: .default
-                ) {
-                    UpdateBlockManager.shared.unblock(packageID: package.package)
-                    NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                }
-                actionItems.append(unblock)
-            } else {
-                let permanent = CSActionItem(
-                    title: String(localizationKey: "Package_Block_Update_Permanent_Only"),
-                    image: UIImage(systemNameOrNil: "hand.raised"),
-                    style: .default
-                ) {
-                    UpdateBlockManager.shared.blockPermanently(packageID: package.package)
-                    NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                }
-                actionItems.append(permanent)
-
-                if let newest = PackageListManager.shared.newestPackage(identifier: package.package),
-                   let installed = PackageListManager.shared.installedPackage(identifier: package.package),
-                   DpkgWrapper.isVersion(newest.version, greaterThan: installed.version) {
-                    let title = String(format: String(localizationKey: "Package_Block_Update_This_Version"), newest.version)
-                    let maxBlock = CSActionItem(
-                        title: title,
-                        image: UIImage(systemNameOrNil: "hand.raised.fill"),
-                        style: .default
-                    ) {
-                        UpdateBlockManager.shared.blockMaxVersion(packageID: package.package, version: newest.version)
-                        NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                    }
-                    actionItems.append(maxBlock)
-                }
+        let blockAction = blockActionOverride ?? updateBlockAction(for: effectiveInstalled)
+        guard effectiveInstalled != nil else {
+            return actionItems
+        }
+        let entry = blockAction.entry
+        let blockTitle = entry == .unblock ? blockAction.unblockTitle : blockAction.entryTitle
+        let blockImage = entry == .unblock ? "hand.raised.slash" : "hand.raised"
+        let blockItem = CSActionItem(title: blockTitle, image: UIImage(systemNameOrNil: blockImage), style: .default) { [weak self] in
+            guard let self, self.package === package else { return }
+            blockAction.perform(entry, sourceView: self) { sheet in
+                self.viewControllerForPresentation?.present(sheet, animated: true)
             }
         }
+        actionItems.append(blockItem)
 
         return actionItems
+    }
+
+    func updateBlockAction(for installedPackage: Package?) -> UpdateBlockAction {
+        let identifier = installedPackage?.package ?? package?.package ?? ""
+        return UpdateBlockAction(
+            packageID: identifier,
+            installedVersion: installedPackage?.version,
+            candidatePackage: UpdateBlockAction.candidate(for: identifier)
+        )
     }
     
     private func addRepo(_ source: ProvisionalRepo) {

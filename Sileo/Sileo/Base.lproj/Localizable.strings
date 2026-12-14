@@ -68,11 +68,10 @@
 "Package_Hold_Disable_Action" = "Stop Ignoring Updates";
 "Package_Wishlist_Add" = "Add to Wishlist";
 "Package_Wishlist_Remove" = "Remove from Wishlist";
-"Package_Block_Update_Action" = "Block Updates…";
+"Package_Block_Update_Action" = "Block Updates";
 "Package_Block_Update_Permanent" = "Block Permanently";
 "Package_Block_Update_This_Version" = "Block This Version (%@)";
 "Package_Block_Update_Unblock" = "Unblock Updates";
-"Package_Block_Update_Permanent_Only" = "Block Updates Permanently";
 "Blocked_Updates_Title" = "Blocked Updates";
 "Blocked_Updates_Empty" = "No Blocked Updates";
 "Blocked_Updates_Clear_All" = "Clear All";
@@ -394,7 +393,6 @@
 "Unsupported Language Pair" = "Unsupported Language Pair";
 "Translating…" = "Translating…";
 "View Package Info" = "View Package Info";
-"Block Updates" = "Block Updates";
 "Choose Install Version" = "Choose Install Version";
 "Choose Download Version" = "Choose Download Version";
 "Current Local Version" = "Current Selection: Local Version";

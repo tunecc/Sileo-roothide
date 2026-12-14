@@ -722,7 +722,14 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             let shareButton = self.shareButton else {
             return
         }
-        
+        self.present(shareMenu(for: package, shareButton: shareButton), animated: true)
+    }
+
+    /// Builds the detail action sheet. Kept separate from presentation so the
+    /// menu entries can be verified without showing a sheet on screen.
+    func shareMenu(for package: Package, shareButton: UIButton,
+                   installedPackageOverride: Package? = nil,
+                   blockActionOverride: UpdateBlockAction? = nil) -> UIAlertController {
         let sharePopup = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         let shareAction = UIAlertAction(title: String(localizationKey: "Package_Share_Action"), style: .default) { _ in
             var packageString = "\(package.name ?? package.package) - \(URLManager.url(package: package.package))"
@@ -804,47 +811,25 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         }
 
         // App-layer block updates (separate from dpkg hold above)
-        if let installedPackage = installedPackage {
-            if UpdateBlockManager.shared.rule(for: package.package) != nil {
-                let unblockApp = UIAlertAction(title: String(localizationKey: "Package_Block_Update_Unblock"), style: .default) { _ in
-                    UpdateBlockManager.shared.unblock(packageID: package.package)
-                    NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
+        if let installedPackage = installedPackageOverride ?? installedPackage {
+            let blockAction = blockActionOverride ?? UpdateBlockAction(
+                packageID: package.package,
+                installedVersion: installedPackage.version,
+                candidatePackage: UpdateBlockAction.candidate(for: package.package)
+            )
+            if blockAction.isBlocked {
+                let unblockApp = UIAlertAction(title: blockAction.unblockTitle, style: .default) { _ in
+                    blockAction.unblock()
                 }
                 sharePopup.addAction(unblockApp)
             } else {
-                var candidateVersion: String?
-                if let newest = PackageListManager.shared.newestPackage(identifier: package.package),
-                   DpkgWrapper.isVersion(newest.version, greaterThan: installedPackage.version) {
-                    candidateVersion = newest.version
-                }
-                if let candidateVersion {
-                    let blockMenu = UIAlertAction(title: String(localizationKey: "Package_Block_Update_Action"), style: .default) { _ in
-                        let sheet = UIAlertController(title: String(localizationKey: "Package_Block_Update_Action"),
-                                                      message: nil,
-                                                      preferredStyle: .actionSheet)
-                        sheet.addAction(UIAlertAction(title: String(localizationKey: "Package_Block_Update_Permanent"), style: .default) { _ in
-                            UpdateBlockManager.shared.blockPermanently(packageID: package.package)
-                            NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                        })
-                        let verTitle = String(format: String(localizationKey: "Package_Block_Update_This_Version"), candidateVersion)
-                        sheet.addAction(UIAlertAction(title: verTitle, style: .default) { _ in
-                            UpdateBlockManager.shared.blockMaxVersion(packageID: package.package, version: candidateVersion)
-                            NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                        })
-                        sheet.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel))
-                        if UIDevice.current.userInterfaceIdiom == .pad {
-                            sheet.popoverPresentationController?.sourceView = shareButton
-                        }
+                let blockMenu = UIAlertAction(title: blockAction.entryTitle, style: .default) { [weak self] _ in
+                    guard let self else { return }
+                    blockAction.perform(.block, sourceView: self.shareButton) { sheet in
                         self.present(sheet, animated: true)
                     }
-                    sharePopup.addAction(blockMenu)
-                } else {
-                    let permanentOnly = UIAlertAction(title: String(localizationKey: "Package_Block_Update_Permanent_Only"), style: .default) { _ in
-                        UpdateBlockManager.shared.blockPermanently(packageID: package.package)
-                        NotificationCenter.default.post(name: PackageListManager.prefsNotification, object: nil)
-                    }
-                    sharePopup.addAction(permanentOnly)
                 }
+                sharePopup.addAction(blockMenu)
             }
         }
 
@@ -868,7 +853,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
         if let tintColor = depictionView?.tintColor {
             sharePopup.view.tintColor = tintColor
         }
-        self.present(sharePopup, animated: true)
+        return sharePopup
     }
 
     func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {

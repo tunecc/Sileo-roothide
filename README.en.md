@@ -12,7 +12,7 @@ This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/
 - **Download and share archives.** Long-press in package details or search results to download the original `.deb` and save or share it with the iOS share sheet.
 - **Choose versions across sources.** Long-press Install or Modify to see versions of the same tweak from enabled sources and choose one to install or download.
 - **Queue progress.** Every install and uninstall batch shows its prepare, download, convert, install or uninstall, and finish phases.
-- **Block updates.** Block all updates for a tweak or skip only the current version; rules survive reinstalling Sileo.
+- **Block updates.** One **Block Updates** entry lets you choose permanent blocking or blocking the current version; with no newer version available it blocks permanently. Rules survive reinstalling Sileo.
 - **Description translation.** Package details support full-page translation, translation only, and bilingual comparison, and you can choose whether Sileo or an external tweak handles a long press.
 - **Installed file tree.** Installed files appear as a tree with sizes; copy a path or open it in Filza or Fila.
 - **Source management.** Search, disable, and export sources; timeouts and website errors have separate auto-disable settings, and HTTP 522 can be classified either way.
@@ -47,7 +47,7 @@ This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/
 
 ## Choose which updates to see
 
-From the updates list, installed list, or package details, you can **block all updates** for a tweak or **skip the current update**. For example, if you have 1.0 installed and skip 1.1, Sileo will still notify you when 1.2 appears. The rule applies to the updates list, badge count, and **Upgrade All**. You can still install a specific version manually. Open **Settings → Blocked Updates** to review your rules or swipe left to unblock a package.
+From the updates list, installed list, or package details, tap **Block Updates** for a tweak and choose **Block Permanently** or **Block This Version**; with no newer version available, it blocks permanently. For example, if you have 1.0 installed and block 1.1, Sileo will still notify you when 1.2 appears. The rule applies to the updates list, badge count, and **Upgrade All**. You can still install a specific version manually. Open **Settings → Blocked Updates** to review your rules or swipe left to unblock a package.
 
 ## On iPad
 
