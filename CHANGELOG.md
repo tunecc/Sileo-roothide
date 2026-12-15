@@ -4,7 +4,7 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；六类变更与 2.0.0 规范一致。版本号使用 Debian 风格：`上游版本-包修订号`（例如 `2.5.1-18`），不采用 Semantic Versioning；Git 发布标签使用 `v` 前缀（例如 `v2.5.1-18`），包版本和本文件版本节仍写 `2.5.1-18`。
 
-每个版本先列中文分类和条目，空行之后再列对应的英文分类（`Added`、`Changed`、`Deprecated`、`Removed`、`Fixed`、`Security`）和条目；两种语言表达同一组用户可见变化。这里只记录用户可见的变化，不粘贴 git log。发布前运行 `python3 Scripts/changelog.py --check`，并用 `python3 Scripts/changelog.py --notes <版本> --github` 生成 GitHub Release 正文（更新内容、环境表和 SHA 占位）；生成的正文会在中文块与英文块之间插入 `---` 分割线，本文件内不加。
+每个版本先列中文分类和条目，空行之后再列对应的英文分类（`Added`、`Changed`、`Deprecated`、`Removed`、`Fixed`、`Security`）和条目；两种语言表达同一组用户可见变化。这里只记录用户可见的变化，不粘贴 git log。发布前运行 `python3 Scripts/changelog.py --check`，并用 `python3 Scripts/changelog.py --notes <版本>` 生成 GitHub Release 正文；生成的正文会在中文块与英文块之间插入 `---` 分割线，本文件内不加。Release 正文只写更新内容，不再附环境表、验证状态或 SHA-256。
 
 ## [Unreleased]
 

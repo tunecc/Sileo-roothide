@@ -330,29 +330,6 @@ def render_notes(section: VersionSection) -> str:
     return "\n".join(lines)
 
 
-def render_github_body(section: VersionSection) -> str:
-    version = section.version
-    notes = render_notes(section)
-    template = f"""
-适用于 iOS 15 及以上。请按设备的越狱环境选择一个安装包。
-
-| 越狱环境 | 安装包后缀 | 验证状态 |
-| --- | --- | --- |
-| 传统 rootful | `rootful_arm.deb` | 待填写 |
-| 标准 rootless | `rootless_arm64.deb` | 待填写 |
-| RootHide | `roothide_arm64e.deb` | 待填写 |
-
-**SHA-256**
-
-```text
-<SHA-256>  Sileo_{version}_rootful_arm.deb
-<SHA-256>  Sileo_{version}_rootless_arm64.deb
-<SHA-256>  Sileo_{version}_roothide_arm64e.deb
-```
-"""
-    return f"{notes}\n{template}" if notes else template.lstrip("\n")
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Validate CHANGELOG.md and extract per-version release notes."
@@ -378,19 +355,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--version",
         help="Override MARKETING_VERSION for --check; useful for standalone tests.",
     )
-    parser.add_argument(
-        "--github",
-        action="store_true",
-        help="With --notes, append the GitHub Release environment table and SHA placeholders.",
-    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.github and not args.notes:
-        print("error: --github requires --notes VERSION", file=sys.stderr)
-        return 2
 
     root = args.root.resolve()
     path = root / "CHANGELOG.md"
@@ -413,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ChangelogError(
                 f"{path}: no section for version {args.notes}; available: {available}"
             )
-        print(render_github_body(section) if args.github else render_notes(section))
+        print(render_notes(section))
         return 0
     except ChangelogError as exc:
         print(f"error: {exc}", file=sys.stderr)

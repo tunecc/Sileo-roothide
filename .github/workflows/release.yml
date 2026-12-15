@@ -90,7 +90,7 @@ jobs:
       - name: Generate release notes
         run: |
           VERSION="${RELEASE_TAG#v}"
-          python3 Scripts/changelog.py --notes "$VERSION" --github > out/release-notes.md
+          python3 Scripts/changelog.py --notes "$VERSION" > out/release-notes.md
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
