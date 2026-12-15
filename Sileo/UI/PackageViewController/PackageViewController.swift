@@ -902,9 +902,9 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     }
     
     @available (iOS 13.0, *)
-    func actions() -> [UIAction] {
+    func actions(presenter: UIViewController? = nil, anchor: UIView? = nil) -> [UIAction] {
         _ = self.view
-        return downloadButton.actionItems().map({ $0.action() })
+        return downloadButton.actionItems(presenter: presenter, anchor: anchor).map({ $0.action() })
     }
 
     /// Menu item for hosts that present list context menus (for example the

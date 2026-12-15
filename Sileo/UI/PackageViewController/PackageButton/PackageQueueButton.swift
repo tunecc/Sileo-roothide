@@ -366,7 +366,9 @@ class PackageQueueButton: PackageButton {
     }
     
     func actionItems(installedPackageOverride: Package? = nil,
-                     blockActionOverride: UpdateBlockAction? = nil) -> [CSActionItem] {
+                     blockActionOverride: UpdateBlockAction? = nil,
+                     presenter: UIViewController? = nil,
+                     anchor: UIView? = nil) -> [CSActionItem] {
         guard let package = self.package else {
                 return []
         }
@@ -449,10 +451,11 @@ class PackageQueueButton: PackageButton {
         let entry = blockAction.entry
         let blockTitle = entry == .unblock ? blockAction.unblockTitle : blockAction.entryTitle
         let blockImage = entry == .unblock ? "hand.raised.slash" : "hand.raised"
-        let blockItem = CSActionItem(title: blockTitle, image: UIImage(systemNameOrNil: blockImage), style: .default) { [weak self] in
+        let blockItem = CSActionItem(title: blockTitle, image: UIImage(systemNameOrNil: blockImage), style: .default) { [weak self, weak presenter, weak anchor] in
             guard let self, self.package === package else { return }
-            blockAction.perform(entry, sourceView: self) { sheet in
-                self.viewControllerForPresentation?.present(sheet, animated: true)
+            let target = presenter ?? self.viewControllerForPresentation
+            blockAction.perform(entry, sourceView: anchor ?? self) { sheet in
+                target?.present(sheet, animated: true)
             }
         }
         actionItems.append(blockItem)

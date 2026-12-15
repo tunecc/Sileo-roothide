@@ -376,7 +376,7 @@ extension SettingsViewController { // UITableViewDataSource
             } else if indexPath.row == 12 {
                 let vc = BlockedUpdatesViewController(style: .grouped)
                 self.navigationController?.pushViewController(vc, animated: true)
-            } else if indexPath.row == 13 {
+            } else if indexPath.row == 14 {
                 navigationController?.pushViewController(DetailLongPressSettingsController(style: .grouped), animated: true)
             }
         case 3: // About section
@@ -1991,7 +1991,7 @@ final class DisabledSourcesViewController: BaseSettingsViewController {
     }
 }
 
-private final class DetailLongPressSettingsController: UITableViewController {
+final class DetailLongPressSettingsController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = String(localizationKey: "Description Long Press")

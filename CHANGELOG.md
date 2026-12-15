@@ -8,6 +8,18 @@
 
 ## [Unreleased]
 
+## [2.5.1-21] - 2026-12-15
+
+### 修复
+
+- 修复在更新列表等长按菜单中点击「屏蔽更新」不弹出范围选择的问题。
+- 修复设置页点击「长按描述翻译」没有反应的问题。
+
+### Fixed
+
+- Fixed Block Updates in long-press menus such as the updates list not showing the blocking options.
+- Fixed tapping Long-Press Translation in Settings doing nothing.
+
 ## [2.5.1-20] - 2026-12-14
 
 ### 变更
@@ -102,7 +114,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-20...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...HEAD
+[2.5.1-21]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-20...2.5.1-21
 [2.5.1-20]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-19...2.5.1-20
 [2.5.1-19]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-18...2.5.1-19
 [2.5.1-18]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-16...2.5.1-18

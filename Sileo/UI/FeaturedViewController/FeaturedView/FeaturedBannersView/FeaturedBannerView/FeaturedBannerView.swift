@@ -124,7 +124,8 @@ class FeaturedBannerViewInteractionDelegate: NSObject, UIContextMenuInteractionD
     
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
         if let viewController = bannerView.previewDelegate?.viewController(bannerView: bannerView) {
-            let actions = (viewController as? PackageViewController)?.actions() ?? []
+            let actions = (viewController as? PackageViewController)?.actions(
+                presenter: bannerView.previewDelegate?.parentViewController, anchor: bannerView) ?? []
             
             return UIContextMenuConfiguration(identifier: nil, previewProvider: {
                 viewController

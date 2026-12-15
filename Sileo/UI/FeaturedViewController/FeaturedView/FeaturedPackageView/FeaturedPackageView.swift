@@ -289,7 +289,7 @@ extension FeaturedPackageView: UIContextMenuInteractionDelegate {
         if let package = self.packageObject {
             let packageViewController = NativePackageViewController.viewController(for: package)
             
-            let actions = packageViewController.actions()
+            let actions = packageViewController.actions(presenter: parentViewController, anchor: self)
             
             return UIContextMenuConfiguration(identifier: nil, previewProvider: {
                 packageViewController

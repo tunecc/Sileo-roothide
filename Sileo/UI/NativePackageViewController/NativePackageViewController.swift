@@ -10,7 +10,7 @@ import UIKit
 
 protocol PackageActions: UIViewController {
     @available (iOS 13.0, *)
-    func actions() -> [UIAction]
+    func actions(presenter: UIViewController?, anchor: UIView?) -> [UIAction]
 }
 
 class NativePackageViewController {

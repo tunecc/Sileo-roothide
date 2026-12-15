@@ -425,7 +425,7 @@ extension NewsViewController {
     static func packageMenuItems(for packageViewController: PackageActions, presenter: UIViewController,
                                  download: PackageArchiveDownload,
                                  anchor: @escaping () -> UIView?) -> [UIAction] {
-        var menuItems = packageViewController.actions()
+        var menuItems = packageViewController.actions(presenter: presenter, anchor: anchor())
         if let packageController = packageViewController as? PackageViewController,
            let downloadItem = packageController.archiveDownloadAction(
                presenter: presenter, download: download, anchor: anchor) {

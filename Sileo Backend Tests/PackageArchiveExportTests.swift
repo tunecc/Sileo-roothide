@@ -215,6 +215,35 @@ extension PackageArchiveExportTests {
         XCTAssertEqual(reopened.languageMenu(source: true).subtitle, String(localizationKey: "Detect Language"))
     }
 
+    @MainActor
+    func testLongPressSettingsRowOpensProviderChooserAndPersistsSelection() throws {
+        let settings = SettingsViewController(style: .grouped)
+        let nav = UINavigationController(rootViewController: settings)
+        let table = UITableView()
+        settings.tableView(table, didSelectRowAt: IndexPath(row: 14, section: 2))
+        let chooser = try XCTUnwrap(nav.topViewController as? DetailLongPressSettingsController,
+                                    "The long-press translation row must open its provider chooser")
+
+        let previous = UserDefaults.standard.string(forKey: "DetailLongPressProvider")
+        defer {
+            if let previous {
+                UserDefaults.standard.set(previous, forKey: "DetailLongPressProvider")
+            } else {
+                UserDefaults.standard.removeObject(forKey: "DetailLongPressProvider")
+            }
+        }
+        chooser.tableView(table, didSelectRowAt: IndexPath(row: 1, section: 0))
+        XCTAssertEqual(DetailLongPressProvider.current(), .sileo)
+        chooser.tableView(table, didSelectRowAt: IndexPath(row: 0, section: 0))
+        XCTAssertEqual(DetailLongPressProvider.current(), .external)
+
+        let other = SettingsViewController(style: .grouped)
+        let otherNav = UINavigationController(rootViewController: other)
+        other.tableView(table, didSelectRowAt: IndexPath(row: 13, section: 2))
+        XCTAssertTrue(otherNav.topViewController === other,
+                      "The update notifications switch row must not open the translation chooser")
+    }
+
     @available(iOS 15, *)
     @MainActor
     func testLongPressProviderSwitchKeepsExternalGesture() throws {

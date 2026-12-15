@@ -771,7 +771,7 @@ extension PackageListViewController {
             return nil
         }
         
-        var menuItems = pvc.actions()
+        var menuItems = pvc.actions(presenter: self, anchor: collectionView.cellForItem(at: indexPath))
         if let packageVC = pvc as? PackageViewController,
            let downloadItem = packageVC.archiveDownloadAction(presenter: self, download: archiveDownload, anchor: { [weak self] in
                self?.collectionView?.cellForItem(at: indexPath)

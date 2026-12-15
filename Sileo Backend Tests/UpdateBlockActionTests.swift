@@ -140,6 +140,15 @@ final class UpdateBlockActionTests: XCTestCase {
     }
 }
 
+private final class PresenterSpy: UIViewController {
+    private(set) var presented: UIViewController?
+
+    override func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
+        presented = viewControllerToPresent
+        completion?()
+    }
+}
+
 final class UpdateBlockMenuTests: XCTestCase {
     private func installed(_ id: String, version: String) -> Package {
         let package = Package(package: id, version: version)
@@ -210,6 +219,58 @@ final class UpdateBlockMenuTests: XCTestCase {
         )
         blockItem.handler()
         XCTAssertEqual(manager.rule(for: id)?.mode, .permanent)
+    }
+
+    @MainActor
+    func testBlockMenuItemPresentsRangeSheetOnProvidedPresenter() throws {
+        let id = "fixture.block.menu.presenter.\(UUID().uuidString)"
+        let installed = installed(id, version: "1.0")
+        let button = PackageQueueButton()
+        button.package = installed
+        let manager = UpdateBlockManager(
+            defaults: UserDefaults(suiteName: "UpdateBlockMenuPresenterTests.\(UUID().uuidString)")!,
+            storeURL: nil
+        )
+        let action = UpdateBlockAction(packageID: id, installedVersion: installed.version,
+                                       candidateVersion: "1.1", manager: manager)
+        let host = PresenterSpy()
+        let anchor = UIView()
+        let item = try XCTUnwrap(
+            button.actionItems(installedPackageOverride: installed, blockActionOverride: action,
+                               presenter: host, anchor: anchor)
+                .first { $0.title == action.entryTitle }
+        )
+        item.handler()
+        let sheet = try XCTUnwrap(host.presented as? UIAlertController,
+                                  "A list menu must present the range sheet on its host controller")
+        XCTAssertEqual(sheet.actions.map(\.title), action.choices.map(\.title))
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertTrue(sheet.popoverPresentationController?.sourceView === anchor)
+        }
+        XCTAssertNil(manager.rule(for: id), "Presenting the range sheet must not write a rule before selection")
+    }
+
+    @MainActor
+    func testBlockMenuItemFallsBackToButtonPresenterForDetailPage() throws {
+        let id = "fixture.block.menu.fallback.\(UUID().uuidString)"
+        let installed = installed(id, version: "1.0")
+        let button = PackageQueueButton()
+        button.package = installed
+        let fallback = PresenterSpy()
+        button.viewControllerForPresentation = fallback
+        let manager = UpdateBlockManager(
+            defaults: UserDefaults(suiteName: "UpdateBlockMenuFallbackTests.\(UUID().uuidString)")!,
+            storeURL: nil
+        )
+        let action = UpdateBlockAction(packageID: id, installedVersion: installed.version,
+                                       candidateVersion: "1.1", manager: manager)
+        let item = try XCTUnwrap(
+            button.actionItems(installedPackageOverride: installed, blockActionOverride: action)
+                .first { $0.title == action.entryTitle }
+        )
+        item.handler()
+        let sheet = try XCTUnwrap(fallback.presented as? UIAlertController)
+        XCTAssertEqual(sheet.actions.map(\.title), action.choices.map(\.title))
     }
 
     @MainActor
