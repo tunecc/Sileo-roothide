@@ -122,10 +122,52 @@ struct UpdateBlockAction {
         ]
     }
 
-    /// Applies one row from `choices`. Cancel rows have no scope and do nothing.
+    /// Applies one row from `choices`. Cancel rows and stale menus (a rule was
+    /// created after the menu opened) do nothing, so they cannot overwrite a rule.
     func select(_ choice: Choice) {
-        guard let scope = choice.scope else { return }
+        guard !isBlocked, let scope = choice.scope else { return }
         apply(scope)
+    }
+
+
+    @available(iOS 13.0, *)
+    private func scopeImageName(for scope: Scope) -> String {
+        switch scope {
+        case .permanent:
+            return "hand.raised"
+        case .version:
+            return "arrow.right.circle"
+        }
+    }
+
+    /// The two scope choices for the long-press menu submenu. Empty when there
+    /// is no newer version, so callers apply permanent blocking directly.
+    @available(iOS 13.0, *)
+    func scopeActions() -> [UIAction] {
+        choices.compactMap { choice in
+            guard let scope = choice.scope else { return nil }
+            return UIAction(title: choice.title,
+                            image: UIImage(systemName: scopeImageName(for: scope))) { [self] _ in
+                select(choice)
+            }
+        }
+    }
+
+    /// Element for long-press menus: an expandable submenu with the permanent
+    /// and current-version scopes when a newer version exists, otherwise a
+    /// plain action that executes `entry` (direct unblock or permanent block).
+    @available(iOS 13.0, *)
+    func menuElement(title: String, imageName: String) -> UIMenuElement {
+        let image = UIImage(systemName: imageName)
+        if entry == .block {
+            let actions = scopeActions()
+            if !actions.isEmpty {
+                return UIMenu(title: title, image: image, children: actions)
+            }
+        }
+        return UIAction(title: title, image: image) { [self] _ in
+            perform(entry, sourceView: nil) { _ in }
+        }
     }
 
     /// Builds a range-choice sheet only when there are two real choices.

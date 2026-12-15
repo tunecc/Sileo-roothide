@@ -147,12 +147,7 @@ class PackageQueueButton: PackageButton {
             let entry = blockAction.entry
             let blockTitle = entry == .unblock ? blockAction.unblockTitle : blockAction.entryTitle
             let blockImage = entry == .unblock ? "hand.raised.slash" : "hand.raised"
-            tools.append(UIAction(title: blockTitle, image: UIImage(systemName: blockImage)) { [weak self] _ in
-                guard let self, self.package === package else { return }
-                blockAction.perform(entry, sourceView: self) { sheet in
-                    self.viewControllerForPresentation?.present(sheet, animated: true)
-                }
-            })
+            tools.append(blockAction.menuElement(title: blockTitle, imageName: blockImage))
         }
         if !archives.sections.isEmpty {
             tools.append(action("Download Package", "arrow.down.circle") { button in
@@ -451,14 +446,22 @@ class PackageQueueButton: PackageButton {
         let entry = blockAction.entry
         let blockTitle = entry == .unblock ? blockAction.unblockTitle : blockAction.entryTitle
         let blockImage = entry == .unblock ? "hand.raised.slash" : "hand.raised"
-        let blockItem = CSActionItem(title: blockTitle, image: UIImage(systemNameOrNil: blockImage), style: .default) { [weak self, weak presenter, weak anchor] in
-            guard let self, self.package === package else { return }
-            let target = presenter ?? self.viewControllerForPresentation
-            blockAction.perform(entry, sourceView: anchor ?? self) { sheet in
-                target?.present(sheet, animated: true)
+        let scopeActions = blockAction.scopeActions()
+        if entry == .block, !scopeActions.isEmpty {
+            actionItems.append(CSActionItem(title: blockTitle,
+                                            image: UIImage(systemNameOrNil: blockImage),
+                                            style: .default,
+                                            submenu: scopeActions))
+        } else {
+            let blockItem = CSActionItem(title: blockTitle, image: UIImage(systemNameOrNil: blockImage), style: .default) { [weak self, weak presenter, weak anchor] in
+                guard let self, self.package === package else { return }
+                let target = presenter ?? self.viewControllerForPresentation
+                blockAction.perform(entry, sourceView: anchor ?? self) { sheet in
+                    target?.present(sheet, animated: true)
+                }
             }
+            actionItems.append(blockItem)
         }
-        actionItems.append(blockItem)
 
         return actionItems
     }

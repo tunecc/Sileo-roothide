@@ -23,14 +23,24 @@ class CSActionItem {
     let image: UIImage?
     let style: UIPreviewAction.Style
     let handler: () -> Void
+    let submenu: [UIAction]?
     
     init(title: String, image: UIImage? = nil, style: UIPreviewAction.Style = .default, handler: @escaping () -> Void) {
         self.title = title
         self.image = image
         self.style = style
         self.handler = handler
+        self.submenu = nil
     }
-    
+
+    init(title: String, image: UIImage? = nil, style: UIPreviewAction.Style = .default, submenu: [UIAction]) {
+        self.title = title
+        self.image = image
+        self.style = style
+        self.handler = {}
+        self.submenu = submenu
+    }
+
     func previewAction() -> UIPreviewAction {
         UIPreviewAction(title: title, style: style) { _, _ in
             self.handler()
@@ -54,5 +64,13 @@ class CSActionItem {
         UIAction(title: title, image: image, attributes: self.menuStyle) { _ in
             self.handler()
         }
+    }
+
+    @available(iOS 13.0, *)
+    func element() -> UIMenuElement {
+        if let submenu {
+            return UIMenu(title: title, image: image, children: submenu)
+        }
+        return action()
     }
 }

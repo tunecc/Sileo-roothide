@@ -8,6 +8,16 @@
 
 ## [Unreleased]
 
+## [2.5.1-22] - 2026-12-15
+
+### 变更
+
+- 长按菜单中的「屏蔽更新」改为在长按菜单内展开两选项子面板，选择「永久屏蔽」或「屏蔽此版本」；不再弹出底部系统操作表。
+
+### Changed
+
+- Block Updates in long-press menus now expands an in-menu two-option submenu for Block Permanently or Block This Version instead of a bottom action sheet.
+
 ## [2.5.1-21] - 2026-12-15
 
 ### 修复
@@ -114,7 +124,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...HEAD
+[2.5.1-22]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...2.5.1-22
 [2.5.1-21]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-20...2.5.1-21
 [2.5.1-20]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-19...2.5.1-20
 [2.5.1-19]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-18...2.5.1-19

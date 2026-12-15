@@ -179,13 +179,18 @@ final class UpdateBlockMenuTests: XCTestCase {
         XCTAssertFalse(titles.contains(try XCTUnwrap(currentAction().versionTitle())))
         XCTAssertEqual(titles.filter { $0 == currentAction().unblockTitle }.count, 0)
 
-        let detailTitles = button.detailActions(for: installed, translation: nil,
-                                                installedPackageOverride: installed,
-                                                blockActionOverride: currentAction())
-            .compactMap { $0 as? UIMenu }.flatMap { $0.children.map(\.title) }
+        let detailElements = button.detailActions(for: installed, translation: nil,
+                                                  installedPackageOverride: installed,
+                                                  blockActionOverride: currentAction())
+            .compactMap { $0 as? UIMenu }.flatMap(\.children)
+        let detailTitles = detailElements.map(\.title)
         XCTAssertEqual(detailTitles.filter { $0 == currentAction().entryTitle }.count, 1)
         XCTAssertFalse(detailTitles.contains(currentAction().permanentTitle()))
         XCTAssertFalse(detailTitles.contains(try XCTUnwrap(currentAction().versionTitle())))
+        let blockMenu = try XCTUnwrap(detailElements.compactMap { $0 as? UIMenu }
+            .first { $0.title == currentAction().entryTitle })
+        XCTAssertEqual(blockMenu.children.map(\.title),
+                       [currentAction().permanentTitle(), try XCTUnwrap(currentAction().versionTitle())])
     }
 
     @MainActor
@@ -222,13 +227,13 @@ final class UpdateBlockMenuTests: XCTestCase {
     }
 
     @MainActor
-    func testBlockMenuItemPresentsRangeSheetOnProvidedPresenter() throws {
-        let id = "fixture.block.menu.presenter.\(UUID().uuidString)"
+    func testBlockMenuItemBuildsTwoScopeSubmenuWithoutPresentingSheet() throws {
+        let id = "fixture.block.menu.submenu.\(UUID().uuidString)"
         let installed = installed(id, version: "1.0")
         let button = PackageQueueButton()
         button.package = installed
         let manager = UpdateBlockManager(
-            defaults: UserDefaults(suiteName: "UpdateBlockMenuPresenterTests.\(UUID().uuidString)")!,
+            defaults: UserDefaults(suiteName: "UpdateBlockMenuSubmenuTests.\(UUID().uuidString)")!,
             storeURL: nil
         )
         let action = UpdateBlockAction(packageID: id, installedVersion: installed.version,
@@ -240,18 +245,78 @@ final class UpdateBlockMenuTests: XCTestCase {
                                presenter: host, anchor: anchor)
                 .first { $0.title == action.entryTitle }
         )
-        item.handler()
-        let sheet = try XCTUnwrap(host.presented as? UIAlertController,
-                                  "A list menu must present the range sheet on its host controller")
-        XCTAssertEqual(sheet.actions.map(\.title), action.choices.map(\.title))
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            XCTAssertTrue(sheet.popoverPresentationController?.sourceView === anchor)
-        }
-        XCTAssertNil(manager.rule(for: id), "Presenting the range sheet must not write a rule before selection")
+        XCTAssertNil(host.presented, "The long-press block entry must not present a bottom action sheet")
+        XCTAssertFalse(item.element() is UIAction, "A newer candidate must expose an expandable submenu")
+        let menu = try XCTUnwrap(item.element() as? UIMenu)
+        XCTAssertEqual(menu.title, action.entryTitle)
+        let children = try menu.children.map { try XCTUnwrap($0 as? UIAction) }
+        XCTAssertEqual(children.map(\.title), [action.permanentTitle(), try XCTUnwrap(action.versionTitle())])
+        XCTAssertFalse(children.contains { $0.title == String(localizationKey: "Cancel") },
+                       "The submenu must only contain the two scope options")
+        XCTAssertNil(manager.rule(for: id), "Building the submenu must not write a rule before selection")
+
+        children[0].invoke()
+        XCTAssertEqual(manager.rule(for: id)?.mode, .permanent)
     }
 
     @MainActor
-    func testBlockMenuItemFallsBackToButtonPresenterForDetailPage() throws {
+    func testBlockMenuItemSubmenuVersionChoiceWritesMaxVersionAndPostsNotification() throws {
+        let id = "fixture.block.menu.version.\(UUID().uuidString)"
+        let installed = installed(id, version: "1.0")
+        let button = PackageQueueButton()
+        button.package = installed
+        let manager = UpdateBlockManager(
+            defaults: UserDefaults(suiteName: "UpdateBlockMenuVersionTests.\(UUID().uuidString)")!,
+            storeURL: nil
+        )
+        let action = UpdateBlockAction(packageID: id, installedVersion: installed.version,
+                                       candidateVersion: "1.1", manager: manager)
+        let item = try XCTUnwrap(
+            button.actionItems(installedPackageOverride: installed, blockActionOverride: action)
+                .first { $0.title == action.entryTitle }
+        )
+        let menu = try XCTUnwrap(item.element() as? UIMenu)
+        let versionAction = try XCTUnwrap(menu.children.compactMap { $0 as? UIAction }.last)
+        var notified = false
+        let token = NotificationCenter.default.addObserver(forName: PackageListManager.prefsNotification,
+                                                            object: nil, queue: nil) { _ in notified = true }
+        defer { NotificationCenter.default.removeObserver(token) }
+
+        versionAction.invoke()
+        XCTAssertEqual(manager.rule(for: id)?.mode, .maxVersion)
+        XCTAssertEqual(manager.rule(for: id)?.maxVersion, "1.1")
+        XCTAssertTrue(notified)
+    }
+
+    @MainActor
+    func testStaleSubmenuSelectionDoesNotOverwriteExistingRule() throws {
+        let id = "fixture.block.menu.stale.\(UUID().uuidString)"
+        let installed = installed(id, version: "1.0")
+        let button = PackageQueueButton()
+        button.package = installed
+        let manager = UpdateBlockManager(
+            defaults: UserDefaults(suiteName: "UpdateBlockMenuStaleTests.\(UUID().uuidString)")!,
+            storeURL: nil
+        )
+        let action = UpdateBlockAction(packageID: id, installedVersion: installed.version,
+                                       candidateVersion: "1.1", manager: manager)
+        let item = try XCTUnwrap(
+            button.actionItems(installedPackageOverride: installed, blockActionOverride: action)
+                .first { $0.title == action.entryTitle }
+        )
+        let menu = try XCTUnwrap(item.element() as? UIMenu)
+        let children = menu.children.compactMap { $0 as? UIAction }
+        manager.blockMaxVersion(packageID: id, version: "1.0")
+        for child in children {
+            child.invoke()
+        }
+        XCTAssertEqual(manager.rule(for: id)?.mode, .maxVersion,
+                       "A rule created after the menu opened must not be overwritten")
+        XCTAssertEqual(manager.rule(for: id)?.maxVersion, "1.0")
+    }
+
+    @MainActor
+    func testDetailPageBlockMenuItemAlsoUsesSubmenuWithoutFallbackPresentation() throws {
         let id = "fixture.block.menu.fallback.\(UUID().uuidString)"
         let installed = installed(id, version: "1.0")
         let button = PackageQueueButton()
@@ -268,9 +333,22 @@ final class UpdateBlockMenuTests: XCTestCase {
             button.actionItems(installedPackageOverride: installed, blockActionOverride: action)
                 .first { $0.title == action.entryTitle }
         )
-        item.handler()
-        let sheet = try XCTUnwrap(fallback.presented as? UIAlertController)
-        XCTAssertEqual(sheet.actions.map(\.title), action.choices.map(\.title))
+        let menu = try XCTUnwrap(item.element() as? UIMenu)
+        XCTAssertEqual(menu.children.compactMap { ($0 as? UIAction)?.title },
+                       [action.permanentTitle(), try XCTUnwrap(action.versionTitle())])
+        XCTAssertNil(fallback.presented)
+
+        let detail = button.detailActions(for: installed, translation: nil,
+                                          installedPackageOverride: installed,
+                                          blockActionOverride: action)
+        let detailMenu = try XCTUnwrap(
+            detail.compactMap { $0 as? UIMenu }.flatMap(\.children)
+                .compactMap { $0 as? UIMenu }
+                .first { $0.title == action.entryTitle }
+        )
+        XCTAssertEqual(detailMenu.children.compactMap { ($0 as? UIAction)?.title },
+                       [action.permanentTitle(), try XCTUnwrap(action.versionTitle())])
+        XCTAssertNil(fallback.presented)
     }
 
     @MainActor
@@ -302,5 +380,12 @@ final class UpdateBlockMenuTests: XCTestCase {
         manager.blockPermanently(packageID: id)
         XCTAssertEqual(titles().filter { $0 == currentAction().unblockTitle }.count, 1)
         XCTAssertFalse(titles().contains(currentAction().entryTitle))
+    }
+}
+
+
+private extension UIAction {
+    func invoke() {
+        _ = (self as AnyObject).perform(NSSelectorFromString("performWithSender:target:"), with: nil, with: nil)
     }
 }

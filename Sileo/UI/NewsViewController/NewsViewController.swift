@@ -424,8 +424,8 @@ extension NewsViewController { // 3D Touch
 extension NewsViewController {
     static func packageMenuItems(for packageViewController: PackageActions, presenter: UIViewController,
                                  download: PackageArchiveDownload,
-                                 anchor: @escaping () -> UIView?) -> [UIAction] {
-        var menuItems = packageViewController.actions(presenter: presenter, anchor: anchor())
+                                 anchor: @escaping () -> UIView?) -> [UIMenuElement] {
+        var menuItems: [UIMenuElement] = packageViewController.actions(presenter: presenter, anchor: anchor())
         if let packageController = packageViewController as? PackageViewController,
            let downloadItem = packageController.archiveDownloadAction(
                presenter: presenter, download: download, anchor: anchor) {
