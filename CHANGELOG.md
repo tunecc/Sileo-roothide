@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [2.5.1-23] - 2026-12-17
+
 ### 变更
 
 - 软件源刷新改为按进度判断卡住的源：缓慢但持续下载的源不会被误判超时，停滞的源会让出并发槽位并自动重试其余源。
@@ -144,7 +146,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...HEAD
+[2.5.1-23]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...2.5.1-23
 [2.5.1-22]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...2.5.1-22
 [2.5.1-21]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-20...2.5.1-21
 [2.5.1-20]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-19...2.5.1-20
