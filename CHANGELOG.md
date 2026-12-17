@@ -8,6 +8,26 @@
 
 ## [Unreleased]
 
+### 变更
+
+- 软件源刷新改为按进度判断卡住的源：缓慢但持续下载的源不会被误判超时，停滞的源会让出并发槽位并自动重试其余源。
+- 仅 404/410 等明确失效的地址会累计触发自动禁用；429 限流、5xx 服务端错误、源内容损坏和 CDN 不一致不再被误判为永久失效，离线状态也不记为源失败。
+
+### 修复
+
+- 修复软件源 Release 与 Packages 摘要不一致或 Packages 无法解压时清空本地软件包列表并删除缓存的问题，现在保留原有缓存并报告原因。
+- 修复网络请求无响应时被错误记为 HTTP 522 的问题，真实 HTTP 522 仍按原方式处理。
+
+### Changed
+
+- Source refresh now judges stalled sources by activity: slowly progressing downloads are not timed out, while stalled sources give their slots to others and the rest retry automatically.
+- Only definitive failures such as 404/410 count toward auto-disable; rate limits, server errors, damaged source data, and CDN inconsistencies are no longer treated as permanent failure, and being offline does not count against a source.
+
+### Fixed
+
+- Fixed a hash mismatch or decompression failure clearing the local package list and deleting cached Packages; the existing cache is kept and the reason is reported.
+- Fixed network failures without an HTTP response being recorded as HTTP 522; real HTTP 522 responses are handled as before.
+
 ## [2.5.1-22] - 2026-12-15
 
 ### 变更
