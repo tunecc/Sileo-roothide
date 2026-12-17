@@ -62,6 +62,16 @@ enum RepoRefreshSettings {
         return treatment
     }
 
+    static var counterSettings: RepoRefreshCounterSettings {
+        RepoRefreshCounterSettings(
+            timeoutAutoDisableEnabled: timeoutAutoDisableEnabled,
+            timeoutThreshold: autoDisableAfterTimeouts,
+            httpErrorAutoDisableEnabled: httpErrorAutoDisableEnabled,
+            httpErrorThreshold: autoDisableAfterHTTPErrors,
+            http522Treatment: http522Treatment
+        )
+    }
+
     static func setTimeoutSeconds(_ value: Int) {
         UserDefaults.standard.set(max(1, value), forKey: timeoutKey)
         UserDefaults.standard.synchronize()
@@ -102,18 +112,6 @@ enum RepoRefreshSettings {
 final class RepoManager {
     static let repoStateDidChangeNotification = Notification.Name("SileoRepoManagerStateDidChange")
 
-    enum RepoDisableReason: String, Codable {
-        case manual
-        case autoTimeout
-        case autoHTTPError
-    }
-
-    private enum RefreshFailureKind {
-        case other
-        case timeout
-        case httpStatus(Int)
-    }
-
     enum RefreshSelectionMode {
         case activeOnly
         case activeAndAutoDisabled
@@ -129,6 +127,7 @@ final class RepoManager {
         var lastSuccessAt: Date?
         var lastFailureReason: String?
         var disabledAt: Date?
+        var lastReport: RepoRefreshReport?
 
         init() {}
 
@@ -141,6 +140,7 @@ final class RepoManager {
             case lastSuccessAt
             case lastFailureReason
             case disabledAt
+            case lastReport
         }
 
         init(from decoder: Decoder) throws {
@@ -153,6 +153,7 @@ final class RepoManager {
             lastSuccessAt = try container.decodeIfPresent(Date.self, forKey: .lastSuccessAt)
             lastFailureReason = try container.decodeIfPresent(String.self, forKey: .lastFailureReason)
             disabledAt = try container.decodeIfPresent(Date.self, forKey: .disabledAt)
+            lastReport = try container.decodeIfPresent(RepoRefreshReport.self, forKey: .lastReport)
         }
 
         var isDisabled: Bool {
@@ -177,8 +178,48 @@ final class RepoManager {
     }
 
     private enum RepoRefreshOutcome {
-        case success
-        case failure(kind: RefreshFailureKind, reason: String?)
+        case success(report: RepoRefreshReport)
+        case failure(category: RepoRefreshFailureCategory, statusCode: Int?, reason: String?, report: RepoRefreshReport)
+    }
+
+    private struct RepoRefreshAttempt {
+        let outcome: RepoRefreshOutcome
+        let report: RepoRefreshReport
+        let packagesUpdated: Bool
+    }
+
+    private final class RepoRefreshTracker {
+        private let lock = NSLock()
+        private let errorOutput = NSMutableAttributedString()
+        private var errorsFound = false
+        private var reposUpdated = 0
+
+        func log(_ message: String, type: LogType) {
+            NSLog("SileoLog: \(type)=\(message)")
+            lock.lock()
+            errorOutput.append(NSAttributedString(
+                string: "\(type): \(message)\n",
+                attributes: [.foregroundColor: type.color]))
+            lock.unlock()
+        }
+
+        func markError() {
+            lock.lock()
+            errorsFound = true
+            lock.unlock()
+        }
+
+        func incrementReposUpdated() {
+            lock.lock()
+            reposUpdated += 1
+            lock.unlock()
+        }
+
+        func snapshot() -> (errorsFound: Bool, reposUpdated: Int, errorOutput: NSAttributedString) {
+            lock.lock()
+            defer { lock.unlock() }
+            return (errorsFound, reposUpdated, errorOutput.copy() as? NSAttributedString ?? NSAttributedString())
+        }
     }
     
     private let NO_PGP = true
@@ -205,13 +246,6 @@ final class RepoManager {
     private var repoListLock = DispatchSemaphore(value: 1)
     private var refreshStates = [String: RepoRefreshState]()
     private let refreshStateLock = DispatchSemaphore(value: 1)
-    private var autoDisableHTTPStatusCodes: Set<Int> {
-        var statusCodes: Set<Int> = [400, 401, 403, 404, 410, 451]
-        if RepoRefreshSettings.http522Treatment == .websiteError {
-            statusCodes.insert(522)
-        }
-        return statusCodes
-    }
     
     public func sortedRepoList(repos: [Repo]?=nil) -> [Repo] {
         let repos = repos ?? repoListSnapshot()
@@ -464,7 +498,7 @@ final class RepoManager {
         applyDisabledState(to: repo)
     }
 
-    private func recordRefreshSuccess(for repo: Repo, allowAutoEnable: Bool) {
+    private func recordRefreshSuccess(for repo: Repo, allowAutoEnable: Bool, report: RepoRefreshReport?) {
         let (previousState, nextState) = updateRefreshState(for: repo) { state in
             state.lastRefreshAt = Date()
             state.lastSuccessAt = state.lastRefreshAt
@@ -472,6 +506,9 @@ final class RepoManager {
             state.consecutiveTimeoutCount = 0
             state.consecutiveHTTPErrorCount = 0
             state.lastHTTPStatusCode = nil
+            if let report = report {
+                state.lastReport = report
+            }
             if allowAutoEnable && state.isAutoDisabled {
                 state.disableReason = nil
                 state.disabledAt = nil
@@ -481,10 +518,6 @@ final class RepoManager {
             restoreCachedPackagesIfNeeded(for: repo)
             notifyRepoVisibilityDidChange()
         }
-    }
-
-    private func isAutoDisableHTTPStatusCode(_ statusCode: Int) -> Bool {
-        autoDisableHTTPStatusCodes.contains(statusCode)
     }
 
     private func clearAutoDisableState(for repo: Repo, reason: RepoDisableReason) -> Bool {
@@ -578,52 +611,48 @@ final class RepoManager {
         }
     }
 
-    private func recordRefreshFailure(for repo: Repo, kind: RefreshFailureKind, reason: String?) {
-        let timeoutAutoDisableEnabled = RepoRefreshSettings.timeoutAutoDisableEnabled
-        let httpErrorAutoDisableEnabled = RepoRefreshSettings.httpErrorAutoDisableEnabled
-        let timeoutThreshold = timeoutAutoDisableEnabled ? RepoRefreshSettings.autoDisableAfterTimeouts : 0
-        let httpThreshold = httpErrorAutoDisableEnabled ? RepoRefreshSettings.autoDisableAfterHTTPErrors : 0
+    private func recordRefreshFailure(
+        for repo: Repo,
+        category: RepoRefreshFailureCategory,
+        statusCode: Int?,
+        reason: String?,
+        report: RepoRefreshReport?
+    ) {
+        let settings = RepoRefreshSettings.counterSettings
         let (previousState, nextState) = updateRefreshState(for: repo) { state in
+            let counters = RepoRefreshCounters(
+                consecutiveTimeoutCount: state.consecutiveTimeoutCount,
+                consecutiveHTTPErrorCount: state.consecutiveHTTPErrorCount,
+                lastHTTPStatusCode: state.lastHTTPStatusCode
+            )
+            let result = RepoRefreshStatePolicy.applyFailure(
+                category: category,
+                statusCode: statusCode,
+                counters: counters,
+                settings: settings
+            )
+            if let report = report {
+                state.lastReport = report
+            }
+            guard result.didRecordFailure else {
+                // Device offline: leave counters, last refresh time and
+                // failure reason untouched so a missing network never
+                // degrades a source's health.
+                return
+            }
             state.lastRefreshAt = Date()
             state.lastFailureReason = reason
-            switch kind {
-            case .timeout:
-                if timeoutAutoDisableEnabled {
-                    state.consecutiveTimeoutCount += 1
-                } else {
-                    state.consecutiveTimeoutCount = 0
-                }
-                state.consecutiveHTTPErrorCount = 0
-                state.lastHTTPStatusCode = nil
-                if timeoutThreshold > 0,
-                   state.disableReason != .manual,
-                   state.consecutiveTimeoutCount >= timeoutThreshold {
-                    if state.disableReason != .autoTimeout {
+            state.consecutiveTimeoutCount = result.counters.consecutiveTimeoutCount
+            state.consecutiveHTTPErrorCount = result.counters.consecutiveHTTPErrorCount
+            state.lastHTTPStatusCode = result.counters.lastHTTPStatusCode
+            if let suggested = result.autoDisableReason {
+                let resolved = RepoRefreshStatePolicy.resolvedDisableReason(current: state.disableReason, suggested: suggested)
+                if resolved != state.disableReason {
+                    if state.disableReason != .manual {
                         state.disabledAt = Date()
                     }
-                    state.disableReason = .autoTimeout
+                    state.disableReason = resolved
                 }
-            case .httpStatus(let statusCode):
-                state.consecutiveTimeoutCount = 0
-                if httpErrorAutoDisableEnabled && isAutoDisableHTTPStatusCode(statusCode) {
-                    state.lastHTTPStatusCode = statusCode
-                    state.consecutiveHTTPErrorCount += 1
-                    if httpThreshold > 0,
-                       state.disableReason != .manual,
-                       state.consecutiveHTTPErrorCount >= httpThreshold {
-                        if state.disableReason != .autoHTTPError {
-                            state.disabledAt = Date()
-                        }
-                        state.disableReason = .autoHTTPError
-                    }
-                } else {
-                    state.consecutiveHTTPErrorCount = 0
-                    state.lastHTTPStatusCode = nil
-                }
-            case .other:
-                state.consecutiveTimeoutCount = 0
-                state.consecutiveHTTPErrorCount = 0
-                state.lastHTTPStatusCode = nil
             }
         }
         if previousState.disableReason != nextState.disableReason && nextState.isAutoDisabled {
@@ -634,11 +663,15 @@ final class RepoManager {
 
     private func finalizeRefresh(for repo: Repo, outcome: RepoRefreshOutcome, selectionMode: RefreshSelectionMode) {
         switch outcome {
-        case .success:
-            recordRefreshSuccess(for: repo, allowAutoEnable: selectionMode != .activeOnly)
-        case .failure(let kind, let reason):
-            recordRefreshFailure(for: repo, kind: kind, reason: reason)
+        case .success(let report):
+            recordRefreshSuccess(for: repo, allowAutoEnable: selectionMode != .activeOnly, report: report)
+        case .failure(let category, let statusCode, let reason, let report):
+            recordRefreshFailure(for: repo, category: category, statusCode: statusCode, reason: reason, report: report)
         }
+    }
+
+    func lastRefreshReport(for repo: Repo) -> RepoRefreshReport? {
+        refreshState(for: repo).lastReport
     }
 
     private func refreshableRepos(from repos: [Repo], selectionMode: RefreshSelectionMode) -> [Repo] {
@@ -1199,23 +1232,8 @@ final class RepoManager {
         completion: @escaping (Bool, NSAttributedString) -> Void
     ) {
         fixLists()
-        
-        let loglock = NSLock()
-        let errorOutput = NSMutableAttributedString()
-        func log(_ message: String, type: LogType) {
-            NSLog("SileoLog: \(type)=\(message)")
-            loglock.lock()
-            errorOutput.append(NSAttributedString(
-                string: "\(type): \(message)\n",
-                attributes: [.foregroundColor: type.color])
-            )
-            loglock.unlock()
-        }
 
-        
-        var reposUpdated = 0
-        let dpkgArchitectures = DpkgWrapper.architecture
-        let updateGroup = DispatchGroup()
+        let tracker = RepoRefreshTracker()
 
         var backgroundIdentifier: UIBackgroundTaskIdentifier?
         backgroundIdentifier = UIApplication.shared.beginBackgroundTask {
@@ -1223,675 +1241,656 @@ final class RepoManager {
             backgroundIdentifier = nil
         }
 
-        var errorsFound = false
-        let listlock = NSLock()
-        var repos = self.sortedRepoList(repos: refreshableRepos(from: repos, selectionMode: selectionMode))
-        
-        for repo in repos {
+        let refreshable = self.sortedRepoList(repos: refreshableRepos(from: repos, selectionMode: selectionMode))
+        for repo in refreshable {
             repo.startedRefresh = true
             self.postProgressNotification(repo)
         }
 
-        for iqueue in 0..<effectiveRefreshConcurrency(isBackground: isBackground, repoCount: repos.count) {
-            updateGroup.enter() //enter group before async block
-            let repoQueue = DispatchQueue(label: "repo-update-queue-\(iqueue)")
-            repoQueue.async {
-                while true {
-                    listlock.lock()
-                    guard !repos.isEmpty else {
-                        listlock.unlock()
-                        break
+        var reposByURL: [URL: Repo] = [:]
+        var urls: [URL] = []
+        var seenURLs = Set<URL>()
+        for repo in refreshable {
+            guard let url = repo.url ?? URL(string: repo.repoURL) else { continue }
+            reposByURL[url] = repo
+            if seenURLs.insert(url).inserted {
+                urls.append(url)
+            }
+        }
+        var reports: [URL: RepoRefreshReport] = [:]
+        for url in urls {
+            if let repo = reposByURL[url], let report = refreshState(for: repo).lastReport {
+                reports[url] = report
+            }
+        }
+        let orderedURLs = RepoRefreshScheduler.order(urls, reports: reports)
+        var pending: [Repo] = orderedURLs.compactMap { reposByURL[$0] }
+
+        let timeoutSeconds = RepoRefreshSettings.timeoutSeconds
+        let baseConcurrency = max(1, effectiveRefreshConcurrency(isBackground: isBackground, repoCount: max(1, pending.count)))
+        let limits = RepoRefreshScheduler.Limits(
+            stall: min(8, max(2, timeoutSeconds / 2)),
+            kill: max(timeoutSeconds, 5),
+            total: max(timeoutSeconds * 3, 90),
+            base: baseConcurrency,
+            hardMax: baseConcurrency + 4
+        )
+
+        let schedulerQueue = DispatchQueue(label: "org.coolstar.SileoStore.repo-refresh-scheduler")
+        var inFlight: [String: (session: RepoRefreshSession, repo: Repo)] = [:]
+        var cancellingCount = 0
+        var isFinished = false
+        var timer: DispatchSourceTimer?
+
+        func completeOnMain() {
+            DispatchQueue.main.async {
+                #if !targetEnvironment(macCatalyst)
+                var files = self.cachePrefix.implicitContents
+                var expectedFiles: [String] = []
+                expectedFiles = self.repoList.flatMap { (repo: Repo) -> [String] in
+                    var names = [
+                        "Release",
+                        "Release.gpg"
+                    ]
+                    if repo.packagesExist {
+                        names.append("Packages")
                     }
-                    let repo = repos.removeFirst()
-                    listlock.unlock()
-
-                    let ReleaseFileSemaphore = DispatchSemaphore(value: 0)
-                    let PackagesFileSemaphore = DispatchSemaphore(value: 0)
-                    let ReleaseGPGFileSemaphore = DispatchSemaphore(value: 0)
-                    let refreshTimeout = RepoRefreshSettings.timeoutSeconds
-                    var refreshOutcome = RepoRefreshOutcome.failure(kind: .other, reason: "Refresh did not complete for \(repo.repoURL)")
-                    var timeoutReason: String?
-                    var failureReason: String?
-                    var currentFailureKind: RefreshFailureKind = .other
-                    func failureKind(for status: Int, error: Error?) -> RefreshFailureKind {
-                        let classification = RepoRefreshFailureClassifier.classify(
-                            status: status,
-                            isTimeoutError: self.isTimeoutError(error),
-                            http522Treatment: RepoRefreshSettings.http522Treatment
-                        )
-                        switch classification {
-                        case .timeout:
-                            return .timeout
-                        case .httpStatus(let statusCode):
-                            return .httpStatus(statusCode)
-                        case .other:
-                            return .other
-                        }
-                    }
-                    defer {
-                        self.finalizeRefresh(for: repo, outcome: refreshOutcome, selectionMode: selectionMode)
-                    }
-
-                    var preferredArch: String?
-                    var optReleaseFile: (url: URL, dict: [String: String])?
-                    var optPackagesFile: (url: URL, name: String)?
-                    var releaseGPGFileURL: URL?
-
-                    let releaseURL = URL(string: repo.repoURL)!.appendingPathComponent("Release")
-                    NSLog("SileoLog: releaseURL=\(releaseURL)")
-                    let releaseTask = self.queue(
-                        from: releaseURL,
-                        progress: { task, progress in
-                            repo.releaseProgress = CGFloat(progress.fractionCompleted)
-                            self.postProgressNotification(repo)
-                        },
-                            success: { task, status, fileURL in
-                                defer {
-                                    ReleaseFileSemaphore.signal()
-                                }
-
-                            guard let releaseContents = fileURL.aptContents else {
-                                log("Could not parse release file from \(releaseURL)", type: .error)
-                                errorsFound = true
-                                return
-                            }
-
-                            let releaseDict: [String: String]
-                            do {
-                                releaseDict = try ControlFileParser.dictionary(controlFile: releaseContents, isReleaseFile: true).0
-                            } catch {
-                                log("Could not parse release file: \(error)", type: .error)
-                                errorsFound = true
-                                return
-                            }
-
-                            guard let repoArchs = (releaseDict["architectures"]?.components(separatedBy: " ") ?? releaseDict["architecture"].map { [$0] }) else {
-                                log("Didn't find any architectures in \(releaseDict["architectures"]) : \(releaseURL)", type: .error)
-                                errorsFound = true
-                                return
-                            }
-                            if repoArchs.contains(dpkgArchitectures.primary.rawValue) {
-                                preferredArch = dpkgArchitectures.primary.rawValue
-                            } else {
-                                for arch in repoArchs {
-                                    if dpkgArchitectures.foreign.contains(where: { $0.rawValue == arch } ) {
-                                        preferredArch = arch
-                                        break
-                                    }
-                                }
-                            }
-                            
-                            guard preferredArch != nil else {
-                                log("Didn't find availabile architectures in \(releaseDict["architectures"]) : \(releaseURL)", type: .error)
-                                errorsFound = true
-                                return
-                            }
-
-                            guard ["components"].allSatisfy(releaseDict.keys.contains) else {
-                                try? FileManager.default.removeItem(at: fileURL)
-                                log("Could not parse release file.", type: .error)
-                                errorsFound = true
-                                return
-                            }
-                            
-                            NSLog("SileoLog: optReleaseFile= \(fileURL), \(releaseDict)")
-                            optReleaseFile = (fileURL, releaseDict)
-
-                            repo.releaseProgress = 1
-                            self.postProgressNotification(repo)
-                        },
-                            failure: { task, status, error in
-                                defer {
-                                    ReleaseFileSemaphore.signal()
-                                }
-
-                                let message = "\(releaseURL) returned status \(status). \(error?.localizedDescription ?? "")"
-                                failureReason = message
-                                currentFailureKind = failureKind(for: status, error: error)
-                                if self.isTimeoutError(error) {
-                                    timeoutReason = message
-                                }
-                                log(message, type: .error)
-                                errorsFound = true
-//                            repo.releaseProgress = 1
-//                            self.postProgressNotification(repo)
-                            }
-                        )
-                    releaseTask?.resume()
-                    
-                    var startTime = Date()
-                    
-                    var releaseGPGTask: EvanderDownloader? = nil
-                    defer { releaseGPGTask?.cancel() }
-                    let releaseGPGFileDst = self.cacheFile(named: "Release.gpg", for: repo)
-                    let releaseGPGURL = URL(string: repo.repoURL)!.appendingPathComponent("Release.gpg")
-                    if !self.NO_PGP {
-                        releaseGPGTask = self.queue(
-                            from: releaseGPGURL,
-                            progress: { task, progress in
-                                repo.releaseGPGProgress = CGFloat(progress.fractionCompleted)
-                                self.postProgressNotification(repo)
-                            },
-                            success: { task, status, fileURL in
-                                defer {
-                                    ReleaseGPGFileSemaphore.signal()
-                                }
-                                releaseGPGFileURL = fileURL
-                                repo.releaseGPGProgress = 1
-                                self.postProgressNotification(repo)
-                            },
-                            failure: { task, status, error in
-                                defer {
-                                    ReleaseGPGFileSemaphore.signal()
-                                }
-
-                                if FileManager.default.fileExists(atPath: releaseGPGFileDst.path) {
-                                    let message = "\(releaseGPGURL) returned status \(status). \(error?.localizedDescription ?? "")"
-                                    failureReason = message
-                                    currentFailureKind = failureKind(for: status, error: error)
-                                    if self.isTimeoutError(error) {
-                                        timeoutReason = message
-                                    }
-                                    log(message, type: .error)
-                                    errorsFound = true
-                                }
-    //                            repo.releaseGPGProgress = 1
-//                                self.postProgressNotification(repo)
-                            }
-                        )
-                        releaseGPGTask?.resume()
-                    } else {
-                        repo.releaseGPGProgress = 1
-                        self.postProgressNotification(repo)
-                    }
-                    
-                    //stage 2
-                    
-                    if ReleaseFileSemaphore.wait(timeout: .now() + max(0, refreshTimeout - Date().timeIntervalSince(startTime))) != .success {
-                        timeoutReason = "Timed out waiting for Release from \(repo.repoURL)"
-                        releaseTask?.cancel()
-                    }
-                    
-                    guard let releaseFile = optReleaseFile else {
-                        NSLog("SileoLog: optReleaseFile=\(optReleaseFile)")
-                        let message = timeoutReason ?? failureReason ?? "Could not find release file for \(repo.repoURL)"
-                        refreshOutcome = .failure(kind: currentFailureKind, reason: message)
-                        log(message, type: .error)
-                        errorsFound = true
-//                        reposUpdated += 1
-                        self.checkUpdatesInBackground(repo)
-                        continue
-                    }
-                    
-                    //save repo config for dists repo
-                    repo.preferredArch = preferredArch
-                    
-                    var breakOff = false
-                    func escapeEarly() {
-                        NSLog("SileoLog: breakOff=\(breakOff)")
-//                        #if targetEnvironment(macCatalyst)
-//                        guard isReleaseGPGValid else { return }
-//                        #endif
-                        guard !breakOff,
-                              !repo.packageDict.isEmpty,
-                              repo.packagesExist,
-                              optPackagesFile == nil,
-                              let releaseFile = optReleaseFile else { NSLog("SileoLog: escapeEarly abort \(breakOff),\(repo.packageDict.isEmpty),\(repo.packagesExist),\(optPackagesFile)"); return }
-                        let supportedHashTypes = RepoHashType.allCases.compactMap { type in releaseFile.dict[type.rawValue].map { (type, $0) } }
-                        NSLog("SileoLog: supportedHashTypes=\(supportedHashTypes)")
-                        guard !supportedHashTypes.isEmpty else { NSLog("SileoLog: empty supported hash"); return }
-                        let hashes: (RepoManager.RepoHashType, String)
-                        if let tmp = supportedHashTypes.first(where: { $0.0 == RepoHashType.sha512 }) { //Consistent with hashToSave, prefers sha512
-                            hashes = tmp
-                        } else if let tmp = supportedHashTypes.first(where: { $0.0 == RepoHashType.sha256 }) {
-                            hashes = tmp
-                        } else { NSLog("SileoLog: no supported hash"); return }
-                        NSLog("SileoLog: using \(hashes.0.rawValue) hashtype")
-                        let jsonPath = EvanderNetworking._cacheDirectory.appendingPathComponent("RepoHashCache").appendingPathExtension("json")
-                        guard let url = URL(string: repo.repoURL),
-                              let cachedData = try? Data(contentsOf: jsonPath),
-                              let cacheTmp = (try? JSONSerialization.jsonObject(with: cachedData, options: .mutableContainers)) as? [String: [String: String]],
-                              let cacheDict = cacheTmp[hashes.0.rawValue] else { NSLog("SileoLog: invalid hash cache"); return }
-                        var hashDict = [String: String]()
-//                        let extensions = ["zst", "xz", "bz2", "gz", ""] //no lzma???
-                        let extensions = ["zst", "xz", "lzma", "bz2", "gz", ""]
-                        for ext in extensions {
-                            let key = url.appendingPathComponent("Packages").appendingPathExtension(ext).absoluteString
-                            NSLog("SileoLog: cacheDict[\(key)] : \(cacheDict[key])")
-                            if let hash = cacheDict[key] {
-                                hashDict[ext] = hash
-                            }
-                        }
-                        if hashDict.isEmpty { NSLog("SileoLog: hashDict is empty"); return }
-                        let repoHashStrings = hashes.1
-                        let files = repoHashStrings.components(separatedBy: "\n")
-                        for file in files {
-                            var seperated = file.components(separatedBy: " ")
-                            seperated.removeAll { $0.isEmpty }
-                            if seperated.count != 3 { continue }
-                            var file = seperated[2]
-                            if file.contains("/") {
-                                let tmp = file.components(separatedBy: "/")
-                                guard let last = tmp.last else { continue }
-                                file = last
-                            }
-                            if file.prefix(8) != "Packages" { continue }
-                            var ext = ""
-                            if file.contains(".") {
-                                let tmp = file.components(separatedBy: ".")
-                                guard let last = tmp.last else { continue }
-                                ext = last
-                            }
-                            guard let key = hashDict[ext] else { continue }
-                            if key == seperated[0] {
-                                breakOff = true
-                                repo.packagesProgress = 1
-                                self.postProgressNotification(repo)
-                                NSLog("SileoLog: breakOff=true, Packages hash not changed")
-                                return
-                            }
-                        }
-                    }
-                    if !force {
-                        //check whether the hash of the Packages file in Release has changed
-                        escapeEarly() //may set breakOff=true
-                    }
-
-                    if repo.isFlat==false && preferredArch==nil {
-                        let message = "Could not find preferredArch for \(repo.repoURL)"
-                        refreshOutcome = .failure(kind: .other, reason: message)
-                        log(message, type: .error)
-                        errorsFound = true
-//                        reposUpdated += 1
-                        self.checkUpdatesInBackground(repo)
-                        continue
-                    }
-                    
-                    let packagesUrl = repo.packagesURL(arch: preferredArch)
-                    var succeededExtension = ""
-                    #if !targetEnvironment(simulator) && !TARGET_SANDBOX
-                    let extensions = ["zst", "xz", "lzma", "bz2", "gz", ""]
-                    #else
-                    let extensions = ["xz", "lzma", "bz2", "gz", ""]
+                    #if ENABLECACHINGBETA
+                    names.append("Packages.plist")
                     #endif
-                    
-                    //request Packages File
-                    var packagesTask: EvanderDownloader? = nil;
-                    defer { packagesTask?.cancel() }
-                    if !breakOff {
-                        self.fetch(
-                            from: packagesUrl!,
-                            lastModifiedTime: force ? nil : self.packagesLastUpdatedTime(repo),
-                            withExtensionsUntilSuccess: extensions,
-                            taskupdate: { task in
-                                packagesTask = task
-                            },
-                            progress: { task, progress in
-                                if !breakOff {
-                                    repo.packagesProgress = CGFloat(progress.fractionCompleted)
-                                    self.postProgressNotification(repo)
-                                } else {
-                                    task.cancel()
-                                }
-                            },
-                            success: { task, status, succeededURL, fileURL in
-                                defer {
-                                    if !breakOff || status == 304 {
-                                        PackagesFileSemaphore.signal()
-                                    }
-                                }
-                                
-                                if status == 304 {
-                                    breakOff = true
-                                }
-                                
-                                if !breakOff {
-                                    succeededExtension = succeededURL.pathExtension
-                                    
-                                    // to calculate the package file name, subtract the base URL from it. Ensure there's no leading /
-                                    let repoURL = repo.repoURL
-                                    let substringOffset = repoURL.hasSuffix("/") ? 0 : 1
-                                    
-                                    let fileName = succeededURL.absoluteString.dropFirst(repoURL.count + substringOffset)
-                                    optPackagesFile = (fileURL, String(fileName))
-                                }
 
-                                repo.packagesProgress = 1
-                                self.postProgressNotification(repo)
-                            },
-                            failure: { task, status, error in
-                                defer {
-                                    PackagesFileSemaphore.signal()
-                                }
-                                let message = "\(packagesUrl) returned status \(status). \(error?.localizedDescription ?? "")"
-                                failureReason = message
-                                currentFailureKind = failureKind(for: status, error: error)
-                                if self.isTimeoutError(error) {
-                                    timeoutReason = message
-                                }
-                                log(message, type: .error)
-                                errorsFound = true
-//                                repo.packagesProgress = 0
-//                                self.postProgressNotification(repo)
-                            }
-                        )
-                    }
-                    
-                    //verify GPG
-                    var isReleaseGPGValid = false
-                    if !self.NO_PGP {
-                        if ReleaseGPGFileSemaphore.wait(timeout: .now() + max(0, refreshTimeout - Date().timeIntervalSince(startTime)))  != .success {
-                            timeoutReason = "Timed out waiting for Release.gpg from \(repo.repoURL)"
-                            releaseGPGTask?.cancel()
-                        }
-                        if let releaseGPGFileURL = releaseGPGFileURL {
-                            var error: String = ""
-                            let validAndTrusted = APTWrapper.verifySignature(key: releaseGPGFileURL.path, data: releaseFile.url.path, error: &error)
-                            NSLog("SileoLog: validAndTrusted=\(validAndTrusted) for \(repo.url)")
-                            if !validAndTrusted || !error.isEmpty {
-                                if FileManager.default.fileExists(atPath: releaseGPGFileDst.path) {
-                                    log("Invalid GPG signature at \(releaseGPGURL)", type: .error)
-                                    errorsFound = true
-                                    #if targetEnvironment(macCatalyst)
-                                    refreshOutcome = .failure(kind: .other, reason: "Invalid GPG signature at \(releaseGPGURL)")
-                                    repo.packageDict = [:]
-//                                    reposUpdated += 1
-                                    self.checkUpdatesInBackground(repo)
-                                    continue
-                                    #endif
-                                }
-                            } else {
-                                isReleaseGPGValid = true
-                            }
-                        }
-                        
-                        #if targetEnvironment(macCatalyst)
-                        if !isReleaseGPGValid {
-                            repo.packageDict = [:]
-                            errorsFound = true
-                            let message = "\(repo.repoURL) had no valid GPG signature"
-                            refreshOutcome = .failure(kind: .other, reason: message)
-                            log(message, type: .error)
-//                            reposUpdated += 1
-                            self.checkUpdatesInBackground(repo)
-                            continue
-                        }
-                        #endif
-                    }
-                    
-                    //wait for Packages File
-                    if !breakOff {
-                        if PackagesFileSemaphore.wait(timeout: .now() + refreshTimeout) != .success {
-                            timeoutReason = "Timed out waiting for Packages from \(repo.repoURL)"
-                            packagesTask?.cancel()
-                        }
-                    }
-                    
-                    NSLog("SileoLog: optPackagesFile=\(optPackagesFile)  \(repo.url),\(repo.isFlat),\(repo.preferredArch),\(repo.packagesExist),\(breakOff)")
-                    let packagesFileDst = self.cacheFile(named: "Packages", for: repo)
-                    var skipPackages = false
-                    if !breakOff {
-                        guard var packagesFile = optPackagesFile else {
-                            let message = timeoutReason ?? failureReason ?? "Could not find packages file for \(repo.repoURL)"
-                            refreshOutcome = .failure(kind: currentFailureKind, reason: message)
-                            log(message, type: .error)
-                            errorsFound = true
-//                            reposUpdated += 1
-                            self.checkUpdatesInBackground()
-                            continue
-                        }
-
-                        let supportedHashTypes = RepoHashType.allCases.compactMap { type in releaseFile.dict[type.rawValue].map { (type, $0) } }
-                        let releaseFileContainsHashes = !supportedHashTypes.isEmpty
-                        var isPackagesFileValid = supportedHashTypes.allSatisfy {
-                            self.isHashValid(hashKey: $1, hashType: $0, url: packagesFile.url, fileName: packagesFile.name)
-                        }
-                        let hashToSave: RepoHashType = supportedHashTypes.contains(where: { $0.0.hashType == .sha512 })
-                            ? .sha512 : .sha256
-                        if releaseFileContainsHashes && !isPackagesFileValid {
-                            log("Hash for \(packagesFile.name) from \(repo.repoURL) is invalid!", type: .error)
-                            errorsFound = true
-                        }
-                        let (shouldSkip, hash) = self.ignorePackages(repo: repo, packagesURL: packagesFile.url, type: succeededExtension, destinationPath: packagesFileDst, hashtype: hashToSave)
-                        skipPackages = shouldSkip && !force
-                        NSLog("SileoLog: skipPackages=\(skipPackages)")
-                        func loadPackageData() {
-                            if !skipPackages {
-                                do {
-                                    #if !targetEnvironment(simulator) && !TARGET_SANDBOX
-                                    if succeededExtension == "zst" {
-                                        let ret = ZSTD.decompress(path: packagesFile.url)
-                                        switch ret {
-                                        case .success(let url):
-                                            packagesFile.url = url
-                                        case .failure(let error):
-                                            throw error
-                                        }
-                                        if let hash = hash {
-                                            self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
-                                        }
-                                        return
-                                    }
-
-                                    if succeededExtension == "xz" || succeededExtension == "lzma" {
-                                        let ret = XZ.decompress(path: packagesFile.url, type: succeededExtension == "xz" ? .xz : .lzma)
-                                        switch ret {
-                                        case .success(let url):
-                                            packagesFile.url = url
-                                        case .failure(let error):
-                                            throw error
-                                        }
-                                        if let hash = hash {
-                                            self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
-                                        }
-                                        return
-                                    }
-                                    #endif
-                                    if succeededExtension == "bz2" {
-                                        let ret = BZIP.decompress(path: packagesFile.url)
-                                        switch ret {
-                                        case .success(let url):
-                                            packagesFile.url = url
-                                        case .failure(let error):
-                                            throw error
-                                        }
-                                    } else if succeededExtension == "gz" {
-                                        let ret = GZIP.decompress(path: packagesFile.url)
-                                        switch ret {
-                                        case .success(let url):
-                                            packagesFile.url = url
-                                        case .failure(let error):
-                                            throw error
-                                        }
-                                    }
-                                    if let hash = hash {
-                                        self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
-                                    }
-                                } catch {
-                                    log("Could not decompress packages from \(repo.repoURL) (\(succeededExtension)): \(error.localizedDescription)", type: .error)
-                                    isPackagesFileValid = false
-                                    errorsFound = true
-                                }
-                            }
-                        }
-                        loadPackageData()
-
-                        if !skipPackages {
-                            if !releaseFileContainsHashes || (releaseFileContainsHashes && isPackagesFileValid) {
-                                let packageDict = repo.allNewestPackages
-                                repo.packageDict = PackageListManager.readPackages(repoContext: repo, packagesFile: packagesFile.url)
-                                let databaseChanges = Array(repo.allNewestPackages.values).filter { package -> Bool in
-                                    if let tmp = packageDict[package.package] {
-                                        if tmp.version == package.version {
-                                            return false
-                                        }
-                                    }
-                                    return true
-                                }
-                                DatabaseManager.shared.addToSaveQueue(packages: databaseChanges)
-                                self.update(repo)
-                            } else {
-                                repo.packageDict = [:]
-                                self.update(repo)
-                            }
-                            reposUpdated += 1
-                        }
-                        if !releaseFileContainsHashes || (releaseFileContainsHashes && isPackagesFileValid) {
-                            if !skipPackages {
-                                moveFileAsRoot(from: packagesFile.url, to: packagesFileDst)
-                            }
-                        } else if releaseFileContainsHashes && !isPackagesFileValid {
-                            deleteFileAsRoot(packagesFileDst)
-                        }
-                        try? FileManager.default.removeItem(at: packagesFile.url)
-                    }
-                    if (skipPackages || breakOff) && FileManager.default.fileExists(atPath: packagesFileDst.path) {
-                        let attributes = [FileAttributeKey.modificationDate: Date()]
-                        try? FileManager.default.setAttributes(attributes, ofItemAtPath: packagesFileDst.path)
-                    }
-
-                    if !self.NO_PGP {
-                        if FileManager.default.fileExists(atPath: releaseGPGFileDst.path) && !isReleaseGPGValid {
-//                            reposUpdated += 1
-                            self.checkUpdatesInBackground(repo)
-                            continue
-                        }
-                        if let releaseGPGFileURL = releaseGPGFileURL {
-                            if isReleaseGPGValid {
-                                moveFileAsRoot(from: releaseGPGFileURL, to: releaseGPGFileDst)
-                            } else {
-                                deleteFileAsRoot(releaseGPGFileDst)
-                            }
-                        }
-                        releaseGPGFileURL.map { try? FileManager.default.removeItem(at: $0) }
-                    } else {
-                        if FileManager.default.fileExists(atPath: releaseGPGFileDst.path) {
-                            deleteFileAsRoot(releaseGPGFileDst)
-                        }
-                    }
-                    
-                    let releaseFileDst = self.cacheFile(named: "Release", for: repo)
-                    moveFileAsRoot(from: releaseFile.url, to: releaseFileDst)
-                    try? FileManager.default.removeItem(at: releaseFile.url)
-                    
-                    self.checkUpdatesInBackground(repo)
-                    
-                    if preferredArch != dpkgArchitectures.primary.rawValue {
-                        let packages = PackageListManager.shared.packageList(identifier: "--contextRootHide", repoContext: repo)
-                        if packages.count > 0 {
-                            log("Didn't find availabile architectures in \(repo.releaseDict?["architectures"]) : \(releaseURL)", type: .warning)
-                            errorsFound = true
-                        }
-                    }
-                    
-                    //dismiss progress bar
+                    // dismiss progress bar for any repo (also broken repos)
                     repo.releaseProgress = 0
                     repo.packagesProgress = 0
                     repo.releaseGPGProgress = 0
                     repo.startedRefresh = false
-                    self.postProgressNotification(repo)
-                    refreshOutcome = .success
-                    
-                } //while true
-                updateGroup.leave()
+
+                    return names.map {
+                        self.cacheFile(named: $0, for: repo).lastPathComponent
+                    }
+                }
+                expectedFiles.append("lock")
+                expectedFiles.append("partial")
+
+                files.removeAll { expectedFiles.contains($0.lastPathComponent) }
+                files.forEach(deleteFileAsRoot)
+                #endif
+
+                // dismiss progress bar for broken repos
+                self.postProgressNotification(nil)
+
+                let snapshot = tracker.snapshot()
+                NSLog("SileoLog: reposUpdated=\(snapshot.reposUpdated)")
+                if snapshot.reposUpdated > 0 {
+                    DownloadManager.aptQueue.async {
+                        DatabaseManager.shared.saveQueue()
+                        DownloadManager.shared.repoRefresh()
+                        DispatchQueue.global().async {
+                            DependencyResolverAccelerator.shared.preflightInstalled()
+                            CanisterResolver.shared.queueCache()
+                        }
+                    }
+                }
+
+                DispatchQueue.main.async {
+                    if snapshot.reposUpdated > 0 {
+                        NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
+                        NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
+                    }
+                    completion(snapshot.errorsFound, snapshot.errorOutput)
+
+                    // This method can be safely called on a non-main thread.
+                    backgroundIdentifier.map(UIApplication.shared.endBackgroundTask)
+                }
             }
         }
 
-        updateGroup.notify(queue: .main) {
-            #if !targetEnvironment(macCatalyst)
-            var files = self.cachePrefix.implicitContents
-            
-//            EvanderDownloader.dump()
+        func checkFinished() {
+            guard !isFinished, pending.isEmpty, inFlight.isEmpty, cancellingCount == 0 else { return }
+            isFinished = true
+            timer?.cancel()
+            timer = nil
+            completeOnMain()
+        }
 
-            var expectedFiles: [String] = []
-            expectedFiles = self.repoList.flatMap { (repo: Repo) -> [String] in
-                var names = [
-                    "Release",
-                    "Release.gpg"
-                ]
-                if repo.packagesExist {
-                    names.append("Packages")
+        func pump() {
+            guard !isFinished else { return }
+            let now = Date()
+            let decision = RepoRefreshScheduler.decide(
+                inFlight: inFlight.values.map { $0.session.flight },
+                now: now,
+                limits: limits
+            )
+            if !decision.kill.isEmpty {
+                let killedURLs = Set(decision.kill)
+                let killedIDs = inFlight.compactMap { id, entry in
+                    killedURLs.contains(entry.session.url) ? id : nil
                 }
-                #if ENABLECACHINGBETA
-                names.append("Packages.plist")
-                #endif
-                
-                //dismiss progress bar for any repo (also broken repos)
-                repo.releaseProgress = 0
-                repo.packagesProgress = 0
-                repo.releaseGPGProgress = 0
-                repo.startedRefresh = false
-                
-                return names.map {
-                    self.cacheFile(named: $0, for: repo).lastPathComponent
-                }
-            }
-            expectedFiles.append("lock")
-            expectedFiles.append("partial")
-
-            files.removeAll { expectedFiles.contains($0.lastPathComponent) }
-            files.forEach(deleteFileAsRoot)
-            #endif
-            
-            //dismiss progress bar for broken repos
-            self.postProgressNotification(nil)
-            
-            NSLog("SileoLog: reposUpdated=\(reposUpdated)")
-            if reposUpdated > 0 {
-                DownloadManager.aptQueue.async {
-                    DatabaseManager.shared.saveQueue()
-                    DownloadManager.shared.repoRefresh()
-                    DispatchQueue.global().async {
-                        DependencyResolverAccelerator.shared.preflightInstalled()
-                        CanisterResolver.shared.queueCache()
+                for id in killedIDs {
+                    if let entry = inFlight.removeValue(forKey: id) {
+                        entry.session.cancel()
+                        cancellingCount += 1
                     }
                 }
             }
-            
-            DispatchQueue.main.async {
-                if reposUpdated > 0 {
-                    NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
-                    NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
+            let currentDecision = RepoRefreshScheduler.decide(
+                inFlight: inFlight.values.map { $0.session.flight },
+                now: now,
+                limits: limits
+            )
+            var slots = currentDecision.slots
+            while slots > 0 && !pending.isEmpty {
+                let repo = pending.removeFirst()
+                guard let url = repo.url ?? URL(string: repo.repoURL) else {
+                    tracker.log("Invalid repository URL for \(repo.rawURL)", type: .error)
+                    tracker.markError()
+                    self.finalizeRefresh(
+                        for: repo,
+                        outcome: .failure(
+                            category: .other,
+                            statusCode: nil,
+                            reason: "Invalid repository URL for \(repo.rawURL)",
+                            report: RepoRefreshReport(duration: 0, succeeded: false, category: .other)
+                        ),
+                        selectionMode: selectionMode
+                    )
+                    continue
                 }
-                completion(errorsFound, errorOutput)
-                
-                // This method can be safely called on a non-main thread.
-                backgroundIdentifier.map(UIApplication.shared.endBackgroundTask)
+                let session = RepoRefreshSession(url: url)
+                let sessionID = session.id
+                inFlight[sessionID] = (session, repo)
+                slots -= 1
+                DispatchQueue.global(qos: .userInitiated).async {
+                    let attempt = self.refreshRepo(repo, force: force, session: session, tracker: tracker)
+                    schedulerQueue.async {
+                        let removed = inFlight.removeValue(forKey: sessionID)
+                        if removed == nil {
+                            cancellingCount = max(0, cancellingCount - 1)
+                        }
+                        self.checkUpdatesInBackground(repo)
+                        self.finalizeRefresh(for: repo, outcome: attempt.outcome, selectionMode: selectionMode)
+                        if attempt.packagesUpdated {
+                            tracker.incrementReposUpdated()
+                        }
+                        repo.releaseProgress = 0
+                        repo.packagesProgress = 0
+                        repo.releaseGPGProgress = 0
+                        repo.startedRefresh = false
+                        self.postProgressNotification(repo)
+                        pump()
+                        checkFinished()
+                    }
+                }
+            }
+            checkFinished()
+        }
+
+        timer = DispatchSource.makeTimerSource(queue: schedulerQueue)
+        timer?.schedule(deadline: .now(), repeating: 0.5)
+        timer?.setEventHandler {
+            pump()
+        }
+        timer?.resume()
+    }
+
+    private func refreshRepo(
+        _ repo: Repo,
+        force: Bool,
+        session: RepoRefreshSession,
+        tracker: RepoRefreshTracker
+    ) -> RepoRefreshAttempt {
+        let start = Date()
+        let dpkgArchitectures = DpkgWrapper.architecture
+        let http522Treatment = RepoRefreshSettings.http522Treatment
+        var issues: [RepoRefreshIssue] = []
+        var failureCategory: RepoRefreshFailureCategory?
+
+        func makeReport(succeeded: Bool) -> RepoRefreshReport {
+            RepoRefreshReport(
+                date: Date(),
+                duration: Date().timeIntervalSince(start),
+                succeeded: succeeded,
+                category: failureCategory,
+                issues: issues
+            )
+        }
+
+        func fail(
+            _ category: RepoRefreshFailureCategory,
+            statusCode: Int?,
+            issue: RepoRefreshIssue,
+            reason: String
+        ) -> RepoRefreshAttempt {
+            failureCategory = category
+            issues.append(issue)
+            tracker.log(reason, type: .error)
+            tracker.markError()
+            let report = makeReport(succeeded: false)
+            return RepoRefreshAttempt(
+                outcome: .failure(category: category, statusCode: statusCode, reason: reason, report: report),
+                report: report,
+                packagesUpdated: false
+            )
+        }
+
+        func cancelledAttempt(_ message: String) -> RepoRefreshAttempt {
+            fail(
+                .timeout,
+                statusCode: nil,
+                issue: RepoRefreshIssue(code: .timeout, message: message),
+                reason: message
+            )
+        }
+
+        func downloadFailureAttempt(_ kind: RepoDownloadResultKind, url: URL, error: Error?) -> RepoRefreshAttempt {
+            let category = RepoRefreshFailurePolicy.category(for: kind, http522Treatment: http522Treatment)
+            let code = RepoRefreshFailurePolicy.issueCode(for: kind, http522Treatment: http522Treatment)
+            let status = RepoRefreshFailurePolicy.statusCode(for: kind)
+            let detail = error?.localizedDescription ?? ""
+            let message: String
+            if let status = status {
+                message = "\(url) returned status \(status). \(detail)"
+            } else {
+                message = "Could not fetch \(url): \(detail.isEmpty ? "\(kind)" : detail)"
+            }
+            return fail(
+                category,
+                statusCode: status,
+                issue: RepoRefreshIssue(code: code, statusCode: status, message: message),
+                reason: message
+            )
+        }
+
+        func download(
+            _ url: URL,
+            lastModified: String? = nil,
+            progress: @escaping (DownloadProgress) -> Void
+        ) -> RepoDownloadOutcome {
+            var request = URLManager.urlRequest(url)
+            if let lastModified = lastModified {
+                NSLog("SileoLog: If-Modified-Since: \(lastModified) for \(url)")
+                request.setValue(lastModified, forHTTPHeaderField: "If-Modified-Since")
+            }
+            session.touch()
+            let operation = RepoDownloadOperation(
+                request: request,
+                onProgress: progress,
+                onActivity: { session.touch() }
+            )
+            session.install(operation)
+            operation.start()
+            let outcome = operation.wait()
+            session.clearActive(operation)
+            return outcome
+        }
+
+        guard let baseURL = repo.url ?? URL(string: repo.repoURL) else {
+            let message = "Invalid repository URL for \(repo.rawURL)"
+            return fail(.other, statusCode: nil, issue: RepoRefreshIssue(code: .other, message: message), reason: message)
+        }
+
+        // Stage 1: Release
+        let releaseURL = baseURL.appendingPathComponent("Release")
+        NSLog("SileoLog: releaseURL=\(releaseURL)")
+        let releaseOutcome = download(releaseURL, progress: { progress in
+            repo.releaseProgress = CGFloat(progress.fractionCompleted)
+            self.postProgressNotification(repo)
+        })
+
+        let releaseFileURL: URL
+        switch releaseOutcome {
+        case .cancelled:
+            return cancelledAttempt("Timed out waiting for Release from \(repo.repoURL)")
+        case .failed(let status, let error):
+            let kind = RepoDownloadClassifier.classify(status: status > 0 ? status : nil, error: error)
+            return downloadFailureAttempt(kind, url: releaseURL, error: error)
+        case .completed(let status, let fileURL):
+            let kind = RepoDownloadClassifier.classify(status: status, error: nil)
+            if case .data = kind {
+                releaseFileURL = fileURL
+            } else {
+                if FileManager.default.fileExists(atPath: fileURL.path) {
+                    try? FileManager.default.removeItem(at: fileURL)
+                }
+                return downloadFailureAttempt(kind, url: releaseURL, error: nil)
             }
         }
+
+        guard let releaseContents = releaseFileURL.aptContents else {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Could not parse release file from \(releaseURL)"
+            return fail(.contentDamaged, statusCode: 200, issue: RepoRefreshIssue(code: .releaseMalformed, statusCode: 200, message: message), reason: message)
+        }
+
+        let releaseDoc: RepoReleaseDocument
+        switch RepoReleaseDocument.parse(releaseContents) {
+        case .success(let doc):
+            releaseDoc = doc
+        case .failure(let error):
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Could not parse release file from \(releaseURL): \(error)"
+            return fail(.contentDamaged, statusCode: 200, issue: RepoRefreshIssue(code: .releaseMalformed, statusCode: 200, message: message), reason: message)
+        }
+
+        guard releaseDoc.fields["components"] != nil else {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Could not parse release file from \(releaseURL): missing components"
+            return fail(.contentDamaged, statusCode: 200, issue: RepoRefreshIssue(code: .releaseMalformed, statusCode: 200, message: message), reason: message)
+        }
+
+        guard let preferredArch = releaseDoc.preferredArchitecture(
+            primary: dpkgArchitectures.primary.rawValue,
+            foreign: dpkgArchitectures.foreign.map({ $0.rawValue })
+        ) else {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Didn't find availabile architectures in \(releaseDoc.fields["architectures"] ?? "") : \(releaseURL)"
+            return fail(.contentDamaged, statusCode: 200, issue: RepoRefreshIssue(code: .noArchitecture, statusCode: 200, message: message), reason: message)
+        }
+
+        session.touch()
+
+        // Reject a Release that is older than the cached copy.
+        let releaseCacheURL = cacheFile(named: "Release", for: repo)
+        if let oldContents = releaseCacheURL.aptContents,
+           case .success(let oldDoc) = RepoReleaseDocument.parse(oldContents),
+           let oldDate = oldDoc.date,
+           let newDate = releaseDoc.date,
+           newDate < oldDate {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Release from \(repo.repoURL) is older than cached Release; keeping cached copy"
+            return fail(.cdnInconsistent, statusCode: 200, issue: RepoRefreshIssue(code: .releaseOutdated, statusCode: 200, message: message), reason: message)
+        }
+
+        // save repo config for dists repo
+        repo.preferredArch = preferredArch
+
+        #if !targetEnvironment(simulator) && !TARGET_SANDBOX
+        let extensions = ["zst", "xz", "lzma", "bz2", "gz", ""]
+        #else
+        let extensions = ["xz", "lzma", "bz2", "gz", ""]
+        #endif
+        let hashCache = RepoHashCacheStore.shared
+        let packagesFileDst = cacheFile(named: "Packages", for: repo)
+
+        func finishSuccess(packagesUpdated: Bool) -> RepoRefreshAttempt {
+            let report = makeReport(succeeded: true)
+            return RepoRefreshAttempt(outcome: .success(report: report), report: report, packagesUpdated: packagesUpdated)
+        }
+
+        func storeReleaseCache(from tempURL: URL) {
+            replaceFileAsRoot(from: tempURL, to: releaseCacheURL)
+            let releaseGPGFileDst = cacheFile(named: "Release.gpg", for: repo)
+            if NO_PGP, FileManager.default.fileExists(atPath: releaseGPGFileDst.path) {
+                deleteFileAsRoot(releaseGPGFileDst)
+            }
+        }
+
+        func touchPackagesCache() {
+            if FileManager.default.fileExists(atPath: packagesFileDst.path) {
+                try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: packagesFileDst.path)
+            }
+        }
+
+        // Early exit when the Release already lists the cached Packages hash.
+        if !force,
+           !repo.packageDict.isEmpty,
+           repo.packagesExist,
+           RepoRefreshCacheCheck.hasUnchangedPackages(
+               release: releaseDoc,
+               repoURL: baseURL,
+               hashCache: hashCache,
+               extensions: extensions
+           ) {
+            NSLog("SileoLog: breakOff=true, Packages hash not changed")
+            session.touch()
+            touchPackagesCache()
+            repo.packagesProgress = 1
+            self.postProgressNotification(repo)
+            storeReleaseCache(from: releaseFileURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            repo.releaseProgress = 1
+            self.postProgressNotification(repo)
+            return finishSuccess(packagesUpdated: false)
+        }
+
+        // Stage 2: Packages index, trying supported compression suffixes.
+        guard let packagesBaseURL = repo.packagesURL(arch: preferredArch) else {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let message = "Could not find preferredArch for \(repo.repoURL)"
+            return fail(.other, statusCode: nil, issue: RepoRefreshIssue(code: .packagesMissing, message: message), reason: message)
+        }
+        let lastModified = force ? nil : packagesLastUpdatedTime(repo)
+        var succeededStatus = 0
+        var succeededFileURL: URL?
+        var succeededURL: URL?
+        var succeededExtension = ""
+        var lastFailureKind: RepoDownloadResultKind?
+        var lastFailureError: Error?
+        var lastFailureURL = packagesBaseURL
+
+        for ext in extensions {
+            if session.isCancelled {
+                try? FileManager.default.removeItem(at: releaseFileURL)
+                return cancelledAttempt("Timed out waiting for Packages from \(repo.repoURL)")
+            }
+            let fullURL: URL = ext.isEmpty ? packagesBaseURL : packagesBaseURL.appendingPathExtension(ext)
+            let outcome = download(fullURL, lastModified: lastModified, progress: { progress in
+                repo.packagesProgress = CGFloat(progress.fractionCompleted)
+                self.postProgressNotification(repo)
+            })
+            switch outcome {
+            case .cancelled:
+                try? FileManager.default.removeItem(at: releaseFileURL)
+                return cancelledAttempt("Timed out waiting for Packages from \(repo.repoURL)")
+            case .completed(let status, let fileURL):
+                let kind = RepoDownloadClassifier.classify(status: status, error: nil)
+                if case .data = kind {
+                    succeededStatus = status
+                    succeededFileURL = fileURL
+                    succeededURL = fullURL
+                    succeededExtension = ext
+                } else if case .notModified = kind {
+                    // 304 Not Modified: keep the cached Packages file.
+                    session.touch()
+                    if FileManager.default.fileExists(atPath: fileURL.path) {
+                        try? FileManager.default.removeItem(at: fileURL)
+                    }
+                    touchPackagesCache()
+                    repo.packagesProgress = 1
+                    self.postProgressNotification(repo)
+                    storeReleaseCache(from: releaseFileURL)
+                    try? FileManager.default.removeItem(at: releaseFileURL)
+                    repo.releaseProgress = 1
+                    self.postProgressNotification(repo)
+                    return finishSuccess(packagesUpdated: false)
+                } else {
+                    lastFailureKind = kind
+                    lastFailureURL = fullURL
+                    if FileManager.default.fileExists(atPath: fileURL.path) {
+                        try? FileManager.default.removeItem(at: fileURL)
+                    }
+                }
+            case .failed(let status, let error):
+                lastFailureKind = RepoDownloadClassifier.classify(status: status > 0 ? status : nil, error: error)
+                lastFailureError = error
+                lastFailureURL = fullURL
+            }
+            if succeededFileURL != nil {
+                break
+            }
+        }
+
+        guard let tempPackagesURL = succeededFileURL, let downloadedURL = succeededURL else {
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            let kind = lastFailureKind ?? .unreachable(nil)
+            return downloadFailureAttempt(kind, url: lastFailureURL, error: lastFailureError)
+        }
+
+        session.touch()
+
+        // Stage 3: verify the downloaded index against the Release digest list.
+        let repoURLString = repo.repoURL
+        let substringOffset = repoURLString.hasSuffix("/") ? 0 : 1
+        let relativePath: String
+        if downloadedURL.absoluteString.hasPrefix(repoURLString) {
+            relativePath = String(downloadedURL.absoluteString.dropFirst(repoURLString.count + substringOffset))
+        } else {
+            relativePath = downloadedURL.lastPathComponent
+        }
+        let verification = RepoIndexVerifier.verify(release: releaseDoc, fileName: relativePath) { digestKey in
+            let hashType: HashType = digestKey == "sha512" ? .sha512 : .sha256
+            return tempPackagesURL.hash(ofType: hashType, cancelled: {
+                session.touch()
+                return session.isCancelled
+            })
+        }
+        if session.isCancelled {
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            return cancelledAttempt("Timed out waiting for Packages from \(repo.repoURL)")
+        }
+        switch verification {
+        case .verified, .noDigests:
+            break
+        case .differs, .unlisted:
+            let message = "Hash for \(relativePath) from \(repo.repoURL) is invalid!"
+            let code: RepoRefreshIssue.Code = verification == .differs ? .digestMismatch : .indexUnverified
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            // Keep the existing packageDict and cached Packages file:
+            // a digest mismatch is treated as CDN inconsistency, never as
+            // a reason to delete usable local data.
+            return fail(
+                .cdnInconsistent,
+                statusCode: succeededStatus,
+                issue: RepoRefreshIssue(code: code, statusCode: succeededStatus, message: message),
+                reason: message
+            )
+        }
+
+        let hashToSave: RepoHashType = releaseDoc.digestFields["sha512"] != nil ? .sha512 : .sha256
+        let actualHash = tempPackagesURL.hash(ofType: hashToSave.hashType, cancelled: {
+            session.touch()
+            return session.isCancelled
+        })
+        if session.isCancelled {
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            return cancelledAttempt("Timed out waiting for Packages from \(repo.repoURL)")
+        }
+
+        if !force,
+           let actualHash = actualHash,
+           !repo.packageDict.isEmpty,
+           repo.packagesExist,
+           let cachedHash = hashCache.storedHash(hashType: hashToSave.rawValue, repoURL: baseURL, ext: succeededExtension),
+           cachedHash.lowercased() == actualHash.lowercased() {
+            NSLog("SileoLog: skipPackages=true")
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+            touchPackagesCache()
+            storeReleaseCache(from: releaseFileURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            repo.packagesProgress = 1
+            repo.releaseProgress = 1
+            self.postProgressNotification(repo)
+            return finishSuccess(packagesUpdated: false)
+        }
+
+        var decompressedURL = tempPackagesURL
+        do {
+            switch succeededExtension {
+            case "zst":
+                #if !targetEnvironment(simulator) && !TARGET_SANDBOX
+                switch ZSTD.decompress(path: tempPackagesURL) {
+                case .success(let url):
+                    decompressedURL = url
+                case .failure(let error):
+                    throw error
+                }
+                #else
+                throw NSError(domain: "SileoRepoRefresh", code: 1, userInfo: [NSLocalizedDescriptionKey: "zst is not supported on this platform"])
+                #endif
+            case "xz", "lzma":
+                switch XZ.decompress(path: tempPackagesURL, type: succeededExtension == "xz" ? .xz : .lzma) {
+                case .success(let url):
+                    decompressedURL = url
+                case .failure(let error):
+                    throw error
+                }
+            case "bz2":
+                switch BZIP.decompress(path: tempPackagesURL) {
+                case .success(let url):
+                    decompressedURL = url
+                case .failure(let error):
+                    throw error
+                }
+            case "gz":
+                switch GZIP.decompress(path: tempPackagesURL) {
+                case .success(let url):
+                    decompressedURL = url
+                case .failure(let error):
+                    throw error
+                }
+            default:
+                break
+            }
+        } catch {
+            let message = "Could not decompress packages from \(repo.repoURL) (\(succeededExtension)): \(error.localizedDescription)"
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+            try? FileManager.default.removeItem(at: releaseFileURL)
+            return fail(
+                .contentDamaged,
+                statusCode: succeededStatus,
+                issue: RepoRefreshIssue(code: .decompressionFailed, statusCode: succeededStatus, message: message),
+                reason: message
+            )
+        }
+
+        session.touch()
+        let previousNewest = repo.allNewestPackages
+        repo.packageDict = PackageListManager.readPackages(repoContext: repo, packagesFile: decompressedURL)
+        let databaseChanges = Array(repo.allNewestPackages.values).filter { package -> Bool in
+            if let tmp = previousNewest[package.package], tmp.version == package.version {
+                return false
+            }
+            return true
+        }
+        DatabaseManager.shared.addToSaveQueue(packages: databaseChanges)
+        self.update(repo)
+
+        if let actualHash = actualHash {
+            hashCache.store(hash: actualHash, hashType: hashToSave.rawValue, repoURL: baseURL, ext: succeededExtension)
+        }
+
+        replaceFileAsRoot(from: decompressedURL, to: packagesFileDst)
+        if decompressedURL != tempPackagesURL, FileManager.default.fileExists(atPath: tempPackagesURL.path) {
+            try? FileManager.default.removeItem(at: tempPackagesURL)
+        }
+        try? FileManager.default.removeItem(at: decompressedURL)
+        storeReleaseCache(from: releaseFileURL)
+        try? FileManager.default.removeItem(at: releaseFileURL)
+
+        if preferredArch != dpkgArchitectures.primary.rawValue {
+            let packages = PackageListManager.shared.packageList(identifier: "--contextRootHide", repoContext: repo)
+            if packages.count > 0 {
+                tracker.log("Didn't find availabile architectures in \(repo.releaseDict?["architectures"]) : \(releaseURL)", type: .warning)
+                tracker.markError()
+            }
+        }
+
+        repo.releaseProgress = 0
+        repo.packagesProgress = 0
+        repo.releaseGPGProgress = 0
+        repo.startedRefresh = false
+        self.postProgressNotification(repo)
+        return finishSuccess(packagesUpdated: true)
     }
 
-    private func ignorePackage(repo: String, type: String, hash: String, hashtype: RepoHashType) {
-        guard let repo = URL(string: repo) else { return }
-        let repoPath = repo.appendingPathComponent("Packages").appendingPathExtension(type)
-        let jsonPath = EvanderNetworking._cacheDirectory.appendingPathComponent("RepoHashCache").appendingPathExtension("json")
-        var dict = [String: [String: String]]()
-        if let cachedData = try? Data(contentsOf: jsonPath),
-           let tmp = try? JSONSerialization.jsonObject(with: cachedData, options: .mutableContainers) as? [String: [String: String]] {
-            dict = tmp
+    private func replaceFileAsRoot(from: URL, to: URL) {
+        if FileManager.default.fileExists(atPath: to.path) {
+            deleteFileAsRoot(to)
         }
-        var hashDict = dict[hashtype.rawValue] ?? [:]
-        hashDict[repoPath.absoluteString] = hash
-        dict[hashtype.rawValue] = hashDict
-        if let jsonData = try? JSONEncoder().encode(dict) {
-            try? jsonData.write(to: jsonPath)
-        }
-    }
-
-    private func ignorePackages(repo: Repo, packagesURL: URL, type: String, destinationPath: URL, hashtype: RepoHashType) -> (Bool, String?) {
-        guard !repo.packageDict.isEmpty,
-              repo.packagesExist,
-              let repo = URL(string: repo.repoURL),
-              let hash = packagesURL.hash(ofType: hashtype.hashType) else { return (false, nil) }
-        if !FileManager.default.fileExists(atPath: destinationPath.path) {
-            return (false, hash)
-        }
-        let repoPath = repo.appendingPathComponent("Packages").appendingPathExtension(type)
-        let jsonPath = EvanderNetworking._cacheDirectory.appendingPathComponent("RepoHashCache").appendingPathExtension("json")
-        let cachedData = try? Data(contentsOf: jsonPath)
-        let dict = (try? JSONSerialization.jsonObject(with: cachedData ?? Data(), options: .mutableContainers) as? [String: [String: String]]) ?? [String: [String: String]]()
-        let hashDict = dict[hashtype.rawValue] ?? [:]
-        return ((hashDict[repoPath.absoluteString]) == hash, hash)
+        moveFileAsRoot(from: from, to: to)
     }
 
     func update(

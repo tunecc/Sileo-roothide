@@ -152,7 +152,7 @@ final public class EvanderDownloadDelegate: NSObject, URLSessionDownloadDelegate
             }
             try FileManager.default.moveItem(at: location, to: destination)
         } catch {
-            downloader.container.errorCallback?(downloader, 522, error, destination)
+            downloader.container.errorCallback?(downloader, 0, error, destination)
         }
 
         if let response = downloadTask.response,
@@ -196,7 +196,7 @@ final public class EvanderDownloadDelegate: NSObject, URLSessionDownloadDelegate
         //timeout: error!=nil, task.response=nil or statusCode=200
         
         if let error = error {
-            let statusCode = (task.response as? HTTPURLResponse)?.statusCode ?? 522
+            let statusCode = (task.response as? HTTPURLResponse)?.statusCode ?? 0
             downloader.container.errorCallback?(downloader, statusCode, error, nil)
         }
     }
