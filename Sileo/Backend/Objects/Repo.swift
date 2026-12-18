@@ -282,6 +282,31 @@ final class Repo: Equatable {
         }
         return packagesDir.appendingPathComponent("Packages")
     }
+
+    /// Index directories that may hold this source's Packages files, one
+    /// candidate group per architecture (Release-listed architectures first,
+    /// then the device chain), with every component read as one catalogue.
+    /// Flat sources keep their single Packages file.
+    func indexCandidateGroups(
+        release: RepoReleaseDocument?,
+        architectures: [String]
+    ) -> [RepoIndexPathCandidate] {
+        guard let suiteURL = url else { return [] }
+        return RepoIndexPathResolver.candidateGroups(
+            suiteURL: suiteURL,
+            isFlat: isFlat,
+            components: components,
+            release: release,
+            architectures: architectures
+        )
+    }
+
+    func indexCandidateURLs(
+        release: RepoReleaseDocument?,
+        architectures: [String]
+    ) -> [[URL]] {
+        indexCandidateGroups(release: release, architectures: architectures).map(\.urls)
+    }
 }
 
 func == (lhs: Repo, rhs: Repo) -> Bool {

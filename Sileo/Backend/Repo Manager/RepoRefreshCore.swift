@@ -9,6 +9,27 @@
 
 import Foundation
 
+// MARK: - Selection
+
+enum RepoRefreshSelectionMode {
+    case activeOnly
+    case activeAndAutoDisabled
+    case explicit
+}
+
+enum RepoRefreshSelectionPolicy {
+    static func includes(disableReason: RepoDisableReason?, mode: RepoRefreshSelectionMode) -> Bool {
+        switch mode {
+        case .activeOnly:
+            return disableReason == nil
+        case .activeAndAutoDisabled:
+            return disableReason != .manual
+        case .explicit:
+            return true
+        }
+    }
+}
+
 // MARK: - Scheduling
 
 /// Pure scheduler for the refresh queue. Mirrors the design used by Irisin:
@@ -772,5 +793,265 @@ enum EvanderNetworkingCompat {
         return base.appendingPathComponent(bundleName)
             .appendingPathComponent("RepoHashCache")
             .appendingPathExtension("json")
+    }
+}
+
+// MARK: - Index path candidates
+
+/// Decides which index directories a distribution repository may serve, in
+/// the order they should be tried. Mirrors Irisin: architectures listed by the
+/// Release come first, the rest of the device architecture chain is the
+/// fallback, and every component of a suite is read as one catalogue.
+struct RepoIndexPathCandidate: Equatable {
+    /// `nil` for flat repositories, which only have one index directory.
+    let architecture: String?
+    let urls: [URL]
+}
+
+enum RepoIndexPathResolver {
+    static func candidateGroups(
+        suiteURL: URL,
+        isFlat: Bool,
+        components: [String],
+        release: RepoReleaseDocument?,
+        architectures: [String]
+    ) -> [RepoIndexPathCandidate] {
+        guard !isFlat else {
+            return [RepoIndexPathCandidate(architecture: nil, urls: [suiteURL.appendingPathComponent("Packages")])]
+        }
+        let cleanComponents = components.filter { !$0.isEmpty }
+        guard !cleanComponents.isEmpty else {
+            return [RepoIndexPathCandidate(architecture: nil, urls: [suiteURL.appendingPathComponent("Packages")])]
+        }
+        let offered = release?.architectures ?? []
+        let named = architectures.filter { offered.contains($0) }
+        let chain = named.isEmpty ? architectures : named
+        return chain.map { architecture in
+            RepoIndexPathCandidate(
+                architecture: architecture,
+                urls: cleanComponents.map {
+                    suiteURL
+                        .appendingPathComponent($0)
+                        .appendingPathComponent("binary-\(architecture)")
+                        .appendingPathComponent("Packages")
+                }
+            )
+        }
+    }
+
+    static func candidates(
+        suiteURL: URL,
+        isFlat: Bool,
+        components: [String],
+        release: RepoReleaseDocument?,
+        architectures: [String]
+    ) -> [[URL]] {
+        candidateGroups(
+            suiteURL: suiteURL,
+            isFlat: isFlat,
+            components: components,
+            release: release,
+            architectures: architectures
+        ).map(\.urls)
+    }
+
+    /// Relative path of `url` under the repository base, matching the paths
+    /// listed in a Release. Falls back to the last path component.
+    static func relativePath(of url: URL, repoBase: URL) -> String {
+        let base = repoBase.absoluteString
+        let address = url.absoluteString
+        guard address.hasPrefix(base) else {
+            return url.lastPathComponent
+        }
+        var rest = String(address.dropFirst(base.count))
+        while rest.hasPrefix("/") {
+            rest.removeFirst()
+        }
+        return rest
+    }
+
+    static func fileURL(base: URL, suffix: String) -> URL {
+        suffix.isEmpty ? base : base.appendingPathExtension(suffix)
+    }
+}
+
+extension RepoReleaseDocument {
+    /// Whether the Release's digest tables list the given index path
+    /// (relative to the Release's directory, with or without `./`).
+    func lists(fileName: String) -> Bool {
+        for key in Self.supportedDigestKeys {
+            guard let field = fields[key], let list = RepoReleaseDigestList(field: field) else {
+                continue
+            }
+            if list.entry(matching: fileName) != nil {
+                return true
+            }
+        }
+        return false
+    }
+}
+
+enum RepoIndexDigestPolicy {
+    /// Suffixes among `searchPaths` whose index URL is listed in the Release
+    /// for at least one of `bases`, in the given order.
+    static func listedSuffixes(
+        _ searchPaths: [String],
+        bases: [URL],
+        release: RepoReleaseDocument?,
+        repoBase: URL
+    ) -> [String] {
+        guard let release, release.hasDigestFields else { return [] }
+        return searchPaths.filter { suffix in
+            bases.contains { base in
+                let url = RepoIndexPathResolver.fileURL(base: base, suffix: suffix)
+                let path = RepoIndexPathResolver.relativePath(of: url, repoBase: repoBase)
+                return release.lists(fileName: path)
+            }
+        }
+    }
+
+    /// Suffix probes in order: what the Release lists first, then the rest.
+    static func probeOrder(listed: [String], available: [String]) -> [[String]] {
+        let listedSet = Set(listed)
+        let rest = available.filter { !listedSet.contains($0) }
+        return [listed, rest].filter { !$0.isEmpty }
+    }
+}
+
+// MARK: - Host reachability
+
+/// Tracks hosts that gave no answer during one refresh round so the rest of
+/// that round leaves them alone.
+struct RepoUnreachableHostTracker: Equatable {
+    private(set) var hosts: Set<String> = []
+
+    static func key(for url: URL) -> String? {
+        guard let host = url.host?.lowercased(), !host.isEmpty else { return nil }
+        return host
+    }
+
+    func isUnreachable(_ url: URL) -> Bool {
+        guard let key = Self.key(for: url) else { return false }
+        return hosts.contains(key)
+    }
+
+    mutating func markUnreachable(_ url: URL) {
+        guard let key = Self.key(for: url) else { return }
+        hosts.insert(key)
+    }
+}
+
+enum RepoDownloadReachability {
+    static func reachedServer(_ kind: RepoDownloadResultKind) -> Bool {
+        switch kind {
+        case .data, .notModified, .absent, .serverError:
+            return true
+        case .unreachable, .stalled, .deviceOffline:
+            return false
+        }
+    }
+
+    /// No answer at all from a host, and the device is not simply offline.
+    static func hostUnreachable(release: RepoDownloadResultKind?, indexes: [RepoDownloadResultKind]) -> Bool {
+        let reached = (release.map(reachedServer) ?? false) || indexes.contains(where: reachedServer)
+        let offline = release == .deviceOffline || indexes.contains(.deviceOffline)
+        return !reached && !offline
+    }
+
+    static func deviceOffline(release: RepoDownloadResultKind?, indexes: [RepoDownloadResultKind]) -> Bool {
+        release == .deviceOffline || indexes.contains(.deviceOffline)
+    }
+}
+
+// MARK: - Disabled source categories
+
+/// How a disabled source is grouped in the disabled-sources screen.
+enum RepoDisabledSourceCategory: String, Equatable {
+    /// The user disabled it.
+    case manual
+    /// Auto-disabled because the address is definitively gone (404/410).
+    case addressFailure
+    /// Auto-disabled after repeated timeouts.
+    case timeout
+    /// Auto-disabled for any other or legacy reason.
+    case other
+}
+
+struct RepoDisabledSourcePresentation: Equatable {
+    let category: RepoDisabledSourceCategory
+    let statusCode: Int?
+    let reason: String?
+    let date: Date?
+}
+
+enum RepoDisabledSourceClassifier {
+    struct Input: Equatable {
+        var disableReason: RepoDisableReason?
+        var lastHTTPStatusCode: Int?
+        var lastReport: RepoRefreshReport?
+        var disabledAt: Date?
+        var lastFailureReason: String? = nil
+        var lastRefreshAt: Date? = nil
+    }
+
+    static func primaryIssue(for input: Input) -> RepoRefreshIssue? {
+        guard let report = input.lastReport else { return nil }
+        return report.issues.first
+    }
+
+    static func statusCode(for input: Input) -> Int? {
+        primaryIssue(for: input)?.statusCode ?? input.lastHTTPStatusCode
+    }
+
+    static func category(for input: Input) -> RepoDisabledSourceCategory {
+        switch input.disableReason {
+        case .manual:
+            return .manual
+        case .autoTimeout:
+            return .timeout
+        case .autoHTTPError:
+            if input.lastReport?.category == .deterministicAddressFailure {
+                return .addressFailure
+            }
+            if input.lastReport?.category == .timeout {
+                return .timeout
+            }
+            let status = statusCode(for: input)
+            if status == 404 || status == 410 {
+                return .addressFailure
+            }
+            return .other
+        case .none:
+            return .other
+        }
+    }
+
+    /// Latest failure reason, preferring the structured report and falling
+    /// back to legacy state written before reports existed.
+    static func reason(for input: Input) -> String? {
+        if let issue = primaryIssue(for: input), !issue.message.isEmpty {
+            return issue.message
+        }
+        if let legacy = input.lastFailureReason?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !legacy.isEmpty {
+            return legacy
+        }
+        if let status = statusCode(for: input) {
+            return "HTTP \(status)"
+        }
+        return nil
+    }
+
+    static func failureDate(for input: Input) -> Date? {
+        input.lastRefreshAt ?? input.lastReport?.date ?? input.disabledAt
+    }
+
+    static func presentation(for input: Input) -> RepoDisabledSourcePresentation {
+        RepoDisabledSourcePresentation(
+            category: category(for: input),
+            statusCode: statusCode(for: input),
+            reason: reason(for: input),
+            date: failureDate(for: input)
+        )
     }
 }

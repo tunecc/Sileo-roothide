@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Отключенные вручную";
 "Disabled_Sources_Auto_Timeout_Section" = "Автоматически отключенные - тайм-ауты";
 "Disabled_Sources_Auto_HTTP_Section" = "Автоматически отключенные - ошибки сайта";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Нет отключенных источников";

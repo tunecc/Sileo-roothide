@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Desativadas manualmente";
 "Disabled_Sources_Auto_Timeout_Section" = "Desativadas automaticamente - tempos limite";
 "Disabled_Sources_Auto_HTTP_Section" = "Desativadas automaticamente - erros do site";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Nenhuma fonte desativada";

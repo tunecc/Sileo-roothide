@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Wyłączone ręcznie";
 "Disabled_Sources_Auto_Timeout_Section" = "Wyłączone automatycznie - przekroczenia limitu czasu";
 "Disabled_Sources_Auto_HTTP_Section" = "Wyłączone automatycznie - błędy strony";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Brak wyłączonych źródeł";

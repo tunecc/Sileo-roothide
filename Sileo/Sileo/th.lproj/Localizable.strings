@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "ปิดใช้งานด้วยตนเอง";
 "Disabled_Sources_Auto_Timeout_Section" = "ปิดใช้งานอัตโนมัติ - หมดเวลา";
 "Disabled_Sources_Auto_HTTP_Section" = "ปิดใช้งานอัตโนมัติ - ข้อผิดพลาดของเว็บไซต์";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "ไม่มีแหล่งซอฟต์แวร์ที่ถูกปิดใช้งาน";

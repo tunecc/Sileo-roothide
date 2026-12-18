@@ -293,6 +293,8 @@
 "Disabled_Sources_Manual_Section" = "手动禁用";
 "Disabled_Sources_Auto_Timeout_Section" = "自动禁用 - 超时";
 "Disabled_Sources_Auto_HTTP_Section" = "自动禁用 - 网站错误";
+"Disabled_Sources_Auto_Address_Section" = "自动禁用 - 地址失效 (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "自动禁用 - 其他";
 "Disabled_Sources_Empty" = "没有已禁用的软件源";
 
 "Conversion_Busy" = "已有转换任务正在处理。";

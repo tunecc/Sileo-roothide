@@ -14,6 +14,16 @@
 		84EAA0242E18B1001A2B3C4D /* RepoRefreshTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0112E18B1001A2B3C4D /* RepoRefreshTransport.swift */; };
 		84EAA0252E18B1001A2B3C4D /* RepoRefreshTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0112E18B1001A2B3C4D /* RepoRefreshTransport.swift */; };
 		84EAA0262E18B1001A2B3C4D /* RepoRefreshCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0122E18B1001A2B3C4D /* RepoRefreshCoreTests.swift */; };
+		84EAA0402E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0302E18B1001A2B3C4D /* RepoRefreshPipeline.swift */; };
+		84EAA0412E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0302E18B1001A2B3C4D /* RepoRefreshPipeline.swift */; };
+		84EAA0422E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0302E18B1001A2B3C4D /* RepoRefreshPipeline.swift */; };
+		84EAA0432E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0312E18B1001A2B3C4D /* RepoRefreshStateStore.swift */; };
+		84EAA0442E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0312E18B1001A2B3C4D /* RepoRefreshStateStore.swift */; };
+		84EAA0452E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0312E18B1001A2B3C4D /* RepoRefreshStateStore.swift */; };
+		84EAA0462E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0322E18B1001A2B3C4D /* RepoRefreshCoordinator.swift */; };
+		84EAA0472E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0322E18B1001A2B3C4D /* RepoRefreshCoordinator.swift */; };
+		84EAA0482E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0322E18B1001A2B3C4D /* RepoRefreshCoordinator.swift */; };
+		84EAA0492E18B1001A2B3C4D /* RepoRefreshPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EAA0332E18B1001A2B3C4D /* RepoRefreshPipelineTests.swift */; };
 		1716FD7321D5354100124AD2 /* FlaggedSourceWarningViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1716FD7221D5354100124AD2 /* FlaggedSourceWarningViewController.xib */; };
 		172B2ED122F08B21000155B9 /* SourceLicense.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172B2ED022F08B21000155B9 /* SourceLicense.swift */; };
 		172B2ED322F08D31000155B9 /* LicenseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172B2ED222F08D31000155B9 /* LicenseViewController.swift */; };
@@ -1193,6 +1203,10 @@
 		84EAA0102E18B1001A2B3C4D /* RepoRefreshCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshCore.swift; sourceTree = "<group>"; };
 		84EAA0112E18B1001A2B3C4D /* RepoRefreshTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshTransport.swift; sourceTree = "<group>"; };
 		84EAA0122E18B1001A2B3C4D /* RepoRefreshCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshCoreTests.swift; sourceTree = "<group>"; };
+		84EAA0302E18B1001A2B3C4D /* RepoRefreshPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshPipeline.swift; sourceTree = "<group>"; };
+		84EAA0312E18B1001A2B3C4D /* RepoRefreshStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshStateStore.swift; sourceTree = "<group>"; };
+		84EAA0322E18B1001A2B3C4D /* RepoRefreshCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshCoordinator.swift; sourceTree = "<group>"; };
+		84EAA0332E18B1001A2B3C4D /* RepoRefreshPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepoRefreshPipelineTests.swift; sourceTree = "<group>"; };
 		1716FD7221D5354100124AD2 /* FlaggedSourceWarningViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FlaggedSourceWarningViewController.xib; sourceTree = "<group>"; };
 		172B2ED022F08B21000155B9 /* SourceLicense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceLicense.swift; sourceTree = "<group>"; };
 		172B2ED222F08D31000155B9 /* LicenseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseViewController.swift; sourceTree = "<group>"; };
@@ -2228,6 +2242,7 @@
 				09DB9A8671EB487FA9932C06 /* UpdateBlockActionTests.swift */,
 				D7E1F2A3B4C5D6E7F8091A2B /* SileoThemeManagerTests.swift */,
 				84EAA0122E18B1001A2B3C4D /* RepoRefreshCoreTests.swift */,
+				84EAA0332E18B1001A2B3C4D /* RepoRefreshPipelineTests.swift */,
 			);
 			path = "Sileo Backend Tests";
 			sourceTree = "<group>";
@@ -2812,6 +2827,9 @@
 				84EAA0012E18B1001A2B3C4D /* RepoManagementPolicy.swift */,
 				84EAA0102E18B1001A2B3C4D /* RepoRefreshCore.swift */,
 				84EAA0112E18B1001A2B3C4D /* RepoRefreshTransport.swift */,
+				84EAA0302E18B1001A2B3C4D /* RepoRefreshPipeline.swift */,
+				84EAA0312E18B1001A2B3C4D /* RepoRefreshStateStore.swift */,
+				84EAA0322E18B1001A2B3C4D /* RepoRefreshCoordinator.swift */,
 			);
 			path = "Repo Manager";
 			sourceTree = "<group>";
@@ -4323,6 +4341,9 @@
 				E12818D226BBFAA500D2553B /* RootWrapper.swift in Sources */,
 				84EAA0212E18B1001A2B3C4D /* RepoRefreshCore.swift in Sources */,
 				84EAA0242E18B1001A2B3C4D /* RepoRefreshTransport.swift in Sources */,
+				84EAA0402E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */,
+				84EAA0432E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */,
+				84EAA0462E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4339,6 +4360,7 @@
 				CD671E448B8948809CEE64A2 /* UpdateBlockActionTests.swift in Sources */,
 				D7E1F2A3B4C5D6E7F8091A2C /* SileoThemeManagerTests.swift in Sources */,
 				84EAA0262E18B1001A2B3C4D /* RepoRefreshCoreTests.swift in Sources */,
+				84EAA0492E18B1001A2B3C4D /* RepoRefreshPipelineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4552,6 +4574,9 @@
 				E163BE9E28896E46004A20CC /* dpkgversion.c in Sources */,
 				84EAA0222E18B1001A2B3C4D /* RepoRefreshCore.swift in Sources */,
 				84EAA0252E18B1001A2B3C4D /* RepoRefreshTransport.swift in Sources */,
+				84EAA0412E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */,
+				84EAA0442E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */,
+				84EAA0472E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4760,6 +4785,9 @@
 				F170DD7D22CFE79800196FDA /* RootWrapper.swift in Sources */,
 				84EAA0202E18B1001A2B3C4D /* RepoRefreshCore.swift in Sources */,
 				84EAA0232E18B1001A2B3C4D /* RepoRefreshTransport.swift in Sources */,
+				84EAA0422E18B1001A2B3C4D /* RepoRefreshPipeline.swift in Sources */,
+				84EAA0452E18B1001A2B3C4D /* RepoRefreshStateStore.swift in Sources */,
+				84EAA0482E18B1001A2B3C4D /* RepoRefreshCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -270,4 +270,6 @@
 "Disabled_Sources_Manual_Section" = "Desactivats manualment";
 "Disabled_Sources_Auto_Timeout_Section" = "Desactivats automàticament - temps d'espera";
 "Disabled_Sources_Auto_HTTP_Section" = "Desactivats automàticament - errors del lloc web";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "No hi ha orígens desactivats";

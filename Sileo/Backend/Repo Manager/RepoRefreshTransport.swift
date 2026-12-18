@@ -131,7 +131,7 @@ final class RepoRefreshSession {
     private let started: Date
     private var lastActivity: Date
     private var cancelled = false
-    private var active: RepoDownloadOperation?
+    private var active: [ObjectIdentifier: RepoDownloadOperation] = [:]
 
     init(url: URL) {
         self.url = url
@@ -161,7 +161,7 @@ final class RepoRefreshSession {
         lock.lock()
         let shouldCancel = cancelled
         if !shouldCancel {
-            active = operation
+            active[ObjectIdentifier(operation)] = operation
         }
         lock.unlock()
         if shouldCancel {
@@ -171,18 +171,108 @@ final class RepoRefreshSession {
 
     func clearActive(_ operation: RepoDownloadOperation) {
         lock.lock()
-        if active === operation {
-            active = nil
-        }
+        active.removeValue(forKey: ObjectIdentifier(operation))
         lock.unlock()
     }
 
     func cancel() {
         lock.lock()
         cancelled = true
-        let operation = active
-        active = nil
+        let operations = Array(active.values)
+        active.removeAll()
         lock.unlock()
-        operation?.cancel()
+        operations.forEach { $0.cancel() }
+    }
+
+    /// Keeps the source marked as moving during long CPU work (hashing,
+    /// decompression or parsing) that reports no progress of its own.
+    func beating<T>(_ work: () throws -> T) rethrows -> T {
+        let timer = DispatchSource.makeTimerSource(queue: .global(qos: .utility))
+        timer.schedule(deadline: .now() + 1, repeating: 1)
+        timer.setEventHandler { [weak self] in
+            self?.touch()
+        }
+        timer.resume()
+        defer { timer.cancel() }
+        return try work()
+    }
+}
+
+/// Cancels the downloads of one probe branch without touching the rest of
+/// the source's work (used when probing several index suffixes in parallel).
+final class RepoRefreshCancelToken {
+    private let lock = NSLock()
+    private var cancelled = false
+    private var operations: [ObjectIdentifier: RepoDownloadOperation] = [:]
+
+    var isCancelled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return cancelled
+    }
+
+    func register(_ operation: RepoDownloadOperation) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        if cancelled {
+            return false
+        }
+        operations[ObjectIdentifier(operation)] = operation
+        return true
+    }
+
+    func unregister(_ operation: RepoDownloadOperation) {
+        lock.lock()
+        operations.removeValue(forKey: ObjectIdentifier(operation))
+        lock.unlock()
+    }
+
+    func cancel() {
+        lock.lock()
+        cancelled = true
+        let current = Array(operations.values)
+        operations.removeAll()
+        lock.unlock()
+        current.forEach { $0.cancel() }
+    }
+}
+
+/// One synchronous download used by the refresh pipeline. Injectable so the
+/// pipeline can be exercised with a stub server in unit tests.
+protocol RepoRefreshDownloading {
+    func download(
+        _ request: URLRequest,
+        session: RepoRefreshSession,
+        onProgress: ((Double) -> Void)?,
+        cancelToken: RepoRefreshCancelToken?
+    ) -> RepoDownloadOutcome
+}
+
+struct RepoRequestFetcher: RepoRefreshDownloading {
+    func download(
+        _ request: URLRequest,
+        session: RepoRefreshSession,
+        onProgress: ((Double) -> Void)?,
+        cancelToken: RepoRefreshCancelToken?
+    ) -> RepoDownloadOutcome {
+        if session.isCancelled || cancelToken?.isCancelled == true {
+            return .cancelled
+        }
+        let operation = RepoDownloadOperation(
+            request: request,
+            onProgress: { progress in
+                onProgress?(progress.fractionCompleted)
+            },
+            onActivity: { session.touch() }
+        )
+        if let token = cancelToken, !token.register(operation) {
+            return .cancelled
+        }
+        session.install(operation)
+        operation.start()
+        let outcome = operation.wait()
+        session.clearActive(operation)
+        cancelToken?.unregister(operation)
+        return outcome
     }
 }

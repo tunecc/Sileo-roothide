@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Χειροκίνητα απενεργοποιημένες";
 "Disabled_Sources_Auto_Timeout_Section" = "Αυτόματα απενεργοποιημένες - λήξεις χρόνου";
 "Disabled_Sources_Auto_HTTP_Section" = "Αυτόματα απενεργοποιημένες - σφάλματα ιστοτόπου";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Δεν υπάρχουν απενεργοποιημένες πηγές";

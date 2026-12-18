@@ -1296,6 +1296,7 @@ final class DisabledSourceTableViewCell: UITableViewCell {
 
     private let titleLabel = SileoLabelView()
     private let urlLabel = UILabel()
+    private let detailLabel = UILabel()
     private let textStackView = UIStackView()
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -1319,6 +1320,13 @@ final class DisabledSourceTableViewCell: UITableViewCell {
         urlLabel.lineBreakMode = .byTruncatingMiddle
         urlLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
+        detailLabel.translatesAutoresizingMaskIntoConstraints = false
+        detailLabel.font = UIFont.systemFont(ofSize: 12, weight: .regular)
+        detailLabel.textColor = UIColor(red: 145.0/255.0, green: 155.0/255.0, blue: 162.0/255.0, alpha: 1)
+        detailLabel.numberOfLines = 2
+        detailLabel.lineBreakMode = .byTruncatingTail
+        detailLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
         textStackView.translatesAutoresizingMaskIntoConstraints = false
         textStackView.axis = .vertical
         textStackView.alignment = .leading
@@ -1326,6 +1334,7 @@ final class DisabledSourceTableViewCell: UITableViewCell {
         textStackView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         textStackView.addArrangedSubview(titleLabel)
         textStackView.addArrangedSubview(urlLabel)
+        textStackView.addArrangedSubview(detailLabel)
 
         contentView.addSubview(textStackView)
 
@@ -1336,7 +1345,8 @@ final class DisabledSourceTableViewCell: UITableViewCell {
             textStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -9),
 
             titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: textStackView.trailingAnchor),
-            urlLabel.trailingAnchor.constraint(lessThanOrEqualTo: textStackView.trailingAnchor)
+            urlLabel.trailingAnchor.constraint(lessThanOrEqualTo: textStackView.trailingAnchor),
+            detailLabel.trailingAnchor.constraint(lessThanOrEqualTo: textStackView.trailingAnchor)
         ])
     }
 
@@ -1349,14 +1359,18 @@ final class DisabledSourceTableViewCell: UITableViewCell {
         super.prepareForReuse()
         titleLabel.text = nil
         urlLabel.text = nil
+        detailLabel.text = nil
         urlLabel.isHidden = false
+        detailLabel.isHidden = false
     }
 
-    func configure(title: String, url: String?) {
+    func configure(title: String, url: String?, detail: String? = nil) {
         titleLabel.text = title
         urlLabel.text = url
         urlLabel.isHidden = url?.isEmpty ?? true
-        accessibilityLabel = [title, url].compactMap { $0 }.joined(separator: ", ")
+        detailLabel.text = detail
+        detailLabel.isHidden = detail?.isEmpty ?? true
+        accessibilityLabel = [title, url, detail].compactMap { $0 }.joined(separator: ", ")
     }
 }
 
@@ -1456,57 +1470,57 @@ final class DisabledSourcesViewController: BaseSettingsViewController {
         return fullTitle
     }
 
+    private func disabledInput(for repo: Repo, state: RepoRefreshState) -> RepoDisabledSourceClassifier.Input {
+        RepoDisabledSourceClassifier.Input(
+            disableReason: state.disableReason,
+            lastHTTPStatusCode: state.lastHTTPStatusCode,
+            lastReport: state.lastReport,
+            disabledAt: state.disabledAt,
+            lastFailureReason: state.lastFailureReason,
+            lastRefreshAt: state.lastRefreshAt
+        )
+    }
+
+    private func detailText(for repo: Repo, state: RepoRefreshState) -> String? {
+        let presentation = RepoDisabledSourceClassifier.presentation(for: disabledInput(for: repo, state: state))
+        var parts = [String]()
+        if let reason = presentation.reason, !reason.isEmpty {
+            parts.append(reason)
+        }
+        if let date = presentation.date {
+            let formatter = DateFormatter()
+            formatter.dateStyle = .short
+            formatter.timeStyle = .short
+            parts.append(formatter.string(from: date))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     private func buildDisabledSectionsSnapshot() -> [DisabledSourceSection] {
         let disabledRepos = RepoManager.shared.sortedRepoList(repos: RepoManager.shared.disabledRepoList())
-        var manualRepos = [Repo]()
-        var autoTimeoutRepos = [Repo]()
-        var autoHTTPReposByStatus = [Int: [Repo]]()
-        var autoHTTPReposWithoutStatus = [Repo]()
-
+        var reposByCategory = [RepoDisabledSourceCategory: [Repo]]()
         for repo in disabledRepos {
             let state = RepoManager.shared.refreshState(for: repo)
-            if state.isManualDisabled {
-                manualRepos.append(repo)
-            } else if state.isTimeoutAutoDisabled {
-                autoTimeoutRepos.append(repo)
-            } else if state.isHTTPErrorAutoDisabled {
-                if let statusCode = state.lastHTTPStatusCode {
-                    autoHTTPReposByStatus[statusCode, default: []].append(repo)
-                } else {
-                    autoHTTPReposWithoutStatus.append(repo)
-                }
-            }
+            let category = RepoDisabledSourceClassifier.category(for: disabledInput(for: repo, state: state))
+            reposByCategory[category, default: []].append(repo)
         }
 
+        let order: [(RepoDisabledSourceCategory, String, String)] = [
+            (.manual, "manual", "Disabled_Sources_Manual_Section"),
+            (.addressFailure, "auto-address", "Disabled_Sources_Auto_Address_Section"),
+            (.timeout, "auto-timeout", "Disabled_Sources_Auto_Timeout_Section"),
+            (.other, "auto-other", "Disabled_Sources_Auto_Other_Section")
+        ]
         var sections = [DisabledSourceSection]()
-        if !manualRepos.isEmpty {
-            sections.append(DisabledSourceSection(id: "manual",
-                                                  title: String(localizationKey: "Disabled_Sources_Manual_Section"),
+        for (category, id, key) in order {
+            guard let repos = reposByCategory[category], !repos.isEmpty else { continue }
+            let title = category == .manual
+                ? String(localizationKey: key)
+                : conciseAutoDisabledSectionTitle(localizationKey: key)
+            sections.append(DisabledSourceSection(id: id,
+                                                  title: title,
                                                   subtitle: nil,
-                                                  repos: manualRepos))
-        }
-        if !autoTimeoutRepos.isEmpty {
-            sections.append(DisabledSourceSection(id: "auto-timeout",
-                                                  title: conciseAutoDisabledSectionTitle(localizationKey: "Disabled_Sources_Auto_Timeout_Section"),
-                                                  subtitle: nil,
-                                                  repos: autoTimeoutRepos))
-        }
-
-        let autoHTTPSectionTitle = conciseAutoDisabledSectionTitle(localizationKey: "Disabled_Sources_Auto_HTTP_Section")
-        for statusCode in autoHTTPReposByStatus.keys.sorted() {
-            guard let repos = autoHTTPReposByStatus[statusCode], !repos.isEmpty else {
-                continue
-            }
-            sections.append(DisabledSourceSection(id: "auto-http-\(statusCode)",
-                                                  title: autoHTTPSectionTitle,
-                                                  subtitle: "HTTP \(statusCode)",
                                                   repos: repos))
-        }
-        if !autoHTTPReposWithoutStatus.isEmpty {
-            sections.append(DisabledSourceSection(id: "auto-http-unknown",
-                                                  title: autoHTTPSectionTitle,
-                                                  subtitle: nil,
-                                                  repos: autoHTTPReposWithoutStatus))
         }
         return sections
     }
@@ -1941,8 +1955,10 @@ final class DisabledSourcesViewController: BaseSettingsViewController {
                                      reuseIdentifier: DisabledSourceTableViewCell.reuseIdentifier,
                                      cellClass: DisabledSourceTableViewCell.self) as? DisabledSourceTableViewCell ?? DisabledSourceTableViewCell(style: .default, reuseIdentifier: DisabledSourceTableViewCell.reuseIdentifier)
         let title = displayTitle(for: repo)
+        let state = RepoManager.shared.refreshState(for: repo)
         cell.configure(title: title,
-                       url: repo.repoName.isEmpty ? nil : repo.displayURL)
+                       url: repo.repoName.isEmpty ? nil : repo.displayURL,
+                       detail: detailText(for: repo, state: state))
         return cell
     }
 

@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Handmatig uitgeschakeld";
 "Disabled_Sources_Auto_Timeout_Section" = "Automatisch uitgeschakeld - time-outs";
 "Disabled_Sources_Auto_HTTP_Section" = "Automatisch uitgeschakeld - websitefouten";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Geen uitgeschakelde bronnen";

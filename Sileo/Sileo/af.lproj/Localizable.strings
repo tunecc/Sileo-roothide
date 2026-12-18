@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Handmatig gedeaktiveer";
 "Disabled_Sources_Auto_Timeout_Section" = "Outomaties gedeaktiveer - wagtydverstrykinge";
 "Disabled_Sources_Auto_HTTP_Section" = "Outomaties gedeaktiveer - webwerf-foute";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Geen gedeaktiveerde bronne nie";

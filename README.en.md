@@ -15,7 +15,7 @@ This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/
 - **Block updates.** One **Block Updates** entry lets you choose permanent blocking or blocking the current version; with no newer version available it blocks permanently. Rules survive reinstalling Sileo.
 - **Description translation.** Package details support full-page translation, translation only, and bilingual comparison, and you can choose whether Sileo or an external tweak handles a long press.
 - **Installed file tree.** Installed files appear as a tree with sizes; copy a path or open it in Filza or Fila.
-- **Source management.** Search, disable, and export sources; timeouts and website errors have separate auto-disable settings, and HTTP 522 can be classified either way.
+- **Source management.** Search, disable, and export sources; timeouts and website errors have separate auto-disable settings, and HTTP 522 can be classified either way. Disabled sources are grouped by failure type and show the latest failure reason and time.
 - **Package size.** Package details show the archive size in one line, falling back to the known installed size when needed.
 - **Default theme.** New installs use the System theme and follow the system light or dark appearance.
 - **More conservative privacy defaults.** Download analytics is off by default, the background app refresh prompt is removed, and notification permission is requested from Settings instead of on launch.
@@ -42,8 +42,8 @@ This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/
 ## Manage sources
 
 - **Find, disable, and export sources.** Search by name or URL, then swipe left or long-press a source to disable it temporarily. Export all sources or just the enabled ones to back up or share your list.
-- **Tune refresh behavior.** Set the timeout and the number of sources to refresh at once. Repeated timeouts and website errors have separate thresholds for automatically disabling a source. You can choose whether HTTP 522 counts as a timeout or a website error.
-- **Recover sources in batches.** **Disabled Sources** groups entries by reason: manual, timeout, or website error. Website errors are also grouped by HTTP status code. Enable, refresh, or remove sources individually or by group. Refreshing all sources retries automatically disabled ones and restores those that respond successfully. Manually disabled sources stay disabled.
+- **Tune refresh behavior.** Set the timeout and the number of sources to refresh at once. Repeated timeouts and website errors have separate thresholds for automatically disabling a source. You can choose whether HTTP 522 counts as a timeout or a website error. Refreshes fetch Release and the index in parallel and automatically try other available compression formats or architectures when a digest does not match; when a host stops responding, the remaining sources on that host are skipped for the round and keep their previous results.
+- **Recover sources in batches.** **Disabled Sources** groups entries by failure type: manual, invalid address (404 · 410), timeout, or other, and each row shows the latest failure reason and time. Enable, refresh, or remove sources individually or by group. Refreshing all sources retries automatically disabled ones and restores those that respond successfully. Manually disabled sources stay disabled.
 
 ## Choose which updates to see
 

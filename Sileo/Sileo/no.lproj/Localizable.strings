@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Manuelt deaktiverte";
 "Disabled_Sources_Auto_Timeout_Section" = "Automatisk deaktiverte - tidsavbrudd";
 "Disabled_Sources_Auto_HTTP_Section" = "Automatisk deaktiverte - nettstedfeil";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Ingen deaktiverte kilder";

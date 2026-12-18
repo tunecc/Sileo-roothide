@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "معطلة يدويًا";
 "Disabled_Sources_Auto_Timeout_Section" = "معطلة تلقائيًا - انتهاء المهلة";
 "Disabled_Sources_Auto_HTTP_Section" = "معطلة تلقائيًا - أخطاء الموقع";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "لا توجد مصادر معطلة";

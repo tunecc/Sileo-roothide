@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "수동 비활성화";
 "Disabled_Sources_Auto_Timeout_Section" = "자동 비활성화 - 시간 초과";
 "Disabled_Sources_Auto_HTTP_Section" = "자동 비활성화 - 웹사이트 오류";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "비활성화된 소스가 없습니다";

@@ -269,4 +269,6 @@
 "Disabled_Sources_Manual_Section" = "Рачно оневозможени";
 "Disabled_Sources_Auto_Timeout_Section" = "Автоматски оневозможени - истекување на време";
 "Disabled_Sources_Auto_HTTP_Section" = "Автоматски оневозможени - грешки на веб-страница";
+"Disabled_Sources_Auto_Address_Section" = "Automatically Disabled - Address Invalid (404 · 410)";
+"Disabled_Sources_Auto_Other_Section" = "Automatically Disabled - Other";
 "Disabled_Sources_Empty" = "Нема оневозможени извори";
