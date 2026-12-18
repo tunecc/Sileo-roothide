@@ -8,6 +8,30 @@
 
 ## [Unreleased]
 
+## [2.5.1-24] - 2026-12-18
+
+### 变更
+
+- 「已禁用的软件源」改为按失效类别分组：手动禁用、地址失效（404 · 410）、超时和其他；每行显示最近一次失败原因与时间。
+- 软件源刷新更稳健：并行获取 Release 和索引；索引与 Release 摘要不一致时，自动尝试 Release 列出的其他可用压缩格式，避免因 CDN 新旧文件混杂导致刷新失败。
+- 支持多架构和多组件软件源：优先使用 Release 列出的架构，依次回退到设备支持的架构，并合并同一软件源的多个组件索引。
+- 同一轮刷新中，一个源完全无响应时，同一主机的其余源本轮不再重复请求并保留上次结果；解压和处理大型索引期间也不会被误判为停滞。
+
+### 修复
+
+- 修复部分软件源只读取第一个组件索引、无法显示其他组件软件包的问题。
+
+### Changed
+
+- **Disabled Sources** is now grouped by failure type: manual, invalid address (404 · 410), timeout, and other; each row shows the latest failure reason and time.
+- Source refresh is more resilient: Release and the index are downloaded in parallel, and when an index does not match the Release digest, Sileo automatically tries other available compression formats listed by Release so mixed CDN versions no longer fail the refresh.
+- Sources with multiple architectures or components are supported: Sileo prefers the architectures listed in Release, falls back through the device's supported architectures, and merges index files from multiple components of the same source.
+- When a source does not respond at all during a refresh round, the remaining sources on the same host are not requested again in that round and keep their previous results; decompressing and processing large indexes no longer causes a busy source to be treated as stalled.
+
+### Fixed
+
+- Fixed some sources only reading the first component index and missing packages from other components.
+
 ## [2.5.1-23] - 2026-12-17
 
 ### 变更
@@ -146,7 +170,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...HEAD
+[2.5.1-24]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...2.5.1-24
 [2.5.1-23]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...2.5.1-23
 [2.5.1-22]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...2.5.1-22
 [2.5.1-21]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-20...2.5.1-21
