@@ -8,6 +8,28 @@
 
 ## [Unreleased]
 
+## [2.5.1-25] - 2026-12-19
+
+### 变更
+
+- 自动并发下的刷新更稳健：默认同时刷新不超过 4 个源（仍可在设置中手动覆盖），停滞的源让出槽位后自适应提升，最多 12 个。
+
+### 修复
+
+- 修复网络拥堵或并发过高时，正常软件源被误判为超时并自动停用、导致刷新后软件源越来越少的问题；当一轮刷新中大部分源超时（整体网络异常）时，这些超时不再计入自动停用。
+- 修复单个源在建立连接或等待响应期间被提前取消的问题：收到响应、持续下载和处理索引都记为进度，只有真正停滞的源会按「软件源刷新超时」设置超时并让出并发槽位。
+- 修复刷新进行中再次点击刷新会叠加多轮请求的问题，同一时间只运行一轮刷新。
+
+### Changed
+
+- Auto refresh concurrency is now more conservative: at most 4 sources are refreshed at once by default (still overridable in Settings), and the adaptive limit rises when stalled sources yield their slots, up to 12.
+
+### Fixed
+
+- Fixed healthy sources being treated as timed out and automatically disabled under network congestion or high concurrency, which made the source list shrink after each refresh; when most sources in a round time out (an overall network problem), those timeouts no longer count toward auto-disable.
+- Fixed individual sources being cancelled early while connecting or waiting for a response: response arrival, ongoing download progress, and index processing now count as activity, so only truly stalled sources time out according to the Source Refresh Timeout setting and free up their concurrency slot.
+- Fixed tapping Refresh again while a round is already running starting overlapping rounds; only one refresh round runs at a time.
+
 ## [2.5.1-24] - 2026-12-18
 
 ### 变更
@@ -170,7 +192,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-25...HEAD
+[2.5.1-25]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...2.5.1-25
 [2.5.1-24]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...2.5.1-24
 [2.5.1-23]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...2.5.1-23
 [2.5.1-22]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-21...2.5.1-22
