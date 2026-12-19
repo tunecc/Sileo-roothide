@@ -185,6 +185,8 @@ final class RepoManager {
     private var repoListLock = DispatchSemaphore(value: 1)
     private lazy var refreshStateStore = RepoRefreshStateStore(fileURL: refreshStateURL)
     private let refreshPipeline = RepoRefreshPipeline()
+    /// Only one refresh round may be active at a time.
+    let refreshRoundGate = RepoRefreshRoundGate()
 
     private var refreshExtensions: [String] {
         #if !targetEnvironment(simulator) && !TARGET_SANDBOX
@@ -320,11 +322,11 @@ final class RepoManager {
     }
 
     func effectiveRefreshConcurrency(isBackground: Bool, repoCount: Int) -> Int {
-        let override = RepoRefreshSettings.concurrencyOverride
-        if override > 0 {
-            return min(repoCount, max(1, override))
-        }
-        return min(repoCount, ProcessInfo.processInfo.processorCount * 2 * (isBackground ? 1 : 2))
+        RepoRefreshConcurrency.base(
+            isBackground: isBackground,
+            override: RepoRefreshSettings.concurrencyOverride,
+            repoCount: repoCount
+        )
     }
 
     private func restoreCachedPackagesIfNeeded(for repo: Repo) {
@@ -518,7 +520,8 @@ final class RepoManager {
         category: RepoRefreshFailureCategory,
         statusCode: Int?,
         reason: String?,
-        report: RepoRefreshReport?
+        report: RepoRefreshReport?,
+        roundCongested: Bool = false
     ) {
         let settings = RepoRefreshSettings.counterSettings
         let (previousState, nextState) = updateRefreshState(for: repo) { state in
@@ -531,7 +534,8 @@ final class RepoManager {
                 category: category,
                 statusCode: statusCode,
                 counters: counters,
-                settings: settings
+                settings: settings,
+                roundCongested: roundCongested
             )
             if let report = report {
                 state.lastReport = report
@@ -563,12 +567,12 @@ final class RepoManager {
         }
     }
 
-    private func finalizeRefresh(for repo: Repo, outcome: RepoRefreshOutcome, selectionMode: RefreshSelectionMode, preferredIndexSuffix: String? = nil) {
+    private func finalizeRefresh(for repo: Repo, outcome: RepoRefreshOutcome, selectionMode: RefreshSelectionMode, preferredIndexSuffix: String? = nil, roundCongested: Bool = false) {
         switch outcome {
         case .success(let report):
             recordRefreshSuccess(for: repo, allowAutoEnable: selectionMode != .activeOnly, report: report, preferredIndexSuffix: preferredIndexSuffix)
         case .failure(let category, let statusCode, let reason, let report):
-            recordRefreshFailure(for: repo, category: category, statusCode: statusCode, reason: reason, report: report)
+            recordRefreshFailure(for: repo, category: category, statusCode: statusCode, reason: reason, report: report, roundCongested: roundCongested)
         }
     }
 
@@ -1153,6 +1157,7 @@ final class RepoManager {
 
         var jobs: [RepoRefreshCoordinator.Job] = []
         var seenURLs = Set<URL>()
+        var pendingFailures: [(repo: Repo, outcome: RepoRefreshOutcome)] = []
         for repo in refreshable {
             guard let url = repo.url else {
                 let reason = "Invalid repository URL for \(repo.rawURL)"
@@ -1194,12 +1199,20 @@ final class RepoManager {
                 complete: { _ in
                     guard let attempt = box.attempt else { return }
                     self.checkUpdatesInBackground(repo)
-                    self.finalizeRefresh(
-                        for: repo,
-                        outcome: attempt.outcome,
-                        selectionMode: selectionMode,
-                        preferredIndexSuffix: attempt.preferredIndexSuffix
-                    )
+                    switch attempt.outcome {
+                    case .success:
+                        self.finalizeRefresh(
+                            for: repo,
+                            outcome: attempt.outcome,
+                            selectionMode: selectionMode,
+                            preferredIndexSuffix: attempt.preferredIndexSuffix
+                        )
+                    case .failure:
+                        // Failures are recorded once the round has finished,
+                        // so a network-wide round of timeouts can be told
+                        // apart from an individual source timing out.
+                        pendingFailures.append((repo: repo, outcome: attempt.outcome))
+                    }
                     if attempt.packagesUpdated {
                         tracker.incrementReposUpdated()
                     }
@@ -1222,13 +1235,11 @@ final class RepoManager {
         }
 
         let timeoutSeconds = RepoRefreshSettings.timeoutSeconds
-        let baseConcurrency = max(1, effectiveRefreshConcurrency(isBackground: isBackground, repoCount: max(1, jobs.count)))
-        let limits = RepoRefreshScheduler.Limits(
-            stall: min(8, max(2, timeoutSeconds / 2)),
-            kill: max(timeoutSeconds, 5),
-            total: max(timeoutSeconds * 3, 90),
-            base: baseConcurrency,
-            hardMax: baseConcurrency + 4
+        let limits = RepoRefreshConcurrency.limits(
+            isBackground: isBackground,
+            override: RepoRefreshSettings.concurrencyOverride,
+            timeoutSeconds: timeoutSeconds,
+            repoCount: max(1, jobs.count)
         )
 
         func completeOnMain() {
@@ -1286,6 +1297,7 @@ final class RepoManager {
                         NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
                         NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
                     }
+                    self.refreshRoundGate.end()
                     completion(snapshot.errorsFound, snapshot.errorOutput)
 
                     // This method can be safely called on a non-main thread.
@@ -1295,7 +1307,18 @@ final class RepoManager {
         }
 
         let coordinator = RepoRefreshCoordinator()
-        coordinator.start(jobs: jobs, limits: limits, onIdle: {
+        coordinator.start(jobs: jobs, limits: limits, onIdle: { summary in
+            let congested = RepoRefreshRoundPolicy.isCongested(summary)
+            let failures = pendingFailures
+            pendingFailures.removeAll()
+            for pending in failures {
+                self.finalizeRefresh(
+                    for: pending.repo,
+                    outcome: pending.outcome,
+                    selectionMode: selectionMode,
+                    roundCongested: congested
+                )
+            }
             completeOnMain()
         })
     }
@@ -1501,7 +1524,8 @@ final class RepoManager {
             http522Treatment: RepoRefreshSettings.http522Treatment,
             storedReleaseDate: storedReleaseDate,
             lastModified: lastModified,
-            initialCandidates: repo.indexCandidateGroups(release: nil, architectures: architectures)
+            initialCandidates: repo.indexCandidateGroups(release: nil, architectures: architectures),
+            requestTimeout: RepoRefreshSettings.timeoutSeconds
         )
         let result = refreshPipeline.refresh(request: request, session: session, io: io)
         if result.succeeded {
@@ -1557,6 +1581,13 @@ final class RepoManager {
         repos: [Repo] = RepoManager.shared.repoList,
         completion: @escaping (Bool, NSAttributedString) -> Void
     ) {
+        guard refreshRoundGate.tryBegin() else {
+            NSLog("SileoLog: ignoring refresh request: another refresh round is already running")
+            DispatchQueue.main.async {
+                completion(false, NSAttributedString())
+            }
+            return
+        }
         DispatchQueue.global(qos: .userInitiated).async {
             PackageListManager.shared.initWait()
 //            DispatchQueue.main.async {

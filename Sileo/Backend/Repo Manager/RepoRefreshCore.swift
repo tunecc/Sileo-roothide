@@ -106,6 +106,67 @@ enum RepoRefreshScheduler {
     }
 }
 
+// MARK: - Concurrency defaults
+
+/// Default concurrency and scheduling limits for a refresh round. Mirrors
+/// Irisin's `UpdateSchedule.Limits()` defaults (base 4, hardMax 12, stall 8s,
+/// kill 25s, total 90s), with the user's "Source Refresh Timeout" applied as
+/// the per-request timeout cap. The scheduler's kill window never closes
+/// before that cap.
+enum RepoRefreshConcurrency {
+    static let defaultForeground = 4
+    static let defaultBackground = 2
+    static let adaptiveHardMax = 12
+    static let defaultStall: TimeInterval = 8
+    static let defaultKill: TimeInterval = 25
+    static let defaultTotal: TimeInterval = 90
+
+    static func base(isBackground: Bool, override: Int, repoCount: Int) -> Int {
+        let requested: Int
+        if override > 0 {
+            requested = isBackground ? min(override, defaultForeground) : override
+        } else {
+            requested = isBackground ? defaultBackground : defaultForeground
+        }
+        return max(1, min(max(1, repoCount), requested))
+    }
+
+    static func hardMax(isBackground: Bool, override: Int, base: Int) -> Int {
+        let ceiling: Int
+        if isBackground {
+            // Background refreshes never exceed the foreground default.
+            ceiling = defaultForeground
+        } else if override > 0 {
+            ceiling = max(adaptiveHardMax, override)
+        } else {
+            ceiling = adaptiveHardMax
+        }
+        return max(base, ceiling)
+    }
+
+    static func limits(
+        isBackground: Bool,
+        override: Int,
+        timeoutSeconds: TimeInterval,
+        repoCount: Int
+    ) -> RepoRefreshScheduler.Limits {
+        let base = base(isBackground: isBackground, override: override, repoCount: repoCount)
+        let hardMax = hardMax(isBackground: isBackground, override: override, base: base)
+        let timeout = max(1, timeoutSeconds)
+        // The scheduler must not cancel a request that is still inside the
+        // configured per-request timeout window.
+        let kill = max(defaultKill, timeout)
+        let total = max(defaultTotal, timeout * 3)
+        return RepoRefreshScheduler.Limits(
+            stall: defaultStall,
+            kill: kill,
+            total: total,
+            base: base,
+            hardMax: hardMax
+        )
+    }
+}
+
 // MARK: - Reports
 
 struct RepoRefreshIssue: Codable, Equatable {
@@ -385,7 +446,8 @@ enum RepoRefreshStatePolicy {
         category: RepoRefreshFailureCategory,
         statusCode: Int?,
         counters: RepoRefreshCounters,
-        settings: RepoRefreshCounterSettings
+        settings: RepoRefreshCounterSettings,
+        roundCongested: Bool = false
     ) -> RepoRefreshCounterResult {
         if category == .deviceOffline {
             // Device offline says nothing about the source: leave every
@@ -408,6 +470,12 @@ enum RepoRefreshStatePolicy {
             return RepoRefreshCounterResult(counters: next, autoDisableReason: nil, didRecordFailure: true)
 
         case .timeout:
+            if roundCongested {
+                // Network-wide congestion: record the failed report, but leave
+                // the source's counters untouched so this round neither counts
+                // toward nor triggers timeout auto-disable.
+                return RepoRefreshCounterResult(counters: counters, autoDisableReason: nil, didRecordFailure: true)
+            }
             var next = counters
             next.consecutiveHTTPErrorCount = 0
             next.lastHTTPStatusCode = nil
@@ -437,6 +505,65 @@ enum RepoRefreshStatePolicy {
     static func resolvedDisableReason(current: RepoDisableReason?, suggested: RepoDisableReason?) -> RepoDisableReason? {
         guard current != .manual else { return current }
         return suggested ?? current
+    }
+}
+
+// MARK: - Round-level congestion
+
+/// Tally of the sources that actually finished a refresh round. Sources that
+/// were skipped (host unreachable earlier in the round) are not counted.
+struct RepoRefreshRoundSummary: Equatable {
+    var completed: Int = 0
+    var succeeded: Int = 0
+    var timedOut: Int = 0
+
+    mutating func record(_ report: RepoRefreshReport) {
+        completed += 1
+        if report.succeeded {
+            succeeded += 1
+        } else if report.category == .timeout {
+            timedOut += 1
+        }
+    }
+}
+
+enum RepoRefreshRoundPolicy {
+    /// A round in which most finished sources timed out looks like a
+    /// network-wide problem (captive portal, VPN/proxy stall, overloaded
+    /// link) rather than individual dead sources: those timeouts must not
+    /// count toward any source's own timeout auto-disable.
+    static func isCongested(_ summary: RepoRefreshRoundSummary) -> Bool {
+        guard summary.completed >= 2 else { return false }
+        return summary.timedOut * 2 > summary.completed
+    }
+}
+
+/// Serialises refresh rounds: only one round may be active at a time, so
+/// triggering refresh again while a round is running cannot start a second
+/// overlapping round.
+final class RepoRefreshRoundGate {
+    private let lock = NSLock()
+    private var running = false
+
+    var isRunning: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return running
+    }
+
+    @discardableResult
+    func tryBegin() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        if running { return false }
+        running = true
+        return true
+    }
+
+    func end() {
+        lock.lock()
+        running = false
+        lock.unlock()
     }
 }
 

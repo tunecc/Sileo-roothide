@@ -35,7 +35,8 @@ final class RepoRefreshCoordinator {
     private var unreachableHosts = RepoUnreachableHostTracker()
     private var isFinished = true
     private var started = false
-    private var onIdle: (() -> Void)?
+    private var summary = RepoRefreshRoundSummary()
+    private var onIdle: ((RepoRefreshRoundSummary) -> Void)?
     private var selfRetain: RepoRefreshCoordinator?
 
     init(
@@ -46,7 +47,7 @@ final class RepoRefreshCoordinator {
         self.runnerQueue = runnerQueue
     }
 
-    func start(jobs: [Job], limits: RepoRefreshScheduler.Limits, onIdle: @escaping () -> Void) {
+    func start(jobs: [Job], limits: RepoRefreshScheduler.Limits, onIdle: @escaping (RepoRefreshRoundSummary) -> Void) {
         queue.async {
             guard !self.started else { return }
             self.started = true
@@ -55,6 +56,7 @@ final class RepoRefreshCoordinator {
             self.unreachableHosts = RepoUnreachableHostTracker()
             self.cancellingCount = 0
             self.killedJobs.removeAll()
+            self.summary = RepoRefreshRoundSummary()
             self.onIdle = onIdle
             self.selfRetain = self
             self.pending = self.ordered(jobs)
@@ -137,16 +139,22 @@ final class RepoRefreshCoordinator {
     }
 
     private func finish(sessionID: String, outcome: RepoRefreshCoordinatorOutcome) {
+        var didComplete = false
         if let entry = inFlight.removeValue(forKey: sessionID) {
             if outcome.hostUnreachable {
                 unreachableHosts.markUnreachable(entry.session.url)
             }
             entry.job.complete(outcome)
+            didComplete = true
         } else if let job = killedJobs.removeValue(forKey: sessionID) {
             cancellingCount = max(0, cancellingCount - 1)
             // Killed for stalling: report the cancelled attempt, but a
             // scheduler give-up says nothing about the host.
             job.complete(outcome)
+            didComplete = true
+        }
+        if didComplete {
+            summary.record(outcome.report)
         }
         pump()
     }
@@ -159,8 +167,9 @@ final class RepoRefreshCoordinator {
         timer?.cancel()
         timer = nil
         let callback = onIdle
+        let finalSummary = summary
         onIdle = nil
-        callback?()
+        callback?(finalSummary)
         selfRetain = nil
     }
 }

@@ -52,6 +52,8 @@ struct RepoRefreshPipelineRequest {
     var storedReleaseDate: Date?
     var lastModified: String?
     var initialCandidates: [RepoIndexPathCandidate]? = nil
+    /// Per-request timeout cap from "Source Refresh Timeout".
+    var requestTimeout: TimeInterval = 20
 }
 
 struct RepoRefreshPipelineIO {
@@ -819,6 +821,7 @@ private final class RepoRefreshOperation {
             return .cancelled
         }
         var request = URLManager.urlRequest(url)
+        request.timeoutInterval = max(1, self.request.requestTimeout)
         if let lastModified = lastModified {
             NSLog("SileoLog: If-Modified-Since: \(lastModified) for \(url)")
             request.setValue(lastModified, forHTTPHeaderField: "If-Modified-Since")

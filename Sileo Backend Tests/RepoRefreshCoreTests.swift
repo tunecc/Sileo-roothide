@@ -11,6 +11,64 @@ final class RepoRefreshCoreTests: XCTestCase {
         URL(string: string)!
     }
 
+    // MARK: - Concurrency defaults (A1)
+
+    func testDefaultConcurrencyAlignsWithIrisin() {
+        let foreground = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 227)
+        XCTAssertEqual(foreground.base, 4)
+        XCTAssertEqual(foreground.hardMax, 12)
+        XCTAssertEqual(foreground.stall, 8)
+        XCTAssertEqual(foreground.kill, 25)
+        XCTAssertEqual(foreground.total, 90)
+
+        // Never more sources than there are to refresh.
+        let small = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 2)
+        XCTAssertEqual(small.base, 2)
+        XCTAssertEqual(small.hardMax, 12)
+    }
+
+    func testConcurrencyOverrideAndBackgroundCeiling() {
+        let override = RepoRefreshConcurrency.limits(isBackground: false, override: 6, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertEqual(override.base, 6)
+        XCTAssertEqual(override.hardMax, 12)
+
+        let highOverride = RepoRefreshConcurrency.limits(isBackground: false, override: 20, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertEqual(highOverride.base, 20)
+        XCTAssertEqual(highOverride.hardMax, 20)
+
+        let backgroundAuto = RepoRefreshConcurrency.limits(isBackground: true, override: 0, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertLessThanOrEqual(backgroundAuto.base, RepoRefreshConcurrency.defaultForeground)
+        XCTAssertLessThanOrEqual(backgroundAuto.hardMax, RepoRefreshConcurrency.defaultForeground)
+
+        let backgroundOverride = RepoRefreshConcurrency.limits(isBackground: true, override: 20, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertLessThanOrEqual(backgroundOverride.base, RepoRefreshConcurrency.defaultForeground)
+        XCTAssertLessThanOrEqual(backgroundOverride.hardMax, RepoRefreshConcurrency.defaultForeground)
+    }
+
+    func testAdaptiveLimitCapsAtTwelveWhenStalledSourcesYieldSlots() {
+        let now = Date(timeIntervalSince1970: 3000)
+        let limits = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 100)
+        let fresh = (0..<4).map { index in
+            RepoRefreshScheduler.Flight(
+                url: url("https://fresh\(index).example/"),
+                started: now.addingTimeInterval(-1),
+                lastActivity: now
+            )
+        }
+        let stalled = (0..<20).map { index in
+            RepoRefreshScheduler.Flight(
+                url: url("https://stalled\(index).example/"),
+                started: now.addingTimeInterval(-10),
+                lastActivity: now.addingTimeInterval(-9)
+            )
+        }
+        let decision = RepoRefreshScheduler.decide(inFlight: fresh + stalled, now: now, limits: limits)
+        XCTAssertEqual(decision.stalled.count, 20)
+        XCTAssertTrue(decision.kill.isEmpty)
+        XCTAssertEqual(decision.limit, 12)
+        XCTAssertEqual(decision.slots, 0)
+    }
+
     // MARK: - Scheduler
 
     func testSchedulerStallKillAndHeldBack() {
@@ -69,6 +127,118 @@ final class RepoRefreshCoreTests: XCTestCase {
         let ordered = RepoRefreshScheduler.order([failed, unknown, slow, fast], reports: reports)
         XCTAssertEqual(ordered, [fast, slow, unknown, failed])
         XCTAssertTrue(reports[failed]!.failedToFetch)
+    }
+
+    func testSchedulerDoesNotKillConnectPhaseInsideTimeoutCap() {
+        let now = Date(timeIntervalSince1970: 4000)
+        let target = url("https://slow-connect.example/")
+        for timeout in [1.0, 10.0, 20.0, 25.0, 30.0, 60.0, 120.0] {
+            let limits = RepoRefreshConcurrency.limits(
+                isBackground: false,
+                override: 0,
+                timeoutSeconds: timeout,
+                repoCount: 10
+            )
+            XCTAssertGreaterThanOrEqual(limits.kill, timeout, "kill window must not undercut the timeout cap \(timeout)")
+        }
+
+        let defaults = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 10)
+        // A request still waiting for headers inside the timeout window is
+        // stalled (it gives away its slot) but is not cancelled.
+        let waiting = RepoRefreshScheduler.Flight(
+            url: target,
+            started: now.addingTimeInterval(-19.5),
+            lastActivity: now.addingTimeInterval(-19.5)
+        )
+        let waitingDecision = RepoRefreshScheduler.decide(inFlight: [waiting], now: now, limits: defaults)
+        XCTAssertTrue(waitingDecision.stalled.contains(target))
+        XCTAssertTrue(waitingDecision.kill.isEmpty)
+
+        // Only after the kill window may the scheduler cancel it.
+        let expired = RepoRefreshScheduler.Flight(
+            url: target,
+            started: now.addingTimeInterval(-25.1),
+            lastActivity: now.addingTimeInterval(-25.1)
+        )
+        let expiredDecision = RepoRefreshScheduler.decide(inFlight: [expired], now: now, limits: defaults)
+        XCTAssertEqual(expiredDecision.kill, [target])
+    }
+
+    // MARK: - Round congestion (A3)
+
+    func testCongestedRoundTimeoutDoesNotCountOrAutoDisable() {
+        let settings = RepoRefreshCounterSettings(
+            timeoutAutoDisableEnabled: true,
+            timeoutThreshold: 1,
+            httpErrorAutoDisableEnabled: true,
+            httpErrorThreshold: 1,
+            http522Treatment: .timeout
+        )
+        let counters = RepoRefreshCounters(consecutiveTimeoutCount: 0)
+        let congested = RepoRefreshStatePolicy.applyFailure(
+            category: .timeout,
+            statusCode: nil,
+            counters: counters,
+            settings: settings,
+            roundCongested: true
+        )
+        XCTAssertNil(congested.autoDisableReason)
+        XCTAssertEqual(congested.counters, counters)
+        XCTAssertTrue(congested.didRecordFailure)
+
+        // Same timeout in a healthy round still counts toward the user's
+        // threshold.
+        let healthyRound = RepoRefreshStatePolicy.applyFailure(
+            category: .timeout,
+            statusCode: nil,
+            counters: counters,
+            settings: settings,
+            roundCongested: false
+        )
+        XCTAssertEqual(healthyRound.autoDisableReason, .autoTimeout)
+        XCTAssertEqual(healthyRound.counters.consecutiveTimeoutCount, 1)
+    }
+
+    func testRoundSummaryCongestionRequiresMajorityTimeouts() {
+        XCTAssertTrue(RepoRefreshRoundPolicy.isCongested(RepoRefreshRoundSummary(completed: 5, succeeded: 1, timedOut: 4)))
+        XCTAssertTrue(RepoRefreshRoundPolicy.isCongested(RepoRefreshRoundSummary(completed: 3, succeeded: 1, timedOut: 2)))
+        XCTAssertFalse(RepoRefreshRoundPolicy.isCongested(RepoRefreshRoundSummary(completed: 5, succeeded: 4, timedOut: 1)))
+        XCTAssertFalse(RepoRefreshRoundPolicy.isCongested(RepoRefreshRoundSummary(completed: 4, succeeded: 2, timedOut: 2)))
+        XCTAssertFalse(RepoRefreshRoundPolicy.isCongested(RepoRefreshRoundSummary(completed: 1, succeeded: 0, timedOut: 1)))
+
+        var summary = RepoRefreshRoundSummary()
+        summary.record(RepoRefreshReport(duration: 1, succeeded: true))
+        summary.record(RepoRefreshReport(duration: 1, succeeded: false, category: .timeout))
+        summary.record(RepoRefreshReport(duration: 1, succeeded: false, category: .network))
+        XCTAssertEqual(summary, RepoRefreshRoundSummary(completed: 3, succeeded: 1, timedOut: 1))
+    }
+
+    // MARK: - Round gate (A4)
+
+    func testRoundGateAllowsOnlyOneActiveRound() {
+        let gate = RepoRefreshRoundGate()
+        XCTAssertFalse(gate.isRunning)
+        XCTAssertTrue(gate.tryBegin())
+        XCTAssertTrue(gate.isRunning)
+        XCTAssertFalse(gate.tryBegin())
+        gate.end()
+        XCTAssertFalse(gate.isRunning)
+        XCTAssertTrue(gate.tryBegin())
+        gate.end()
+    }
+
+    @MainActor
+    func testRepoManagerRejectsOverlappingRefreshRound() {
+        let manager = RepoManager()
+        XCTAssertTrue(manager.refreshRoundGate.tryBegin())
+        defer { manager.refreshRoundGate.end() }
+        let rejected = expectation(description: "overlapping refresh is rejected")
+        manager.update(force: false, forceReload: false, isBackground: false, selectionMode: .activeOnly, repos: []) { didFindErrors, output in
+            XCTAssertFalse(didFindErrors)
+            XCTAssertEqual(output.length, 0)
+            rejected.fulfill()
+        }
+        wait(for: [rejected], timeout: 3)
     }
 
     // MARK: - Download result classification

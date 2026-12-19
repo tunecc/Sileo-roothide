@@ -4,6 +4,7 @@
 //
 
 import XCTest
+import Network
 @testable import Sileo
 
 private final class MockFetcher: RepoRefreshDownloading {
@@ -493,7 +494,7 @@ final class RepoRefreshPipelineTests: XCTestCase {
                 job("https://alive.example/c/", unreachable: false)
             ],
             limits: limits,
-            onIdle: { done.fulfill() }
+            onIdle: { _ in done.fulfill() }
         )
         wait(for: [done], timeout: 5)
         lock.lock()
@@ -554,6 +555,95 @@ final class RepoRefreshPipelineTests: XCTestCase {
                 XCTAssertEqual(counters.consecutiveHTTPErrorCount, 0)
             }
         }
+    }
+
+    // MARK: - A2/A3 round summary and cancellation
+
+    func testCoordinatorSummaryCountsSuccessesAndTimeouts() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-summary-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let done = expectation(description: "round finished")
+        let captured = LockedBox<RepoRefreshRoundSummary?>(nil)
+        let successReport = RepoRefreshReport(duration: 0.1, succeeded: true)
+        let timeoutReport = RepoRefreshReport(duration: 0.1, succeeded: false, category: .timeout)
+        let failureReport = RepoRefreshReport(duration: 0.1, succeeded: false, category: .network)
+
+        func job(_ string: String, report: RepoRefreshReport) -> RepoRefreshCoordinator.Job {
+            RepoRefreshCoordinator.Job(
+                url: URL(string: string)!,
+                previousReport: nil,
+                run: { _ in
+                    RepoRefreshCoordinatorOutcome(report: report, hostUnreachable: false, packagesUpdated: false)
+                },
+                complete: { _ in },
+                skip: {}
+            )
+        }
+
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 2, hardMax: 4)
+        coordinator.start(
+            jobs: [
+                job("https://a.example/", report: successReport),
+                job("https://b.example/", report: timeoutReport),
+                job("https://c.example/", report: timeoutReport),
+                job("https://d.example/", report: timeoutReport),
+                job("https://e.example/", report: failureReport)
+            ],
+            limits: limits,
+            onIdle: { summary in
+                captured.value = summary
+                done.fulfill()
+            }
+        )
+        wait(for: [done], timeout: 5)
+        let summary = captured.value
+        XCTAssertEqual(summary, RepoRefreshRoundSummary(completed: 5, succeeded: 1, timedOut: 3))
+        XCTAssertTrue(RepoRefreshRoundPolicy.isCongested(summary!))
+    }
+
+    func testCancelledRefreshReportsTimeoutAndLeavesCacheUntouched() {
+        let fetcher = BlockingFetcher()
+        let session = RepoRefreshSession(url: URL(string: "https://repo.example/")!)
+        let request = makeRequest()
+        let flags = LockedBox<(committed: Bool, storedRelease: Bool)>((false, false))
+        var io = RepoRefreshPipelineIO()
+        io.decompress = { url, _ in url }
+        io.commitPackages = { _, _, _, _ in
+            flags.update { $0.committed = true }
+            return true
+        }
+        io.storeRelease = { _ in
+            flags.update { $0.storedRelease = true }
+        }
+        let resultBox = LockedBox<RepoRefreshPipelineResult?>(nil)
+        let finished = expectation(description: "pipeline finished")
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = RepoRefreshPipeline(fetcher: fetcher).refresh(request: request, session: session, io: io)
+            resultBox.value = result
+            finished.fulfill()
+        }
+
+        let limits = RepoRefreshScheduler.Limits(stall: 0.5, kill: 1.0, total: 10, base: 2, hardMax: 2)
+        let deadline = Date().addingTimeInterval(5)
+        while resultBox.value == nil && Date() < deadline {
+            let decision = RepoRefreshScheduler.decide(inFlight: [session.flight], now: Date(), limits: limits)
+            if decision.kill.contains(session.url) {
+                session.cancel()
+            }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+        wait(for: [finished], timeout: 5)
+
+        let result = resultBox.value
+        XCTAssertEqual(result?.failure?.category, .timeout)
+        XCTAssertEqual(result?.report.category, .timeout)
+        XCTAssertEqual(result?.report.issues.first?.code, .timeout)
+        XCTAssertFalse(result?.succeeded ?? true)
+        XCTAssertFalse(flags.value.committed, "a cancelled refresh must not replace the cached package index")
+        XCTAssertFalse(flags.value.storedRelease, "a cancelled refresh must not replace the cached Release")
+        XCTAssertGreaterThanOrEqual(fetcher.downloadCount, 1)
     }
 
     // MARK: - A1 state store
@@ -721,5 +811,350 @@ final class RepoRefreshPipelineTests: XCTestCase {
         XCTAssertTrue(withRelease[0][0].absoluteString.hasSuffix("/dists/stable/main/binary-iphoneos-arm/Packages"))
         XCTAssertEqual(repo.preferredArch, "iphoneos-arm64")
         XCTAssertTrue(repo.packagesURL(arch: repo.preferredArch)?.absoluteString.hasSuffix("/dists/stable/main/binary-iphoneos-arm64/Packages") ?? false)
+    }
+}
+
+private final class BlockingFetcher: RepoRefreshDownloading {
+    private let lock = NSLock()
+    private var count = 0
+
+    var downloadCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return count
+    }
+
+    func download(
+        _ request: URLRequest,
+        session: RepoRefreshSession,
+        onProgress: ((Double) -> Void)?,
+        cancelToken: RepoRefreshCancelToken?
+    ) -> RepoDownloadOutcome {
+        lock.lock()
+        count += 1
+        lock.unlock()
+        while !session.isCancelled && cancelToken?.isCancelled != true {
+            Thread.sleep(forTimeInterval: 0.02)
+        }
+        return .cancelled
+    }
+}
+
+private final class LockedBox<Value> {
+    private let lock = NSLock()
+    private var storage: Value
+
+    init(_ value: Value) {
+        self.storage = value
+    }
+
+    var value: Value {
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return storage
+        }
+        set {
+            lock.lock()
+            storage = newValue
+            lock.unlock()
+        }
+    }
+
+    func update(_ mutate: (inout Value) -> Void) {
+        lock.lock()
+        mutate(&storage)
+        lock.unlock()
+    }
+}
+
+// MARK: - A2 download watchdog (real HTTP fixture)
+
+/// Minimal HTTP/1.1 fixture for exercising the real download transport:
+/// hangs, stalls after a few bytes, trickles slowly, or starts a response and
+/// then delays the rest of the body.
+///
+/// Note: on this platform URLSession only surfaces a response once enough
+/// body bytes have arrived (a 16-byte prefix is buffered, 1 KiB is delivered
+/// together with the `didReceive response` callback), so the "response first,
+/// body later" scenario sends a 1 KiB prefix with the header.
+private final class WatchdogHTTPServer {
+    enum Route {
+        /// Sends header + `prefix` after `headerDelay`, then `rest` after `bodyDelay`.
+        case delayedBody(status: Int = 200, headerDelay: TimeInterval, prefix: Data, bodyDelay: TimeInterval, rest: Data)
+        case stallAfterBytes(prefix: Data, contentLength: Int)
+        case trickle(chunk: Data, interval: TimeInterval, chunks: Int)
+        case hang
+    }
+
+    private let listener: NWListener
+    private let queue: DispatchQueue
+    private let routes: [String: Route]
+    private let lock = NSLock()
+    private var connections: [NWConnection] = []
+    private(set) var port: UInt16 = 0
+
+    static func start(routes: [String: Route]) throws -> WatchdogHTTPServer {
+        let server = try WatchdogHTTPServer(routes: routes)
+        try server.startListening()
+        return server
+    }
+
+    private init(routes: [String: Route]) throws {
+        self.routes = routes
+        self.queue = DispatchQueue(label: "watchdog-fixture-\(UUID().uuidString)")
+        let params = NWParameters.tcp
+        params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        self.listener = try NWListener(using: params)
+    }
+
+    private func startListening() throws {
+        let ready = DispatchSemaphore(value: 0)
+        let failure = LockedBox<String?>(nil)
+        listener.stateUpdateHandler = { state in
+            switch state {
+            case .ready:
+                ready.signal()
+            case .failed(let error):
+                failure.value = "\(error)"
+                ready.signal()
+            case .cancelled:
+                ready.signal()
+            default:
+                break
+            }
+        }
+        listener.newConnectionHandler = { [weak self] connection in
+            self?.accept(connection)
+        }
+        listener.start(queue: queue)
+        guard ready.wait(timeout: .now() + 5) == .success, let port = listener.port else {
+            throw NSError(domain: "WatchdogHTTPServer", code: 1, userInfo: [NSLocalizedDescriptionKey: failure.value ?? "listener not ready"])
+        }
+        self.port = port.rawValue
+    }
+
+    func cancel() {
+        listener.cancel()
+        lock.lock()
+        let current = connections
+        connections.removeAll()
+        lock.unlock()
+        current.forEach { $0.cancel() }
+    }
+
+    private func accept(_ connection: NWConnection) {
+        lock.lock()
+        connections.append(connection)
+        lock.unlock()
+        connection.start(queue: queue)
+        receiveRequest(connection: connection, buffer: Data())
+    }
+
+    private func receiveRequest(connection: NWConnection, buffer: Data) {
+        connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) { [weak self] data, _, isComplete, error in
+            guard let self = self else { return }
+            var buffer = buffer
+            if let data = data {
+                buffer.append(data)
+            }
+            if let range = buffer.range(of: Data("\r\n\r\n".utf8)) {
+                let head = String(decoding: buffer[..<range.lowerBound], as: UTF8.self)
+                let path = Self.path(fromRequestHead: head)
+                let route = self.routes[path] ?? .delayedBody(status: 404, headerDelay: 0, prefix: Data(), bodyDelay: 0, rest: Data())
+                self.serve(route, on: connection)
+            } else if error != nil || isComplete {
+                connection.cancel()
+            } else {
+                self.receiveRequest(connection: connection, buffer: buffer)
+            }
+        }
+    }
+
+    private static func path(fromRequestHead head: String) -> String {
+        guard let line = head.components(separatedBy: "\r\n").first else { return "/" }
+        let parts = line.components(separatedBy: " ")
+        return parts.count >= 2 ? parts[1] : "/"
+    }
+
+    private func serve(_ route: Route, on connection: NWConnection) {
+        switch route {
+        case .hang:
+            break
+        case .delayedBody(let status, let headerDelay, let prefix, let bodyDelay, let rest):
+            let header = Data("HTTP/1.1 \(status) OK\r\nContent-Length: \(prefix.count + rest.count)\r\nConnection: close\r\n\r\n".utf8)
+            queue.asyncAfter(deadline: .now() + headerDelay) { [weak self] in
+                connection.send(content: header + prefix, completion: .contentProcessed { [weak self] _ in
+                    guard let self = self, bodyDelay > 0 else {
+                        connection.cancel()
+                        return
+                    }
+                    self.queue.asyncAfter(deadline: .now() + bodyDelay) {
+                        connection.send(content: rest, completion: .contentProcessed { _ in connection.cancel() })
+                    }
+                })
+            }
+        case .stallAfterBytes(let prefix, let contentLength):
+            let header = Data("HTTP/1.1 200 OK\r\nContent-Length: \(contentLength)\r\nConnection: close\r\n\r\n".utf8)
+            connection.send(content: header + prefix, completion: .contentProcessed { _ in })
+        case .trickle(let chunk, let interval, let chunks):
+            let header = Data("HTTP/1.1 200 OK\r\nContent-Length: \(chunk.count * chunks)\r\nConnection: close\r\n\r\n".utf8)
+            connection.send(content: header, completion: .contentProcessed { _ in })
+            sendTrickle(connection: connection, chunk: chunk, interval: interval, remaining: chunks)
+        }
+    }
+
+    private func sendTrickle(connection: NWConnection, chunk: Data, interval: TimeInterval, remaining: Int) {
+        guard remaining > 0 else {
+            connection.cancel()
+            return
+        }
+        queue.asyncAfter(deadline: .now() + interval) { [weak self] in
+            connection.send(content: chunk, completion: .contentProcessed { [weak self] _ in
+                self?.sendTrickle(connection: connection, chunk: chunk, interval: interval, remaining: remaining - 1)
+            })
+        }
+    }
+}
+
+final class RepoRefreshWatchdogTests: XCTestCase {
+    private func runWatched(
+        url: URL,
+        session: RepoRefreshSession,
+        request: URLRequest,
+        limits: RepoRefreshScheduler.Limits,
+        deadline: TimeInterval
+    ) -> (outcome: RepoDownloadOutcome, killed: Bool) {
+        let outcomeBox = LockedBox<RepoDownloadOutcome?>(nil)
+        let done = DispatchSemaphore(value: 0)
+        DispatchQueue.global(qos: .userInitiated).async {
+            outcomeBox.value = RepoRequestFetcher().download(request, session: session, onProgress: nil, cancelToken: nil)
+            done.signal()
+        }
+        var killed = false
+        let end = Date().addingTimeInterval(deadline)
+        while outcomeBox.value == nil && Date() < end {
+            let decision = RepoRefreshScheduler.decide(inFlight: [session.flight], now: Date(), limits: limits)
+            if decision.kill.contains(url), !killed {
+                killed = true
+                session.cancel()
+            }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+        _ = done.wait(timeout: .now() + 3)
+        return (outcomeBox.value ?? .cancelled, killed)
+    }
+
+    func testHangAndStallAreCancelledWhileTrickleCompletes() throws {
+        let chunk = Data(repeating: 0x41, count: 4096)
+        let server = try WatchdogHTTPServer.start(routes: [
+            "/hang": .hang,
+            "/stall": .stallAfterBytes(prefix: Data(repeating: 0x42, count: 100), contentLength: 5000),
+            "/trickle": .trickle(chunk: chunk, interval: 0.2, chunks: 20)
+        ])
+        defer { server.cancel() }
+        let paths = ["hang", "stall", "trickle"]
+        let urls = Dictionary(uniqueKeysWithValues: paths.map {
+            ($0, URL(string: "http://127.0.0.1:\(server.port)/\($0)")!)
+        })
+        let sessions = Dictionary(uniqueKeysWithValues: paths.map { ($0, RepoRefreshSession(url: urls[$0]!)) })
+        let outcomes = LockedBox<[String: RepoDownloadOutcome]>([:])
+        let group = DispatchGroup()
+        for path in paths {
+            group.enter()
+            DispatchQueue.global(qos: .userInitiated).async {
+                let request = URLRequest(url: urls[path]!, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 30)
+                let outcome = RepoRequestFetcher().download(
+                    request,
+                    session: sessions[path]!,
+                    onProgress: nil,
+                    cancelToken: nil
+                )
+                outcomes.update { $0[path] = outcome }
+                group.leave()
+            }
+        }
+
+        let limits = RepoRefreshScheduler.Limits(stall: 1.2, kill: 2.2, total: 10, base: 3, hardMax: 3)
+        var killed = Set<String>()
+        let end = Date().addingTimeInterval(15)
+        while outcomes.value.count < paths.count && Date() < end {
+            let now = Date()
+            for path in paths where outcomes.value[path] == nil {
+                let decision = RepoRefreshScheduler.decide(inFlight: [sessions[path]!.flight], now: now, limits: limits)
+                if decision.kill.contains(urls[path]!), !killed.contains(path) {
+                    killed.insert(path)
+                    sessions[path]!.cancel()
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+        _ = group.wait(timeout: .now() + 10)
+
+        XCTAssertEqual(killed, ["hang", "stall"])
+        guard case .cancelled? = outcomes.value["hang"] else {
+            XCTFail("hung request must be cancelled")
+            return
+        }
+        guard case .cancelled? = outcomes.value["stall"] else {
+            XCTFail("stalled request must be cancelled")
+            return
+        }
+        XCTAssertEqual(RepoRefreshFailurePolicy.category(for: .stalled, http522Treatment: .timeout), .timeout)
+
+        guard case .completed(let status, let fileURL)? = outcomes.value["trickle"] else {
+            XCTFail("slow steady download must complete")
+            return
+        }
+        XCTAssertEqual(status, 200)
+        XCTAssertEqual(try Data(contentsOf: fileURL).count, chunk.count * 20)
+    }
+
+    func testResponseArrivalCountsAsActivityWhileBodyIsStillPending() throws {
+        // The fixture answers at 1.0s (header + 1 KiB of the body) and pauses the
+        // rest of the body for 2.0s. With kill = 2.5s, the request can only
+        // survive until the body lands at 3.0s if the response counts as
+        // activity and moves the kill deadline out from t=2.5s to t=3.5s.
+        let prefix = Data(repeating: 0x43, count: 1024)
+        let rest = Data(repeating: 0x44, count: 1024)
+        let server = try WatchdogHTTPServer.start(routes: [
+            "/delayed": .delayedBody(headerDelay: 1.0, prefix: prefix, bodyDelay: 2.0, rest: rest)
+        ])
+        defer { server.cancel() }
+        let url = URL(string: "http://127.0.0.1:\(server.port)/delayed")!
+        let session = RepoRefreshSession(url: url)
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 30)
+        let limits = RepoRefreshScheduler.Limits(stall: 1.5, kill: 2.5, total: 10, base: 1, hardMax: 1)
+        let result = runWatched(url: url, session: session, request: request, limits: limits, deadline: 10)
+        XCTAssertFalse(result.killed, "the response must count as activity while the body is still pending")
+        guard case .completed(let status, let fileURL) = result.outcome else {
+            XCTFail("expected completed download, got \(result.outcome)")
+            return
+        }
+        XCTAssertEqual(status, 200)
+        XCTAssertEqual(try Data(contentsOf: fileURL), prefix + rest)
+    }
+
+    func testConfiguredRequestTimeoutCapsHangingDownload() throws {
+        let server = try WatchdogHTTPServer.start(routes: ["/hang": .hang])
+        defer { server.cancel() }
+        let url = URL(string: "http://127.0.0.1:\(server.port)/hang")!
+        let session = RepoRefreshSession(url: url)
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 0.8)
+        let outcomeBox = LockedBox<RepoDownloadOutcome?>(nil)
+        let done = expectation(description: "request timed out")
+        let started = Date()
+        DispatchQueue.global(qos: .userInitiated).async {
+            outcomeBox.value = RepoRequestFetcher().download(request, session: session, onProgress: nil, cancelToken: nil)
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 5)
+        guard case .failed(let status, let error)? = outcomeBox.value else {
+            XCTFail("expected a timeout failure")
+            return
+        }
+        XCTAssertEqual(status, 0)
+        XCTAssertEqual((error as? URLError)?.code, .timedOut)
+        XCTAssertLessThan(Date().timeIntervalSince(started), 4, "the per-request timeout must be the configured one, not the 30s default")
     }
 }

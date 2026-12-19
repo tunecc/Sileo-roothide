@@ -2,12 +2,13 @@
 //  RepoRefreshTransport.swift
 //  Sileo
 //
-//  Thin synchronous wrapper around EvanderDownloader used by the refresh
-//  scheduler, plus per-source activity/cancellation state.
+//  Synchronous download used by the refresh scheduler, plus per-source
+//  activity/cancellation state. The refresh download runs on a
+//  URLSessionDataTask so response headers and every received chunk report
+//  activity to the scheduler (a download task only reports body progress).
 //
 
 import Foundation
-import Evander
 
 enum RepoDownloadOutcome {
     case completed(status: Int, fileURL: URL)
@@ -15,60 +16,55 @@ enum RepoDownloadOutcome {
     case cancelled
 }
 
-final class RepoDownloadOperation {
+final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
     private let lock = NSLock()
     private let semaphore = DispatchSemaphore(value: 0)
     private let request: URLRequest
-    private let onProgress: ((DownloadProgress) -> Void)?
+    private let onProgress: ((Double) -> Void)?
     private let onActivity: (() -> Void)?
 
-    private var downloader: EvanderDownloader?
+    private var session: URLSession?
+    private var task: URLSessionDataTask?
+    private var fileURL: URL?
+    private var fileHandle: FileHandle?
+    private var statusCode = 0
+    private var totalBytes: Int64 = 0
+    private var expectedBytes: Int64 = 0
+    private var lastActivityReport: Date?
     private var finished = false
     private var cancelled = false
     private var outcome: RepoDownloadOutcome?
 
     init(
         request: URLRequest,
-        onProgress: ((DownloadProgress) -> Void)? = nil,
+        onProgress: ((Double) -> Void)? = nil,
         onActivity: (() -> Void)? = nil
     ) {
         self.request = request
         self.onProgress = onProgress
         self.onActivity = onActivity
+        super.init()
     }
 
     func start() {
-        guard let d = EvanderDownloader(request: request) else {
-            finish(.failed(status: 0, error: nil))
-            return
-        }
-        d.progressCallback = { [weak self] _, progress in
-            self?.onProgress?(progress)
-            self?.onActivity?()
-        }
-        d.didFinishCallback = { [weak self] _, status, url in
-            self?.finish(.completed(status: status, fileURL: url))
-        }
-        d.errorCallback = { [weak self] _, status, error, url in
-            if let url = url, FileManager.default.fileExists(atPath: url.path) {
-                try? FileManager.default.removeItem(at: url)
-            }
-            self?.finish(.failed(status: status, error: error))
-        }
-        d.waitingCallback = { [weak self] _, _ in
-            self?.onActivity?()
-        }
+        let configuration = URLSessionConfiguration.default
+        configuration.timeoutIntervalForRequest = max(1, request.timeoutInterval)
+        let delegateQueue = OperationQueue()
+        delegateQueue.maxConcurrentOperationCount = 1
+        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: delegateQueue)
+        let task = session.dataTask(with: request)
 
         lock.lock()
         if cancelled || finished {
             lock.unlock()
+            session.invalidateAndCancel()
             finish(.cancelled)
             return
         }
-        downloader = d
-        d.make()
-        d.resume()
+        self.session = session
+        self.task = task
         lock.unlock()
+        task.resume()
     }
 
     func cancel() {
@@ -80,10 +76,21 @@ final class RepoDownloadOperation {
         cancelled = true
         finished = true
         outcome = .cancelled
-        let d = downloader
-        downloader = nil
+        let session = self.session
+        self.session = nil
+        let task = self.task
+        self.task = nil
+        let handle = fileHandle
+        fileHandle = nil
+        let tempURL = fileURL
+        fileURL = nil
         lock.unlock()
-        d?.cancel()
+        task?.cancel()
+        session?.invalidateAndCancel()
+        try? handle?.close()
+        if let tempURL = tempURL {
+            try? FileManager.default.removeItem(at: tempURL)
+        }
         semaphore.signal()
     }
 
@@ -118,9 +125,99 @@ final class RepoDownloadOperation {
         }
         finished = true
         outcome = result
-        downloader = nil
         lock.unlock()
         semaphore.signal()
+    }
+
+    // MARK: - URLSessionDataDelegate
+
+    func urlSession(
+        _ session: URLSession,
+        dataTask: URLSessionDataTask,
+        didReceive response: URLResponse,
+        completionHandler: @escaping (URLSession.ResponseDisposition) -> Void
+    ) {
+        let responseStatus = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SileoRepoRefresh-\(UUID().uuidString)")
+        FileManager.default.createFile(atPath: url.path, contents: nil)
+        let handle = try? FileHandle(forWritingTo: url)
+        lock.lock()
+        statusCode = responseStatus
+        expectedBytes = response.expectedContentLength
+        fileURL = url
+        fileHandle = handle
+        lock.unlock()
+        // Headers arrived: the server answered and the request is moving.
+        reportActivity(force: true)
+        completionHandler(.allow)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        lock.lock()
+        let handle = fileHandle
+        lock.unlock()
+        try? handle?.write(contentsOf: data)
+        lock.lock()
+        totalBytes += Int64(data.count)
+        let currentTotal = totalBytes
+        let expected = expectedBytes
+        lock.unlock()
+        let fraction: Double
+        if expected <= 0 || expected == NSURLSessionTransferSizeUnknown {
+            fraction = 0
+        } else {
+            fraction = Double(currentTotal) / Double(expected)
+        }
+        onProgress?(fraction)
+        reportActivity(force: false)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        lock.lock()
+        let status = (task.response as? HTTPURLResponse)?.statusCode ?? statusCode
+        let handle = fileHandle
+        fileHandle = nil
+        let tempURL = fileURL
+        fileURL = nil
+        let currentSession = self.session
+        self.session = nil
+        self.task = nil
+        lock.unlock()
+        try? handle?.close()
+        currentSession?.finishTasksAndInvalidate()
+
+        if let error = error {
+            if let tempURL = tempURL {
+                try? FileManager.default.removeItem(at: tempURL)
+            }
+            finish(.failed(status: status, error: error))
+            return
+        }
+        if status == 200 || status == 206 || status == 304, let tempURL = tempURL {
+            finish(.completed(status: status, fileURL: tempURL))
+        } else {
+            if let tempURL = tempURL {
+                try? FileManager.default.removeItem(at: tempURL)
+            }
+            finish(.failed(status: status, error: nil))
+        }
+    }
+
+    /// Tells the scheduler the server is alive: headers arrived, or body
+    /// bytes are still flowing. Throttled so a fast download does not take
+    /// the session lock on every chunk.
+    private func reportActivity(force: Bool) {
+        let now = Date()
+        lock.lock()
+        let due = force || lastActivityReport.map { now.timeIntervalSince($0) >= 0.25 } ?? true
+        if due {
+            lastActivityReport = now
+        }
+        lock.unlock()
+        if due {
+            onActivity?()
+        }
     }
 }
 
@@ -260,9 +357,7 @@ struct RepoRequestFetcher: RepoRefreshDownloading {
         }
         let operation = RepoDownloadOperation(
             request: request,
-            onProgress: { progress in
-                onProgress?(progress.fractionCompleted)
-            },
+            onProgress: onProgress,
             onActivity: { session.touch() }
         )
         if let token = cancelToken, !token.register(operation) {
