@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [2.5.1-26] - 2026-12-22
+
 ### 变更
 
 - 软件源刷新复用 HTTP 连接：同一轮次共享 URLSession，减少重复 TCP/TLS 握手；Auto 并发在 Wi-Fi/有线下为 6、蜂窝为 4，同一主机的源最多 3 个同时在途。
@@ -200,7 +202,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-25...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-26...HEAD
+[2.5.1-26]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-25...2.5.1-26
 [2.5.1-25]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...2.5.1-25
 [2.5.1-24]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...2.5.1-24
 [2.5.1-23]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-22...2.5.1-23
