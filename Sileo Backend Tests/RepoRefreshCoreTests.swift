@@ -13,41 +13,75 @@ final class RepoRefreshCoreTests: XCTestCase {
 
     // MARK: - Concurrency defaults (A1)
 
-    func testDefaultConcurrencyAlignsWithIrisin() {
-        let foreground = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 227)
-        XCTAssertEqual(foreground.base, 4)
-        XCTAssertEqual(foreground.hardMax, 12)
-        XCTAssertEqual(foreground.stall, 8)
-        XCTAssertEqual(foreground.kill, 25)
-        XCTAssertEqual(foreground.total, 90)
+    func testDefaultConcurrencyFollowsNetworkKind() {
+        let wifi = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .wifi, timeoutSeconds: 20, repoCount: 227)
+        XCTAssertEqual(wifi.base, 6)
+        XCTAssertEqual(wifi.hardMax, 12)
+        XCTAssertEqual(wifi.stall, 8)
+        XCTAssertEqual(wifi.kill, 25)
+        XCTAssertEqual(wifi.total, 90)
+        XCTAssertEqual(wifi.hostLimit, 3)
+
+        let cellular = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .cellular, timeoutSeconds: 20, repoCount: 227)
+        XCTAssertEqual(cellular.base, 4)
+        XCTAssertEqual(cellular.hardMax, 12)
+
+        let other = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .other, timeoutSeconds: 20, repoCount: 227)
+        XCTAssertEqual(other.base, 4)
+        XCTAssertEqual(other.hardMax, 12)
 
         // Never more sources than there are to refresh.
-        let small = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 2)
+        let small = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .wifi, timeoutSeconds: 20, repoCount: 2)
         XCTAssertEqual(small.base, 2)
         XCTAssertEqual(small.hardMax, 12)
     }
 
     func testConcurrencyOverrideAndBackgroundCeiling() {
-        let override = RepoRefreshConcurrency.limits(isBackground: false, override: 6, timeoutSeconds: 20, repoCount: 100)
-        XCTAssertEqual(override.base, 6)
+        let override = RepoRefreshConcurrency.limits(isBackground: false, override: 8, network: .wifi, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertEqual(override.base, 8)
         XCTAssertEqual(override.hardMax, 12)
 
-        let highOverride = RepoRefreshConcurrency.limits(isBackground: false, override: 20, timeoutSeconds: 20, repoCount: 100)
+        let highOverride = RepoRefreshConcurrency.limits(isBackground: false, override: 20, network: .wifi, timeoutSeconds: 20, repoCount: 100)
         XCTAssertEqual(highOverride.base, 20)
         XCTAssertEqual(highOverride.hardMax, 20)
 
-        let backgroundAuto = RepoRefreshConcurrency.limits(isBackground: true, override: 0, timeoutSeconds: 20, repoCount: 100)
-        XCTAssertLessThanOrEqual(backgroundAuto.base, RepoRefreshConcurrency.defaultForeground)
-        XCTAssertLessThanOrEqual(backgroundAuto.hardMax, RepoRefreshConcurrency.defaultForeground)
+        let backgroundAuto = RepoRefreshConcurrency.limits(isBackground: true, override: 0, network: .wifi, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertEqual(backgroundAuto.base, 2)
+        XCTAssertEqual(backgroundAuto.hardMax, 4)
 
-        let backgroundOverride = RepoRefreshConcurrency.limits(isBackground: true, override: 20, timeoutSeconds: 20, repoCount: 100)
-        XCTAssertLessThanOrEqual(backgroundOverride.base, RepoRefreshConcurrency.defaultForeground)
-        XCTAssertLessThanOrEqual(backgroundOverride.hardMax, RepoRefreshConcurrency.defaultForeground)
+        let backgroundOverride = RepoRefreshConcurrency.limits(isBackground: true, override: 20, network: .wifi, timeoutSeconds: 20, repoCount: 100)
+        XCTAssertEqual(backgroundOverride.base, 4)
+        XCTAssertEqual(backgroundOverride.hardMax, 4)
+    }
+
+    func testHostKeyNormalization() {
+        XCTAssertEqual(RepoHostKey.key(for: url("https://Repo.Example/")), "repo.example")
+        XCTAssertEqual(RepoHostKey.key(for: url("https://repo.example:443/")), "repo.example")
+        XCTAssertEqual(RepoHostKey.key(for: url("http://repo.example:80/")), "repo.example")
+        XCTAssertEqual(RepoHostKey.key(for: url("https://repo.example:8443/")), "repo.example:8443")
+        XCTAssertEqual(RepoHostKey.key(for: url("http://repo.example:8080/")), "repo.example:8080")
+        XCTAssertNil(RepoHostKey.key(for: url("file:///tmp/repo/")))
+    }
+
+    func testHostFlightGateLimitsAndReleases() {
+        let gate = RepoHostFlightGate(limit: 3)
+        XCTAssertTrue(gate.canStart(nil))
+        gate.start(nil)
+        gate.finish(nil)
+
+        XCTAssertTrue(gate.canStart("repo.example"))
+        gate.start("repo.example")
+        gate.start("repo.example")
+        gate.start("repo.example")
+        XCTAssertFalse(gate.canStart("repo.example"))
+        XCTAssertTrue(gate.canStart("other.example"))
+        gate.finish("repo.example")
+        XCTAssertTrue(gate.canStart("repo.example"))
     }
 
     func testAdaptiveLimitCapsAtTwelveWhenStalledSourcesYieldSlots() {
         let now = Date(timeIntervalSince1970: 3000)
-        let limits = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 100)
+        let limits = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .wifi, timeoutSeconds: 20, repoCount: 100)
         let fresh = (0..<4).map { index in
             RepoRefreshScheduler.Flight(
                 url: url("https://fresh\(index).example/"),
@@ -136,13 +170,14 @@ final class RepoRefreshCoreTests: XCTestCase {
             let limits = RepoRefreshConcurrency.limits(
                 isBackground: false,
                 override: 0,
+                network: .wifi,
                 timeoutSeconds: timeout,
                 repoCount: 10
             )
             XCTAssertGreaterThanOrEqual(limits.kill, timeout, "kill window must not undercut the timeout cap \(timeout)")
         }
 
-        let defaults = RepoRefreshConcurrency.limits(isBackground: false, override: 0, timeoutSeconds: 20, repoCount: 10)
+        let defaults = RepoRefreshConcurrency.limits(isBackground: false, override: 0, network: .wifi, timeoutSeconds: 20, repoCount: 10)
         // A request still waiting for headers inside the timeout window is
         // stalled (it gives away its slot) but is not cancelled.
         let waiting = RepoRefreshScheduler.Flight(

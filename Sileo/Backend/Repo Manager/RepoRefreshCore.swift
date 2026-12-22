@@ -42,13 +42,22 @@ enum RepoRefreshScheduler {
         var total: TimeInterval = 90
         var base: Int = 4
         var hardMax: Int = 12
+        var hostLimit: Int = 3
 
-        init(stall: TimeInterval = 8, kill: TimeInterval = 25, total: TimeInterval = 90, base: Int = 4, hardMax: Int = 12) {
+        init(
+            stall: TimeInterval = 8,
+            kill: TimeInterval = 25,
+            total: TimeInterval = 90,
+            base: Int = 4,
+            hardMax: Int = 12,
+            hostLimit: Int = 3
+        ) {
             self.stall = stall
             self.kill = kill
             self.total = total
             self.base = max(1, base)
             self.hardMax = max(self.base, hardMax)
+            self.hostLimit = max(1, hostLimit)
         }
     }
 
@@ -106,27 +115,103 @@ enum RepoRefreshScheduler {
     }
 }
 
+// MARK: - Network and host fairness
+
+enum RepoRefreshNetworkKind: Equatable {
+    case wifi
+    case cellular
+    case other
+}
+
+enum RepoHostKey {
+    /// Groups URLs by endpoint for per-host fairness. Default ports collapse
+    /// into the bare host so `https://repo.example/` and
+    /// `https://repo.example:443/` share one key.
+    static func key(for url: URL) -> String? {
+        guard let rawHost = url.host, !rawHost.isEmpty else { return nil }
+        let host = rawHost.lowercased()
+        guard let port = url.port else { return host }
+        let scheme = url.scheme?.lowercased()
+        if (scheme == "https" && port == 443) || (scheme == "http" && port == 80) {
+            return host
+        }
+        return "\(host):\(port)"
+    }
+}
+
+/// Counts in-flight sources per host. Confined to the refresh coordinator's
+/// serial queue, so it does not need its own lock.
+final class RepoHostFlightGate {
+    let limit: Int
+    private var inFlight: [String: Int] = [:]
+
+    init(limit: Int) {
+        self.limit = max(1, limit)
+    }
+
+    func canStart(_ host: String?) -> Bool {
+        guard let host = host else { return true }
+        return (inFlight[host] ?? 0) < limit
+    }
+
+    func start(_ host: String?) {
+        guard let host = host else { return }
+        inFlight[host, default: 0] += 1
+    }
+
+    func finish(_ host: String?) {
+        guard let host = host, let count = inFlight[host] else { return }
+        if count <= 1 {
+            inFlight.removeValue(forKey: host)
+        } else {
+            inFlight[host] = count - 1
+        }
+    }
+}
+
 // MARK: - Concurrency defaults
 
-/// Default concurrency and scheduling limits for a refresh round. Mirrors
-/// Irisin's `UpdateSchedule.Limits()` defaults (base 4, hardMax 12, stall 8s,
-/// kill 25s, total 90s), with the user's "Source Refresh Timeout" applied as
-/// the per-request timeout cap. The scheduler's kill window never closes
-/// before that cap.
+/// Default concurrency and scheduling limits for a refresh round. The
+/// foreground defaults follow the active network type (Wi-Fi/wired 6,
+/// cellular 4, other 4); the adaptive ceiling stays at 12. The user's
+/// "Source Refresh Timeout" is applied as the per-request timeout cap, and the
+/// scheduler's kill window never closes before that cap.
 enum RepoRefreshConcurrency {
-    static let defaultForeground = 4
+    static let defaultWiFi = 6
+    static let defaultCellular = 4
+    static let defaultOther = 4
     static let defaultBackground = 2
+    static let backgroundHardMax = 4
     static let adaptiveHardMax = 12
+    static let defaultHostLimit = 3
     static let defaultStall: TimeInterval = 8
     static let defaultKill: TimeInterval = 25
     static let defaultTotal: TimeInterval = 90
 
-    static func base(isBackground: Bool, override: Int, repoCount: Int) -> Int {
+    static func foregroundDefault(for network: RepoRefreshNetworkKind) -> Int {
+        switch network {
+        case .wifi:
+            return defaultWiFi
+        case .cellular:
+            return defaultCellular
+        case .other:
+            return defaultOther
+        }
+    }
+
+    static func base(
+        isBackground: Bool,
+        override: Int,
+        network: RepoRefreshNetworkKind,
+        repoCount: Int
+    ) -> Int {
         let requested: Int
-        if override > 0 {
-            requested = isBackground ? min(override, defaultForeground) : override
+        if isBackground {
+            requested = override > 0 ? min(override, backgroundHardMax) : defaultBackground
+        } else if override > 0 {
+            requested = override
         } else {
-            requested = isBackground ? defaultBackground : defaultForeground
+            requested = foregroundDefault(for: network)
         }
         return max(1, min(max(1, repoCount), requested))
     }
@@ -134,8 +219,7 @@ enum RepoRefreshConcurrency {
     static func hardMax(isBackground: Bool, override: Int, base: Int) -> Int {
         let ceiling: Int
         if isBackground {
-            // Background refreshes never exceed the foreground default.
-            ceiling = defaultForeground
+            ceiling = backgroundHardMax
         } else if override > 0 {
             ceiling = max(adaptiveHardMax, override)
         } else {
@@ -147,10 +231,16 @@ enum RepoRefreshConcurrency {
     static func limits(
         isBackground: Bool,
         override: Int,
+        network: RepoRefreshNetworkKind,
         timeoutSeconds: TimeInterval,
         repoCount: Int
     ) -> RepoRefreshScheduler.Limits {
-        let base = base(isBackground: isBackground, override: override, repoCount: repoCount)
+        let base = base(
+            isBackground: isBackground,
+            override: override,
+            network: network,
+            repoCount: repoCount
+        )
         let hardMax = hardMax(isBackground: isBackground, override: override, base: base)
         let timeout = max(1, timeoutSeconds)
         // The scheduler must not cancel a request that is still inside the
@@ -162,7 +252,8 @@ enum RepoRefreshConcurrency {
             kill: kill,
             total: total,
             base: base,
-            hardMax: hardMax
+            hardMax: hardMax,
+            hostLimit: defaultHostLimit
         )
     }
 }

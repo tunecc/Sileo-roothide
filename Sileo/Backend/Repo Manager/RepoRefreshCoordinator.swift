@@ -32,6 +32,7 @@ final class RepoRefreshCoordinator {
     private var cancellingCount = 0
     private var timer: DispatchSourceTimer?
     private var limits = RepoRefreshScheduler.Limits()
+    private var hostGate = RepoHostFlightGate(limit: RepoRefreshConcurrency.defaultHostLimit)
     private var unreachableHosts = RepoUnreachableHostTracker()
     private var isFinished = true
     private var started = false
@@ -53,6 +54,7 @@ final class RepoRefreshCoordinator {
             self.started = true
             self.isFinished = false
             self.limits = limits
+            self.hostGate = RepoHostFlightGate(limit: limits.hostLimit)
             self.unreachableHosts = RepoUnreachableHostTracker()
             self.cancellingCount = 0
             self.killedJobs.removeAll()
@@ -105,6 +107,7 @@ final class RepoRefreshCoordinator {
             }
             for id in killedIDs {
                 if let entry = inFlight.removeValue(forKey: id) {
+                    hostGate.finish(RepoHostKey.key(for: entry.session.url))
                     killedJobs[id] = entry.job
                     entry.session.cancel()
                     cancellingCount += 1
@@ -117,12 +120,21 @@ final class RepoRefreshCoordinator {
             limits: limits
         )
         var slots = currentDecision.slots
-        while slots > 0 && !pending.isEmpty {
-            let job = pending.removeFirst()
+        var index = 0
+        while slots > 0 && index < pending.count {
+            let job = pending[index]
             if unreachableHosts.isUnreachable(job.url) {
+                pending.remove(at: index)
                 job.skip()
                 continue
             }
+            let host = RepoHostKey.key(for: job.url)
+            guard hostGate.canStart(host) else {
+                index += 1
+                continue
+            }
+            pending.remove(at: index)
+            hostGate.start(host)
             let session = RepoRefreshSession(url: job.url)
             let sessionID = session.id
             inFlight[sessionID] = (session: session, job: job)
@@ -141,6 +153,7 @@ final class RepoRefreshCoordinator {
     private func finish(sessionID: String, outcome: RepoRefreshCoordinatorOutcome) {
         var didComplete = false
         if let entry = inFlight.removeValue(forKey: sessionID) {
+            hostGate.finish(RepoHostKey.key(for: entry.session.url))
             if outcome.hostUnreachable {
                 unreachableHosts.markUnreachable(entry.session.url)
             }

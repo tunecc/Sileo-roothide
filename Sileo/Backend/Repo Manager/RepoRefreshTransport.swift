@@ -3,12 +3,13 @@
 //  Sileo
 //
 //  Synchronous download used by the refresh scheduler, plus per-source
-//  activity/cancellation state. The refresh download runs on a
-//  URLSessionDataTask so response headers and every received chunk report
-//  activity to the scheduler (a download task only reports body progress).
+//  activity/cancellation state. Downloads share a pooled URLSession so TCP
+//  and TLS connections are reused across requests and rounds; the session
+//  delegate routes each task's callbacks back to its download operation.
 //
 
 import Foundation
+import Network
 
 enum RepoDownloadOutcome {
     case completed(status: Int, fileURL: URL)
@@ -16,14 +17,150 @@ enum RepoDownloadOutcome {
     case cancelled
 }
 
-final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
+// MARK: - Shared HTTP client
+
+/// Pools URLSessions by request timeout. Requests with the same timeout share
+/// one session (and therefore its connections); a different timeout gets its
+/// own session so the configured per-request timeout keeps its old meaning.
+final class RepoRefreshHTTPClient: NSObject, URLSessionDataDelegate {
+    static let shared = RepoRefreshHTTPClient()
+
+    /// Keep the per-host connection count polite. HTTP/2 multiplexes requests
+    /// over one connection and ignores this property; the coordinator's
+    /// per-host source limit covers HTTP/2 fairness.
+    static let connectionsPerHost = 3
+
+    private let lock = NSLock()
+    private var handlers: [ObjectIdentifier: RepoDownloadOperation] = [:]
+    private var sessions: [Int: URLSession] = [:]
+    private let delegateQueue: OperationQueue
+
+    override init() {
+        let queue = OperationQueue()
+        queue.name = "org.coolstar.SileoStore.repo-refresh-http"
+        queue.qualityOfService = .utility
+        queue.maxConcurrentOperationCount = 8
+        delegateQueue = queue
+        super.init()
+    }
+
+    /// Returns the pooled session for a request timeout. The timeout is
+    /// rounded up to whole seconds so the session's
+    /// `timeoutIntervalForRequest` matches the request's configured timeout.
+    func session(for timeout: TimeInterval) -> URLSession {
+        let key = max(1, Int(ceil(max(1, timeout))))
+        lock.lock()
+        defer { lock.unlock() }
+        if let session = sessions[key] {
+            return session
+        }
+
+        let configuration = URLSessionConfiguration.default
+        configuration.timeoutIntervalForRequest = TimeInterval(key)
+        configuration.httpMaximumConnectionsPerHost = Self.connectionsPerHost
+        // The pipeline keeps its own hash cache. An HTTP cache on a reused
+        // session could return a cached 304 or an old index, so every refresh
+        // request must go to the network as before.
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+
+        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: delegateQueue)
+        sessions[key] = session
+        return session
+    }
+
+    func register(_ operation: RepoDownloadOperation, task: URLSessionTask) {
+        lock.lock()
+        handlers[ObjectIdentifier(task)] = operation
+        lock.unlock()
+    }
+
+    func unregister(task: URLSessionTask) {
+        lock.lock()
+        handlers.removeValue(forKey: ObjectIdentifier(task))
+        lock.unlock()
+    }
+
+    func operation(for task: URLSessionTask) -> RepoDownloadOperation? {
+        lock.lock()
+        defer { lock.unlock() }
+        return handlers[ObjectIdentifier(task)]
+    }
+
+    // MARK: URLSessionDataDelegate
+
+    func urlSession(
+        _ session: URLSession,
+        dataTask: URLSessionDataTask,
+        didReceive response: URLResponse,
+        completionHandler: @escaping (URLSession.ResponseDisposition) -> Void
+    ) {
+        guard let operation = operation(for: dataTask) else {
+            completionHandler(.cancel)
+            return
+        }
+        operation.didReceive(response: response, completionHandler: completionHandler)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        operation(for: dataTask)?.didReceive(data: data)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        let operation = operation(for: task)
+        operation?.didComplete(task: task, error: error)
+        unregister(task: task)
+    }
+}
+
+// MARK: - Network monitor
+
+/// Samples the active network type once per refresh round. Wi-Fi and wired
+/// Ethernet use the higher foreground default; cellular and other paths stay
+/// conservative.
+final class RepoRefreshNetworkMonitor {
+    static let shared = RepoRefreshNetworkMonitor()
+
+    private let lock = NSLock()
+    private var _currentKind: RepoRefreshNetworkKind = .other
+    private let monitor = NWPathMonitor()
+    private let queue = DispatchQueue(label: "org.coolstar.SileoStore.repo-refresh-network")
+
+    private init() {
+        monitor.pathUpdateHandler = { [weak self] path in
+            guard let self = self else { return }
+            let kind: RepoRefreshNetworkKind
+            if path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet) {
+                kind = .wifi
+            } else if path.usesInterfaceType(.cellular) || path.isExpensive {
+                kind = .cellular
+            } else {
+                kind = .other
+            }
+            self.lock.lock()
+            self._currentKind = kind
+            self.lock.unlock()
+        }
+        monitor.start(queue: queue)
+    }
+
+    var currentKind: RepoRefreshNetworkKind {
+        lock.lock()
+        defer { lock.unlock() }
+        return _currentKind
+    }
+}
+
+// MARK: - Download operation
+
+final class RepoDownloadOperation {
     private let lock = NSLock()
     private let semaphore = DispatchSemaphore(value: 0)
     private let request: URLRequest
     private let onProgress: ((Double) -> Void)?
     private let onActivity: (() -> Void)?
+    private let client: RepoRefreshHTTPClient
 
-    private var session: URLSession?
     private var task: URLSessionDataTask?
     private var fileURL: URL?
     private var fileHandle: FileHandle?
@@ -38,30 +175,28 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
     init(
         request: URLRequest,
         onProgress: ((Double) -> Void)? = nil,
-        onActivity: (() -> Void)? = nil
+        onActivity: (() -> Void)? = nil,
+        client: RepoRefreshHTTPClient = .shared
     ) {
         self.request = request
         self.onProgress = onProgress
         self.onActivity = onActivity
-        super.init()
+        self.client = client
     }
 
     func start() {
-        let configuration = URLSessionConfiguration.default
-        configuration.timeoutIntervalForRequest = max(1, request.timeoutInterval)
-        let delegateQueue = OperationQueue()
-        delegateQueue.maxConcurrentOperationCount = 1
-        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: delegateQueue)
+        let session = client.session(for: request.timeoutInterval)
         let task = session.dataTask(with: request)
+        client.register(self, task: task)
 
         lock.lock()
         if cancelled || finished {
             lock.unlock()
-            session.invalidateAndCancel()
+            client.unregister(task: task)
+            task.cancel()
             finish(.cancelled)
             return
         }
-        self.session = session
         self.task = task
         lock.unlock()
         task.resume()
@@ -76,8 +211,6 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
         cancelled = true
         finished = true
         outcome = .cancelled
-        let session = self.session
-        self.session = nil
         let task = self.task
         self.task = nil
         let handle = fileHandle
@@ -86,7 +219,9 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
         fileURL = nil
         lock.unlock()
         task?.cancel()
-        session?.invalidateAndCancel()
+        if let task = task {
+            client.unregister(task: task)
+        }
         try? handle?.close()
         if let tempURL = tempURL {
             try? FileManager.default.removeItem(at: tempURL)
@@ -129,20 +264,23 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
         semaphore.signal()
     }
 
-    // MARK: - URLSessionDataDelegate
+    // MARK: - URLSession callbacks (routed by RepoRefreshHTTPClient)
 
-    func urlSession(
-        _ session: URLSession,
-        dataTask: URLSessionDataTask,
-        didReceive response: URLResponse,
+    func didReceive(
+        response: URLResponse,
         completionHandler: @escaping (URLSession.ResponseDisposition) -> Void
     ) {
         let responseStatus = (response as? HTTPURLResponse)?.statusCode ?? 0
+        lock.lock()
+        if cancelled || finished {
+            lock.unlock()
+            completionHandler(.cancel)
+            return
+        }
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("SileoRepoRefresh-\(UUID().uuidString)")
         FileManager.default.createFile(atPath: url.path, contents: nil)
         let handle = try? FileHandle(forWritingTo: url)
-        lock.lock()
         statusCode = responseStatus
         expectedBytes = response.expectedContentLength
         fileURL = url
@@ -153,8 +291,12 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
         completionHandler(.allow)
     }
 
-    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+    func didReceive(data: Data) {
         lock.lock()
+        if finished {
+            lock.unlock()
+            return
+        }
         let handle = fileHandle
         lock.unlock()
         try? handle?.write(contentsOf: data)
@@ -173,19 +315,20 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
         reportActivity(force: false)
     }
 
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    func didComplete(task: URLSessionTask, error: Error?) {
         lock.lock()
+        if finished {
+            lock.unlock()
+            return
+        }
         let status = (task.response as? HTTPURLResponse)?.statusCode ?? statusCode
         let handle = fileHandle
         fileHandle = nil
         let tempURL = fileURL
         fileURL = nil
-        let currentSession = self.session
-        self.session = nil
         self.task = nil
         lock.unlock()
         try? handle?.close()
-        currentSession?.finishTasksAndInvalidate()
 
         if let error = error {
             if let tempURL = tempURL {
@@ -206,7 +349,7 @@ final class RepoDownloadOperation: NSObject, URLSessionDataDelegate {
 
     /// Tells the scheduler the server is alive: headers arrived, or body
     /// bytes are still flowing. Throttled so a fast download does not take
-    /// the session lock on every chunk.
+    /// the operation lock on every chunk.
     private func reportActivity(force: Bool) {
         let now = Date()
         lock.lock()

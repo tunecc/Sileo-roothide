@@ -8,6 +8,14 @@
 
 ## [Unreleased]
 
+### 变更
+
+- 软件源刷新复用 HTTP 连接：同一轮次共享 URLSession，减少重复 TCP/TLS 握手；Auto 并发在 Wi-Fi/有线下为 6、蜂窝为 4，同一主机的源最多 3 个同时在途。
+
+### Changed
+
+- Source refresh now reuses HTTP connections: downloads in a round share a URLSession to avoid repeated TCP/TLS handshakes; Auto concurrency is now 6 on Wi-Fi/wired Ethernet and 4 on cellular, with at most 3 sources per host in flight.
+
 ## [2.5.1-25] - 2026-12-19
 
 ### 变更

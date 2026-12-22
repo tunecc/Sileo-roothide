@@ -603,6 +603,78 @@ final class RepoRefreshPipelineTests: XCTestCase {
         XCTAssertTrue(RepoRefreshRoundPolicy.isCongested(summary!))
     }
 
+    func testCoordinatorLimitsSourcesPerHostAndReleasesSlots() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-host-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let done = expectation(description: "round finished")
+        let firstThree = expectation(description: "first three started")
+        firstThree.expectedFulfillmentCount = 3
+        let fourth = expectation(description: "fourth started after a slot was released")
+        let allStarted = expectation(description: "all sources started")
+        allStarted.expectedFulfillmentCount = 5
+        let release = DispatchSemaphore(value: 0)
+        let lock = NSLock()
+        var running = 0
+        var maxRunning = 0
+        var startedCount = 0
+        let report = RepoRefreshReport(duration: 0.05, succeeded: true)
+
+        func job(_ index: Int) -> RepoRefreshCoordinator.Job {
+            RepoRefreshCoordinator.Job(
+                url: URL(string: "https://same.example/\(index)/")!,
+                previousReport: nil,
+                run: { _ in
+                    lock.lock()
+                    running += 1
+                    startedCount += 1
+                    let count = startedCount
+                    maxRunning = max(maxRunning, running)
+                    lock.unlock()
+                    allStarted.fulfill()
+                    if count <= 3 {
+                        firstThree.fulfill()
+                    }
+                    if count == 4 {
+                        fourth.fulfill()
+                    }
+                    release.wait()
+                    lock.lock()
+                    running -= 1
+                    lock.unlock()
+                    return RepoRefreshCoordinatorOutcome(report: report, hostUnreachable: false, packagesUpdated: false)
+                },
+                complete: { _ in },
+                skip: {}
+            )
+        }
+
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 6, hardMax: 6, hostLimit: 3)
+        coordinator.start(jobs: (0..<5).map(job), limits: limits, onIdle: { _ in done.fulfill() })
+
+        wait(for: [firstThree], timeout: 5)
+        lock.lock()
+        XCTAssertEqual(running, 3)
+        XCTAssertEqual(startedCount, 3)
+        lock.unlock()
+
+        // Releasing one source must let exactly one more same-host source start.
+        release.signal()
+        wait(for: [fourth], timeout: 5)
+        release.signal()
+        wait(for: [allStarted], timeout: 5)
+        release.signal()
+        release.signal()
+        release.signal()
+        wait(for: [done], timeout: 5)
+
+        lock.lock()
+        XCTAssertLessThanOrEqual(maxRunning, 3)
+        XCTAssertEqual(startedCount, 5)
+        lock.unlock()
+    }
+
     func testCancelledRefreshReportsTimeoutAndLeavesCacheUntouched() {
         let fetcher = BlockingFetcher()
         let session = RepoRefreshSession(url: URL(string: "https://repo.example/")!)
@@ -1156,5 +1228,23 @@ final class RepoRefreshWatchdogTests: XCTestCase {
         XCTAssertEqual(status, 0)
         XCTAssertEqual((error as? URLError)?.code, .timedOut)
         XCTAssertLessThan(Date().timeIntervalSince(started), 4, "the per-request timeout must be the configured one, not the 30s default")
+    }
+}
+
+final class RepoRefreshTransportTests: XCTestCase {
+    func testSessionPoolReusesSessionsByRequestTimeout() {
+        let client = RepoRefreshHTTPClient()
+        let first = client.session(for: 20)
+        let second = client.session(for: 20)
+        XCTAssertTrue(first === second, "downloads with the same timeout must share one session")
+        XCTAssertEqual(first.configuration.httpMaximumConnectionsPerHost, 3)
+        XCTAssertNil(first.configuration.urlCache)
+        XCTAssertEqual(first.configuration.timeoutIntervalForRequest, 20, accuracy: 0.001)
+
+        let short = client.session(for: 5)
+        XCTAssertFalse(first === short, "a different timeout must use a different session")
+        XCTAssertEqual(short.configuration.timeoutIntervalForRequest, 5, accuracy: 0.001)
+        XCTAssertEqual(short.configuration.httpMaximumConnectionsPerHost, 3)
+        XCTAssertNil(short.configuration.urlCache)
     }
 }

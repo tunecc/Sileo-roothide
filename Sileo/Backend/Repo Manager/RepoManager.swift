@@ -325,6 +325,7 @@ final class RepoManager {
         RepoRefreshConcurrency.base(
             isBackground: isBackground,
             override: RepoRefreshSettings.concurrencyOverride,
+            network: RepoRefreshNetworkMonitor.shared.currentKind,
             repoCount: repoCount
         )
     }
@@ -1238,6 +1239,7 @@ final class RepoManager {
         let limits = RepoRefreshConcurrency.limits(
             isBackground: isBackground,
             override: RepoRefreshSettings.concurrencyOverride,
+            network: RepoRefreshNetworkMonitor.shared.currentKind,
             timeoutSeconds: timeoutSeconds,
             repoCount: max(1, jobs.count)
         )
