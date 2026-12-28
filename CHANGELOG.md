@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [2.5.1-27] - 2026-12-28
+
 ### 修复
 
 - 修复手动刷新单个软件源、添加或导入软件源时，如果已有刷新正在进行，该请求会被忽略或需要等待整轮结束的问题：这些显式刷新现在会作为优先任务插入当前刷新轮次，排在所有待刷新源之前并立即开始，已在队列中的源会被提升到队首，正在刷新的同一源直接复用结果而不会重复请求。
@@ -210,7 +212,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-26...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-27...HEAD
+[2.5.1-27]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-26...2.5.1-27
 [2.5.1-26]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-25...2.5.1-26
 [2.5.1-25]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...2.5.1-25
 [2.5.1-24]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-23...2.5.1-24
