@@ -884,6 +884,269 @@ final class RepoRefreshPipelineTests: XCTestCase {
         XCTAssertEqual(repo.preferredArch, "iphoneos-arm64")
         XCTAssertTrue(repo.packagesURL(arch: repo.preferredArch)?.absoluteString.hasSuffix("/dists/stable/main/binary-iphoneos-arm64/Packages") ?? false)
     }
+
+    // MARK: - Explicit source refresh priority
+
+    private func priorityJob(
+        _ string: String,
+        report: RepoRefreshReport = RepoRefreshReport(duration: 0.05, succeeded: true),
+        onStart: (() -> Void)? = nil,
+        onComplete: @escaping () -> Void = {}
+    ) -> RepoRefreshCoordinator.Job {
+        RepoRefreshCoordinator.Job(
+            url: URL(string: string)!,
+            previousReport: nil,
+            run: { _ in
+                onStart?()
+                return RepoRefreshCoordinatorOutcome(report: report, hostUnreachable: false, packagesUpdated: false)
+            },
+            complete: { _ in onComplete() },
+            skip: {}
+        )
+    }
+
+    private func priorityRequest(
+        _ string: String,
+        report: RepoRefreshReport = RepoRefreshReport(duration: 0.05, succeeded: true),
+        onStart: @escaping () -> Void = {},
+        onComplete: @escaping () -> Void = {},
+        onObserveComplete: @escaping () -> Void = {},
+        onObserveSkip: @escaping () -> Void = {}
+    ) -> RepoRefreshCoordinator.PriorityRequest {
+        RepoRefreshCoordinator.PriorityRequest(
+            url: URL(string: string)!,
+            run: { _ in
+                onStart()
+                return RepoRefreshCoordinatorOutcome(report: report, hostUnreachable: false, packagesUpdated: false)
+            },
+            complete: { _ in onComplete() },
+            skip: {},
+            observeComplete: { _ in onObserveComplete() },
+            observeSkip: { onObserveSkip() }
+        )
+    }
+
+    func testPriorityRequestStartsAheadOfPendingNormalSources() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-priority-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let release = DispatchSemaphore(value: 0)
+        let firstStarted = expectation(description: "first normal source started")
+        let priorityStarted = expectation(description: "priority source started")
+        let priorityCompleted = expectation(description: "priority source completed")
+        let done = expectation(description: "round finished")
+        let order = LockedBox<[String]>([])
+
+        let blockingJob = RepoRefreshCoordinator.Job(
+            url: URL(string: "https://a.example/")!,
+            previousReport: nil,
+            run: { _ in
+                order.update { $0.append("https://a.example/") }
+                firstStarted.fulfill()
+                release.wait()
+                return RepoRefreshCoordinatorOutcome(
+                    report: RepoRefreshReport(duration: 0.05, succeeded: true),
+                    hostUnreachable: false,
+                    packagesUpdated: false
+                )
+            },
+            complete: { _ in },
+            skip: {}
+        )
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 1, hardMax: 1)
+        coordinator.start(
+            jobs: [
+                blockingJob,
+                priorityJob("https://b.example/", onStart: { order.update { $0.append("https://b.example/") } }),
+                priorityJob("https://c.example/", onStart: { order.update { $0.append("https://c.example/") } })
+            ],
+            limits: limits,
+            onIdle: { _ in done.fulfill() }
+        )
+        wait(for: [firstStarted], timeout: 5)
+
+        coordinator.submitPriority([
+            priorityRequest(
+                "https://manual.example/",
+                onStart: {
+                    order.update { $0.append("https://manual.example/") }
+                    priorityStarted.fulfill()
+                },
+                onComplete: { priorityCompleted.fulfill() }
+            )
+        ], onRejected: { XCTFail("active round must accept priority requests") })
+
+        wait(for: [priorityStarted, priorityCompleted], timeout: 5)
+        release.signal()
+        wait(for: [done], timeout: 5)
+
+        let observed = order.value
+        XCTAssertEqual(observed.first, "https://a.example/")
+        XCTAssertEqual(observed[1], "https://manual.example/")
+        XCTAssertEqual(observed.count, 4)
+    }
+
+    func testPriorityRequestPromotesPendingSourceAndReusesInFlightSource() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-promote-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let release = DispatchSemaphore(value: 0)
+        let firstStarted = expectation(description: "first normal source started")
+        let promotedStarted = expectation(description: "promoted source started")
+        let promotedCompleted = expectation(description: "promoted source completed")
+        let inFlightObserved = expectation(description: "in-flight source observer fired")
+        let done = expectation(description: "round finished")
+        let order = LockedBox<[String]>([])
+        let starts = LockedBox<[String: Int]>([:])
+
+        func recordingJob(_ string: String, blocking: Bool) -> RepoRefreshCoordinator.Job {
+            RepoRefreshCoordinator.Job(
+                url: URL(string: string)!,
+                previousReport: nil,
+                run: { _ in
+                    starts.update { $0[string, default: 0] += 1 }
+                    order.update { $0.append(string) }
+                    if blocking {
+                        firstStarted.fulfill()
+                        release.wait()
+                    }
+                    return RepoRefreshCoordinatorOutcome(
+                        report: RepoRefreshReport(duration: 0.05, succeeded: true),
+                        hostUnreachable: false,
+                        packagesUpdated: false
+                    )
+                },
+                complete: { _ in },
+                skip: {}
+            )
+        }
+
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 1, hardMax: 1)
+        coordinator.start(
+            jobs: [
+                recordingJob("https://a.example/", blocking: true),
+                recordingJob("https://b.example/", blocking: false),
+                recordingJob("https://c.example/", blocking: false)
+            ],
+            limits: limits,
+            onIdle: { _ in done.fulfill() }
+        )
+        wait(for: [firstStarted], timeout: 5)
+
+        coordinator.submitPriority([
+            priorityRequest(
+                "https://c.example/",
+                onStart: {
+                    starts.update { $0["https://c.example/", default: 0] += 1 }
+                    order.update { $0.append("https://c.example/") }
+                    promotedStarted.fulfill()
+                },
+                onComplete: { promotedCompleted.fulfill() }
+            ),
+            priorityRequest(
+                "https://a.example/",
+                onStart: { XCTFail("in-flight source must not start again") },
+                onComplete: { XCTFail("in-flight source must not complete twice") },
+                onObserveComplete: { inFlightObserved.fulfill() }
+            )
+        ], onRejected: { XCTFail("active round must accept priority requests") })
+
+        // The promoted source runs the explicit request in place of the queued
+        // normal job and bypasses the single normal slot immediately.
+        wait(for: [promotedStarted, promotedCompleted], timeout: 5)
+        release.signal()
+        wait(for: [inFlightObserved, done], timeout: 5)
+
+        XCTAssertEqual(order.value, ["https://a.example/", "https://c.example/", "https://b.example/"])
+        XCTAssertEqual(starts.value["https://c.example/"], 1)
+        XCTAssertEqual(starts.value["https://a.example/"], 1)
+    }
+
+    func testPriorityRequestStartsWhenConcurrencyAndHostLimitsAreFull() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-priority-full-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let release = DispatchSemaphore(value: 0)
+        let normalStarted = expectation(description: "normal sources started")
+        normalStarted.expectedFulfillmentCount = 2
+        let priorityStarted = expectation(description: "priority source started while limits are full")
+        let done = expectation(description: "round finished")
+        let normalCount = LockedBox(0)
+        let priorityRan = LockedBox(false)
+
+        func blockingJob(_ string: String) -> RepoRefreshCoordinator.Job {
+            RepoRefreshCoordinator.Job(
+                url: URL(string: string)!,
+                previousReport: nil,
+                run: { _ in
+                    normalCount.update { $0 += 1 }
+                    normalStarted.fulfill()
+                    release.wait()
+                    return RepoRefreshCoordinatorOutcome(
+                        report: RepoRefreshReport(duration: 0.05, succeeded: true),
+                        hostUnreachable: false,
+                        packagesUpdated: false
+                    )
+                },
+                complete: { _ in },
+                skip: {}
+            )
+        }
+
+        // base = 2 and hostLimit = 2: both limits are reached by the two
+        // normal sources on the same host.
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 2, hardMax: 2, hostLimit: 2)
+        coordinator.start(
+            jobs: [
+                blockingJob("https://same.example/a/"),
+                blockingJob("https://same.example/b/")
+            ],
+            limits: limits,
+            onIdle: { _ in done.fulfill() }
+        )
+        wait(for: [normalStarted], timeout: 5)
+        XCTAssertEqual(normalCount.value, 2)
+
+        coordinator.submitPriority([
+            priorityRequest(
+                "https://same.example/manual/",
+                onStart: {
+                    priorityRan.value = true
+                    priorityStarted.fulfill()
+                }
+            )
+        ], onRejected: { XCTFail("active round must accept priority requests") })
+
+        wait(for: [priorityStarted], timeout: 5)
+        XCTAssertTrue(priorityRan.value)
+        release.signal()
+        release.signal()
+        wait(for: [done], timeout: 5)
+    }
+
+    func testPriorityRequestRejectedAfterRoundCompleted() {
+        let coordinator = RepoRefreshCoordinator(
+            queue: DispatchQueue(label: "coordinator-priority-done-\(UUID().uuidString)"),
+            runnerQueue: DispatchQueue.global(qos: .userInitiated)
+        )
+        let done = expectation(description: "round finished")
+        let rejected = expectation(description: "priority request rejected after completion")
+        let limits = RepoRefreshScheduler.Limits(stall: 5, kill: 5, total: 30, base: 1, hardMax: 1)
+        coordinator.start(
+            jobs: [priorityJob("https://a.example/")],
+            limits: limits,
+            onIdle: { _ in done.fulfill() }
+        )
+        wait(for: [done], timeout: 5)
+
+        coordinator.submitPriority([
+            priorityRequest("https://late.example/", onStart: { XCTFail("completed round must not start jobs") })
+        ], onRejected: { rejected.fulfill() })
+        wait(for: [rejected], timeout: 5)
+    }
 }
 
 private final class BlockingFetcher: RepoRefreshDownloading {

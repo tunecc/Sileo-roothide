@@ -8,6 +8,14 @@
 
 ## [Unreleased]
 
+### 修复
+
+- 修复手动刷新单个软件源、添加或导入软件源时，如果已有刷新正在进行，该请求会被忽略或需要等待整轮结束的问题：这些显式刷新现在会作为优先任务插入当前刷新轮次，排在所有待刷新源之前并立即开始，已在队列中的源会被提升到队首，正在刷新的同一源直接复用结果而不会重复请求。
+
+### Fixed
+
+- Fixed manual refresh of a single source and refresh after adding or importing sources being ignored or waiting for the whole round when another refresh is already running: these explicit refreshes are now inserted as priority jobs in the active round, run ahead of all pending sources and start immediately; a source already queued is promoted to the front, and a source already in flight is reused without a duplicate request.
+
 ## [2.5.1-26] - 2026-12-22
 
 ### 变更

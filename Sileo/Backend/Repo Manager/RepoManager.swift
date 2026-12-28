@@ -188,6 +188,75 @@ final class RepoManager {
     /// Only one refresh round may be active at a time.
     let refreshRoundGate = RepoRefreshRoundGate()
 
+    /// Per-round state shared with explicit priority jobs attached to a
+    /// running round.
+    private final class RefreshRoundContext {
+        let tracker = RepoRefreshTracker()
+        /// Failures are recorded once the round has finished, so a
+        /// network-wide round of timeouts can be told apart from an
+        /// individual source timing out.
+        var pendingFailures: [(repo: Repo, outcome: RepoRefreshOutcome)] = []
+    }
+
+    private struct ActiveRefreshRound {
+        let coordinator: RepoRefreshCoordinator
+        let context: RefreshRoundContext
+    }
+
+    /// Holds the attempt produced by a coordinator job's `run` closure so the
+    /// completion callback can finalize it.
+    private final class RefreshAttemptBox {
+        var attempt: RepoRefreshAttempt?
+    }
+
+    /// Explicit source refresh request that could not attach to a running
+    /// round yet and waits for the next round to pick it up.
+    private struct DeferredExplicitRefresh {
+        let force: Bool
+        let forceReload: Bool
+        let repos: [Repo]
+        let completion: (Bool, NSAttributedString) -> Void
+    }
+
+    /// Aggregates the outcome of one explicit refresh request across its
+    /// sources so its completion callback fires exactly once.
+    private final class ExplicitRefreshRequest {
+        private let completion: (Bool, NSAttributedString) -> Void
+        private var remaining: Int
+        private var errorsFound = false
+        private let errorOutput = NSMutableAttributedString()
+
+        init(count: Int, completion: @escaping (Bool, NSAttributedString) -> Void) {
+            self.completion = completion
+            self.remaining = max(1, count)
+        }
+
+        func recordFailure(_ message: String) {
+            errorsFound = true
+            errorOutput.append(NSAttributedString(
+                string: "Error: \(message)\n",
+                attributes: [.foregroundColor: LogType.error.color]
+            ))
+        }
+
+        func finishOne() {
+            remaining -= 1
+            guard remaining <= 0 else { return }
+            let callback = completion
+            let errors = errorsFound
+            let output = errorOutput.copy() as? NSAttributedString ?? NSAttributedString()
+            DispatchQueue.main.async {
+                callback(errors, output)
+            }
+        }
+    }
+
+    /// Round currently owning the refresh gate, used to attach explicit source
+    /// refresh requests as priority jobs. Guarded by `explicitRefreshLock`.
+    private var activeRefreshRound: ActiveRefreshRound?
+    private let explicitRefreshLock = NSLock()
+    private var deferredExplicitRefreshes: [DeferredExplicitRefresh] = []
+
     private var refreshExtensions: [String] {
         #if !targetEnvironment(simulator) && !TARGET_SANDBOX
         return ["zst", "xz", "lzma", "bz2", "gz", ""]
@@ -1138,7 +1207,15 @@ final class RepoManager {
     ) {
         fixLists()
 
-        let tracker = RepoRefreshTracker()
+        let context = RefreshRoundContext()
+        let tracker = context.tracker
+        let coordinator = RepoRefreshCoordinator()
+
+        explicitRefreshLock.lock()
+        activeRefreshRound = ActiveRefreshRound(coordinator: coordinator, context: context)
+        let deferred = deferredExplicitRefreshes
+        deferredExplicitRefreshes.removeAll()
+        explicitRefreshLock.unlock()
 
         var backgroundIdentifier: UIBackgroundTaskIdentifier?
         backgroundIdentifier = UIApplication.shared.beginBackgroundTask {
@@ -1152,13 +1229,8 @@ final class RepoManager {
             self.postProgressNotification(repo)
         }
 
-        final class AttemptBox {
-            var attempt: RepoRefreshAttempt?
-        }
-
         var jobs: [RepoRefreshCoordinator.Job] = []
         var seenURLs = Set<URL>()
-        var pendingFailures: [(repo: Repo, outcome: RepoRefreshOutcome)] = []
         for repo in refreshable {
             guard let url = repo.url else {
                 let reason = "Invalid repository URL for \(repo.rawURL)"
@@ -1184,7 +1256,7 @@ final class RepoManager {
             }
             guard seenURLs.insert(url).inserted else { continue }
             let previousReport = self.refreshState(for: repo).lastReport
-            let box = AttemptBox()
+            let box = RefreshAttemptBox()
             let job = RepoRefreshCoordinator.Job(
                 url: url,
                 previousReport: previousReport,
@@ -1212,7 +1284,7 @@ final class RepoManager {
                         // Failures are recorded once the round has finished,
                         // so a network-wide round of timeouts can be told
                         // apart from an individual source timing out.
-                        pendingFailures.append((repo: repo, outcome: attempt.outcome))
+                        context.pendingFailures.append((repo: repo, outcome: attempt.outcome))
                     }
                     if attempt.packagesUpdated {
                         tracker.incrementReposUpdated()
@@ -1243,6 +1315,16 @@ final class RepoManager {
             timeoutSeconds: timeoutSeconds,
             repoCount: max(1, jobs.count)
         )
+
+        // Explicit requests that arrived while this round was still starting
+        // become priority jobs of this round.
+        for request in deferred {
+            self.attachExplicitRefresh(
+                request,
+                coordinator: coordinator,
+                context: context
+            )
+        }
 
         func completeOnMain() {
             DispatchQueue.main.async {
@@ -1299,7 +1381,7 @@ final class RepoManager {
                         NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
                         NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
                     }
-                    self.refreshRoundGate.end()
+                    self.finishActiveRound()
                     completion(snapshot.errorsFound, snapshot.errorOutput)
 
                     // This method can be safely called on a non-main thread.
@@ -1308,11 +1390,10 @@ final class RepoManager {
             }
         }
 
-        let coordinator = RepoRefreshCoordinator()
         coordinator.start(jobs: jobs, limits: limits, onIdle: { summary in
             let congested = RepoRefreshRoundPolicy.isCongested(summary)
-            let failures = pendingFailures
-            pendingFailures.removeAll()
+            let failures = context.pendingFailures
+            context.pendingFailures.removeAll()
             for pending in failures {
                 self.finalizeRefresh(
                     for: pending.repo,
@@ -1323,6 +1404,210 @@ final class RepoManager {
             }
             completeOnMain()
         })
+    }
+
+    /// Starts a refresh round on a background queue once the package list is
+    /// ready. Callers must hold the refresh round gate.
+    private func startRound(
+        force: Bool,
+        forceReload: Bool,
+        isBackground: Bool,
+        selectionMode: RefreshSelectionMode,
+        repos: [Repo],
+        completion: @escaping (Bool, NSAttributedString) -> Void
+    ) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            PackageListManager.shared.initWait()
+            self._update(
+                force: force,
+                forceReload: forceReload,
+                isBackground: isBackground,
+                selectionMode: selectionMode,
+                repos: repos,
+                completion: completion
+            )
+        }
+    }
+
+    /// Releases the round gate and hands any explicit refresh request that
+    /// arrived during round finalization to a new round.
+    private func finishActiveRound() {
+        explicitRefreshLock.lock()
+        activeRefreshRound = nil
+        refreshRoundGate.end()
+        var shouldStart = false
+        if !deferredExplicitRefreshes.isEmpty {
+            shouldStart = refreshRoundGate.tryBegin()
+        }
+        explicitRefreshLock.unlock()
+        if shouldStart {
+            startRound(
+                force: false,
+                forceReload: false,
+                isBackground: false,
+                selectionMode: .explicit,
+                repos: [],
+                completion: { _, _ in }
+            )
+        }
+    }
+
+    /// Keeps an explicit request that could not attach to the round that was
+    /// finalizing when it arrived, and starts a new round for it when idle.
+    /// When a newer round is already active, the request attaches to it.
+    private func deferExplicitRefresh(_ request: DeferredExplicitRefresh, rejectedBy coordinator: RepoRefreshCoordinator) {
+        explicitRefreshLock.lock()
+        if let active = activeRefreshRound, active.coordinator !== coordinator {
+            explicitRefreshLock.unlock()
+            attachExplicitRefresh(request, coordinator: active.coordinator, context: active.context)
+            return
+        }
+        deferredExplicitRefreshes.append(request)
+        var shouldStart = false
+        if activeRefreshRound == nil && !refreshRoundGate.isRunning {
+            shouldStart = refreshRoundGate.tryBegin()
+        }
+        explicitRefreshLock.unlock()
+        if shouldStart {
+            startRound(
+                force: false,
+                forceReload: false,
+                isBackground: false,
+                selectionMode: .explicit,
+                repos: [],
+                completion: { _, _ in }
+            )
+        }
+    }
+
+    /// Attaches an explicit source refresh request to the given round as
+    /// priority jobs. When the round has already completed, the request is
+    /// deferred to the next round.
+    private func attachExplicitRefresh(
+        _ request: DeferredExplicitRefresh,
+        coordinator: RepoRefreshCoordinator,
+        context: RefreshRoundContext
+    ) {
+        let requests = makePriorityRequests(for: request, context: context)
+        guard !requests.isEmpty else { return }
+        coordinator.submitPriority(requests) { [weak self] in
+            self?.deferExplicitRefresh(request, rejectedBy: coordinator)
+        }
+    }
+
+    private func makePriorityRequests(
+        for request: DeferredExplicitRefresh,
+        context: RefreshRoundContext
+    ) -> [RepoRefreshCoordinator.PriorityRequest] {
+        let refreshable = self.sortedRepoList(repos: refreshableRepos(from: request.repos, selectionMode: .explicit))
+        var items: [(repo: Repo, url: URL)] = []
+        var invalidReasons: [String] = []
+        var seenURLs = Set<URL>()
+        for repo in refreshable {
+            guard let url = repo.url else {
+                invalidReasons.append("Invalid repository URL for \(repo.rawURL)")
+                continue
+            }
+            guard seenURLs.insert(url).inserted else { continue }
+            items.append((repo: repo, url: url))
+        }
+        let aggregator = ExplicitRefreshRequest(
+            count: items.count + invalidReasons.count,
+            completion: request.completion
+        )
+        for reason in invalidReasons {
+            aggregator.recordFailure(reason)
+            aggregator.finishOne()
+        }
+        if items.isEmpty {
+            if invalidReasons.isEmpty {
+                aggregator.finishOne()
+            }
+            return []
+        }
+        let tracker = context.tracker
+        let force = request.force
+        return items.map { item in
+            let repo = item.repo
+            let box = RefreshAttemptBox()
+            return RepoRefreshCoordinator.PriorityRequest(
+                url: item.url,
+                run: { session in
+                    repo.startedRefresh = true
+                    self.postProgressNotification(repo)
+                    let attempt = self.refreshRepo(repo, force: force, session: session, tracker: tracker)
+                    box.attempt = attempt
+                    return RepoRefreshCoordinatorOutcome(
+                        report: attempt.report,
+                        hostUnreachable: attempt.hostUnreachable,
+                        packagesUpdated: attempt.packagesUpdated
+                    )
+                },
+                complete: { outcome in
+                    if let attempt = box.attempt {
+                        self.completePriorityAttempt(
+                            repo: repo,
+                            attempt: attempt,
+                            selectionMode: .explicit,
+                            context: context
+                        )
+                        if case .failure(_, _, let reason, let report) = attempt.outcome {
+                            aggregator.recordFailure(reason ?? report.issues.first?.message ?? "Refresh failed")
+                        }
+                    } else if !outcome.report.succeeded {
+                        aggregator.recordFailure(outcome.report.issues.first?.message ?? "Refresh failed")
+                    }
+                    aggregator.finishOne()
+                },
+                skip: {
+                    aggregator.recordFailure("Skipped \(repo.repoURL): host unreachable earlier in this round")
+                    aggregator.finishOne()
+                },
+                observeComplete: { outcome in
+                    if !outcome.report.succeeded {
+                        aggregator.recordFailure(outcome.report.issues.first?.message ?? "Refresh failed")
+                    }
+                    aggregator.finishOne()
+                },
+                observeSkip: {
+                    aggregator.recordFailure("Skipped \(repo.repoURL): host unreachable earlier in this round")
+                    aggregator.finishOne()
+                }
+            )
+        }
+    }
+
+    /// Records and finalizes a priority job's attempt. Mirrors the normal
+    /// job completion path, with the explicit request's selection mode.
+    private func completePriorityAttempt(
+        repo: Repo,
+        attempt: RepoRefreshAttempt,
+        selectionMode: RefreshSelectionMode,
+        context: RefreshRoundContext
+    ) {
+        self.checkUpdatesInBackground(repo)
+        switch attempt.outcome {
+        case .success:
+            self.finalizeRefresh(
+                for: repo,
+                outcome: attempt.outcome,
+                selectionMode: selectionMode,
+                preferredIndexSuffix: attempt.preferredIndexSuffix
+            )
+        case .failure:
+            // Failures are recorded once the round has finished, so a
+            // network-wide round of timeouts can be told apart from an
+            // individual source timing out.
+            context.pendingFailures.append((repo: repo, outcome: attempt.outcome))
+        }
+        if attempt.packagesUpdated {
+            context.tracker.incrementReposUpdated()
+        }
+        repo.releaseProgress = 0
+        repo.packagesProgress = 0
+        repo.releaseGPGProgress = 0
+        repo.startedRefresh = false
+        self.postProgressNotification(repo)
     }
 
     // swiftlint:disable function_body_length
@@ -1583,6 +1868,15 @@ final class RepoManager {
         repos: [Repo] = RepoManager.shared.repoList,
         completion: @escaping (Bool, NSAttributedString) -> Void
     ) {
+        if selectionMode == .explicit {
+            submitExplicitRefresh(
+                force: force,
+                forceReload: forceReload,
+                repos: repos,
+                completion: completion
+            )
+            return
+        }
         guard refreshRoundGate.tryBegin() else {
             NSLog("SileoLog: ignoring refresh request: another refresh round is already running")
             DispatchQueue.main.async {
@@ -1590,12 +1884,52 @@ final class RepoManager {
             }
             return
         }
-        DispatchQueue.global(qos: .userInitiated).async {
-            PackageListManager.shared.initWait()
-//            DispatchQueue.main.async {
-                self._update(force: force, forceReload: forceReload, isBackground: isBackground, selectionMode: selectionMode, repos: repos, completion: completion)
-//            }
+        startRound(
+            force: force,
+            forceReload: forceReload,
+            isBackground: isBackground,
+            selectionMode: selectionMode,
+            repos: repos,
+            completion: completion
+        )
+    }
+
+    /// Handles a refresh request that explicitly names its sources. While a
+    /// round is running, the request is attached to that round as priority
+    /// jobs instead of being ignored; when idle it starts a round of its own.
+    private func submitExplicitRefresh(
+        force: Bool,
+        forceReload: Bool,
+        repos: [Repo],
+        completion: @escaping (Bool, NSAttributedString) -> Void
+    ) {
+        let request = DeferredExplicitRefresh(
+            force: force,
+            forceReload: forceReload,
+            repos: repos,
+            completion: completion
+        )
+        explicitRefreshLock.lock()
+        if let active = activeRefreshRound {
+            explicitRefreshLock.unlock()
+            attachExplicitRefresh(request, coordinator: active.coordinator, context: active.context)
+            return
         }
+        if refreshRoundGate.tryBegin() {
+            explicitRefreshLock.unlock()
+            startRound(
+                force: force,
+                forceReload: forceReload,
+                isBackground: false,
+                selectionMode: .explicit,
+                repos: repos,
+                completion: completion
+            )
+            return
+        }
+        // A round is finalizing or starting: hand the request to it.
+        deferredExplicitRefreshes.append(request)
+        explicitRefreshLock.unlock()
     }
 
     func isHashValid(hashKey: String, hashType: RepoHashType, url: URL, fileName: String) -> Bool {
