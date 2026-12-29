@@ -130,6 +130,26 @@ final class UpdateBlockActionTests: XCTestCase {
         XCTAssertNil(UpdateBlockAction.candidate(for: "com.example.block") { _ in hidden })
     }
 
+    func testCandidatePackageAcceptsConvertibleRootlessUpdate() {
+        let rootless = Package(package: "com.example.block", version: "1.1")
+        rootless.architecture = DPKGArchitecture.Architecture.rootless.rawValue
+        rootless.filename = "rootless.deb"
+        let candidate = UpdateBlockAction.candidate(for: "com.example.block",
+                                                    newestPackage: { _ in rootless },
+                                                    isNative: checkRootHide,
+                                                    isConvertible: { _ in true })
+        XCTAssertTrue(candidate === rootless)
+    }
+
+    func testDynamicConvertedInstalledVersionHidesSameRootlessCandidate() {
+        let rootless = Package(package: "com.example.block", version: "1.1")
+        rootless.architecture = DPKGArchitecture.Architecture.rootless.rawValue
+        let action = UpdateBlockAction(packageID: "com.example.block", installedVersion: "1.1~roothide",
+                                       candidatePackage: rootless, manager: manager)
+        XCTAssertNil(action.candidateVersion)
+        XCTAssertNil(action.versionTitle())
+    }
+
     func testUnblockRemovesRule() {
         let action = makeAction(candidate: nil)
         action.apply(.permanent)

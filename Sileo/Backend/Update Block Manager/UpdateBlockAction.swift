@@ -54,10 +54,12 @@ struct UpdateBlockAction {
 
     /// The candidate package the updates list would show for this identifier.
     /// Disabled repos are already dropped from their package dictionaries, and
-    /// `checkRootHide` mirrors the updates list filter.
+    /// the eligibility check mirrors the updates list filter.
     static func candidate(for packageID: String,
-                          newestPackage: (String) -> Package? = { PackageListManager.shared.newestPackage(identifier: $0) }) -> Package? {
-        guard let package = newestPackage(packageID), checkRootHide(package) else { return nil }
+                          newestPackage: (String) -> Package? = { PackageListManager.shared.newestUpdateCandidate(identifier: $0) },
+                          isNative: (Package) -> Bool = checkRootHide,
+                          isConvertible: (Package) -> Bool = { PackageConversionEligibility.isConvertibleRootlessPackage($0) }) -> Package? {
+        guard let package = newestPackage(packageID), isNative(package) || isConvertible(package) else { return nil }
         return package
     }
 
@@ -65,8 +67,15 @@ struct UpdateBlockAction {
     /// menu never offers to block a version that can never appear as an update.
     init(packageID: String, installedVersion: String?, candidatePackage: Package?,
          manager: UpdateBlockManager = .shared) {
+        let candidateVersion: String?
+        if let candidatePackage, let installedVersion,
+           PackageListManager.isSameDynamicConvertedVersion(candidate: candidatePackage, installedVersion: installedVersion) {
+            candidateVersion = nil
+        } else {
+            candidateVersion = candidatePackage?.version
+        }
         self.init(packageID: packageID, installedVersion: installedVersion,
-                  candidateVersion: candidatePackage?.version,
+                  candidateVersion: candidateVersion,
                   manager: manager)
     }
 

@@ -35,6 +35,45 @@ enum PackageConversionMode: Equatable {
     }
 }
 
+enum PackageConversionEligibility {
+    static let restrictedSourceHosts: Set<String> = ["apt.procurs.us", "ellekit.space"]
+
+    // Mirrors the checks in RootHidePatcher/patch.sh.
+    private static let incompatiblePackageFragments = [
+        "xinam1ne", "xinamine", "legizmo", "vnodebypass", "voicechangerx-rootless",
+        "appsyncunified", "choicy", "com.tigisoftware.filza", "sileo", "zebra",
+        "com.opa334.ccsupport", "ws.hbang.common", "libsandy", "preferenceloader",
+        "newterm3", "altlist"
+    ]
+    private static let nonTweakPackageIDs: Set<String> = ["ellekit", "oldabi"]
+    private static let procursusMaintainer = "Procursus Team <support@procurs.us>"
+
+    static func isRestrictedSourceHost(_ host: String?) -> Bool {
+        guard let host else { return false }
+        return restrictedSourceHosts.contains(host.lowercased())
+    }
+
+    static func canConvertRootless(packageID: String, maintainer: String?, sourceHost: String?,
+                                   roothide: Bool = Bootstrap.roothide) -> Bool {
+        guard roothide, !isRestrictedSourceHost(sourceHost) else { return false }
+        let normalizedID = packageID.lowercased()
+        guard !nonTweakPackageIDs.contains(normalizedID) else { return false }
+        guard maintainer?.trimmingCharacters(in: .whitespacesAndNewlines) != procursusMaintainer else { return false }
+        return !incompatiblePackageFragments.contains(where: { normalizedID.contains($0) })
+    }
+
+    static func isConvertibleRootlessPackage(_ package: Package, roothide: Bool = Bootstrap.roothide,
+                                             sourceHost: String? = nil) -> Bool {
+        guard package.architecture == DPKGArchitecture.Architecture.rootless.rawValue,
+              package.filename?.isEmpty == false,
+              !PackageConversionMode.choices(for: .rootless, hasMatchingPatch: false).isEmpty else {
+            return false
+        }
+        return canConvertRootless(packageID: package.package, maintainer: package.maintainer?.string,
+                                  sourceHost: sourceHost ?? package.sourceRepo?.url?.host, roothide: roothide)
+    }
+}
+
 struct PackageConversionWorkspace {
     private let directory: URL
     var input: URL { directory.appendingPathComponent("input.deb") }

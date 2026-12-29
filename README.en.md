@@ -9,6 +9,7 @@ This edition of Sileo is maintained for RootHide users. Convert tweaks in the in
 This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/Sileo-roothide) and adds the following user-visible changes. See [CHANGELOG](./CHANGELOG.md) for the per-version record.
 
 - **Convert inside the install queue.** Compatible tweaks can be converted in the queue, including packages with mixed-case IDs such as WCRefine, without a separate converter. Upgrades also offer RootHide conversion.
+- **Rootless update prompts.** On RootHide, **Updates** also surfaces newer rootless versions that the built-in converter can install, with native roothide packages still preferred for the same version. Single updates and **Upgrade All** route them through the conversion queue, and the badge count and update-blocking rules include them.
 - **Download and share archives.** Long-press in package details or search results to download the original `.deb` and save or share it with the iOS share sheet.
 - **Choose versions across sources.** Long-press Install or Modify to see versions of the same tweak from enabled sources and choose one to install or download.
 - **Queue progress.** Every install and uninstall batch shows its prepare, download, convert, install or uninstall, and finish phases.
@@ -47,7 +48,7 @@ This fork builds on the [RootHide edition of Sileo](https://github.com/roothide/
 
 ## Choose which updates to see
 
-From the updates list, installed list, or package details, tap **Block Updates** for a tweak and choose **Block Permanently** or **Block This Version**; with no newer version available, it blocks permanently. For example, if you have 1.0 installed and block 1.1, Sileo will still notify you when 1.2 appears. The rule applies to the updates list, badge count, and **Upgrade All**. You can still install a specific version manually. Open **Settings → Blocked Updates** to review your rules or swipe left to unblock a package.
+From the updates list, installed list, or package details, tap **Block Updates** for a tweak and choose **Block Permanently** or **Block This Version**; with no newer version available, it blocks permanently. On RootHide, convertible rootless updates are offered the same way and follow the same blocking rules. For example, if you have 1.0 installed and block 1.1, Sileo will still notify you when 1.2 appears. The rule applies to the updates list, badge count, and **Upgrade All**. You can still install a specific version manually. Open **Settings → Blocked Updates** to review your rules or swipe left to unblock a package.
 
 ## On iPad
 

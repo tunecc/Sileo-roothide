@@ -221,6 +221,125 @@ final class PackageConversionTests: XCTestCase {
     }
 }
 
+final class PackageConversionEligibilityTests: XCTestCase {
+    private func makePackage(_ id: String, architecture: DPKGArchitecture.Architecture = .rootless) -> Package {
+        let package = Package(package: id, version: "1.0")
+        package.architecture = architecture.rawValue
+        package.filename = id + ".deb"
+        return package
+    }
+
+    func testEligibilityRequiresRootHideConvertibleRootlessArchive() {
+        let package = makePackage("com.example.tweak")
+        XCTAssertTrue(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: true, sourceHost: "example.com"))
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: false, sourceHost: "example.com"))
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: true, sourceHost: "apt.procurs.us"))
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: true, sourceHost: "ellekit.space"))
+
+        package.filename = nil
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: true, sourceHost: "example.com"))
+
+        let native = makePackage("com.example.native", architecture: .roothide)
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(native, roothide: true, sourceHost: "example.com"))
+    }
+
+    func testEligibilityMirrorsPatcherIncompatiblePackages() {
+        for id in ["com.example.Sileo", "com.tigisoftware.filza", "com.example.preferenceloader",
+                   "com.example.xinamine", "ellekit", "oldabi"] {
+            let package = makePackage(id)
+            XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(package, roothide: true, sourceHost: "example.com"),
+                           id)
+        }
+
+        let procursus = makePackage("com.example.tweak")
+        procursus.maintainer = Maintainer(string: "Procursus Team <support@procurs.us>")
+        XCTAssertFalse(PackageConversionEligibility.isConvertibleRootlessPackage(procursus, roothide: true, sourceHost: "example.com"))
+
+        procursus.maintainer = Maintainer(string: "Example Dev <dev@example.com>")
+        XCTAssertTrue(PackageConversionEligibility.isConvertibleRootlessPackage(procursus, roothide: true, sourceHost: "example.com"))
+    }
+}
+
+final class RootlessUpdateCandidateTests: XCTestCase {
+    private let native: (Package) -> Bool = { $0.architecture == DPKGArchitecture.Architecture.roothide.rawValue }
+    private let convertible: (Package) -> Bool = { $0.architecture == DPKGArchitecture.Architecture.rootless.rawValue }
+
+    private func makePackage(_ version: String, architecture: DPKGArchitecture.Architecture,
+                             id: String = "com.example.tweak") -> Package {
+        let package = Package(package: id, version: version)
+        package.architecture = architecture.rawValue
+        package.filename = "\(id)_\(version).deb"
+        return package
+    }
+
+    func testConvertibleRootlessAppearsWhenNoNativeUpdateExists() {
+        let rootless = makePackage("2.0", architecture: .rootless)
+        XCTAssertEqual(PackageListManager.updateCandidate(from: [rootless], isNative: native, isConvertible: convertible), rootless)
+    }
+
+    func testNativeRootHideWinsWhenVersionsMatch() {
+        let nativePackage = makePackage("2.0", architecture: .roothide)
+        let rootless = makePackage("2.0", architecture: .rootless)
+        XCTAssertEqual(PackageListManager.updateCandidate(from: [rootless, nativePackage],
+                                                         isNative: native, isConvertible: convertible), nativePackage)
+    }
+
+    func testNewerRootlessBeatsOlderRootHide() {
+        let nativePackage = makePackage("1.0", architecture: .roothide)
+        let rootless = makePackage("2.0", architecture: .rootless)
+        XCTAssertEqual(PackageListManager.updateCandidate(from: [nativePackage, rootless],
+                                                         isNative: native, isConvertible: convertible), rootless)
+    }
+
+    func testIneligibleCandidateIsIgnored() {
+        let nativePackage = makePackage("1.0", architecture: .roothide)
+        let rootless = makePackage("2.0", architecture: .rootless)
+        XCTAssertEqual(PackageListManager.updateCandidate(from: [nativePackage, rootless],
+                                                         isNative: native, isConvertible: { _ in false }), nativePackage)
+    }
+
+    func testRepositoryCandidateUsesAllArchitecturesInsteadOfPreferredOnly() {
+        let repo = Repo()
+        repo.rawURL = "https://example.com/"
+        repo.suite = "./"
+        let nativePackage = makePackage("1.0", architecture: .roothide)
+        let rootless = makePackage("2.0", architecture: .rootless)
+        repo.packageDict = [
+            DPKGArchitecture.Architecture.roothide.rawValue: ["com.example.tweak": ["1.0": nativePackage]],
+            DPKGArchitecture.Architecture.rootless.rawValue: ["com.example.tweak": ["2.0": rootless]]
+        ]
+        XCTAssertEqual(PackageListManager.updateCandidate(fromRepositories: [repo], identifier: "com.example.tweak",
+                                                         isNative: native, isConvertible: convertible), rootless)
+    }
+
+    func testDynamicConvertedInstalledVersionDoesNotRepeatSameRootlessUpdate() {
+        let rootless = makePackage("1.0", architecture: .rootless)
+        XCTAssertTrue(PackageListManager.isSameDynamicConvertedVersion(candidate: rootless,
+                                                                       installedVersion: "1.0~roothide"))
+        XCTAssertFalse(PackageListManager.isSameDynamicConvertedVersion(candidate: rootless,
+                                                                        installedVersion: "0.9~roothide"))
+        let nativePackage = makePackage("1.0", architecture: .roothide)
+        XCTAssertFalse(PackageListManager.isSameDynamicConvertedVersion(candidate: nativePackage,
+                                                                        installedVersion: "1.0~roothide"))
+    }
+
+    func testUpgradeAllRoutesConvertibleRootlessToConversionPreparation() {
+        let manager = DownloadManager()
+        let nativePackage = makePackage("2.0", architecture: .roothide, id: "com.example.native")
+        let rootless = makePackage("2.0", architecture: .rootless, id: "com.example.rootless")
+        let queued = expectation(description: "upgrade all queued")
+        manager.upgradeAll(packages: [nativePackage], conversions: [rootless]) {
+            queued.fulfill()
+        }
+        wait(for: [queued], timeout: 5)
+        XCTAssertEqual(manager.vars.upgrades.map { $0.package.package }, [nativePackage.package])
+        XCTAssertEqual(manager.preparationRows.map { $0.package.package }, [rootless.package])
+        XCTAssertEqual(manager.preparationRows.first?.mode, .compatibility)
+        XCTAssertTrue(manager.vars.installations.isEmpty)
+        manager.removeAllItems()
+    }
+}
+
 #if canImport(UIKit)
 import UIKit
 

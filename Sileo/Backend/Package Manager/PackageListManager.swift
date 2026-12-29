@@ -132,27 +132,74 @@ final class PackageListManager {
     public func availableUpdates() -> [(Package, Package?)] {
         var updatesAvailable: [(Package, Package?)] = []
         for package in installedPackages.values {
-            guard let latestPackage = self.newestPackage(identifier: package.package, repoContext: nil) else {
+            guard let latestPackage = self.newestUpdateCandidate(identifier: package.package) else {
                 continue
             }
-            
-            if !checkRootHide(latestPackage) {
+            if Self.isSameDynamicConvertedVersion(candidate: latestPackage, installedVersion: package.version) {
                 continue
             }
-            
-            if latestPackage.version != package.version {
-                if DpkgWrapper.isVersion(latestPackage.version, greaterThan: package.version) {
-                    if UpdateBlockManager.shared.isUpdateBlocked(
-                        packageID: package.package,
-                        candidateVersion: latestPackage.version
-                    ) {
-                        continue
-                    }
-                    updatesAvailable.append((latestPackage, package))
-                }
+            if latestPackage.version != package.version,
+               DpkgWrapper.isVersion(latestPackage.version, greaterThan: package.version),
+               !UpdateBlockManager.shared.isUpdateBlocked(packageID: package.package,
+                                                          candidateVersion: latestPackage.version) {
+                updatesAvailable.append((latestPackage, package))
             }
         }
         return updatesAvailable.sorted { $0.0.name < $1.0.name }
+    }
+
+    static func updateCandidate(from candidates: [Package],
+                                isNative: (Package) -> Bool = checkRootHide,
+                                isConvertible: (Package) -> Bool = { PackageConversionEligibility.isConvertibleRootlessPackage($0) }) -> Package? {
+        var native: Package?
+        var convertible: Package?
+        for candidate in candidates {
+            if isNative(candidate) {
+                if let current = native {
+                    if DpkgWrapper.isVersion(candidate.version, greaterThan: current.version) {
+                        native = candidate
+                    }
+                } else {
+                    native = candidate
+                }
+            } else if isConvertible(candidate) {
+                if let current = convertible {
+                    if DpkgWrapper.isVersion(candidate.version, greaterThan: current.version) {
+                        convertible = candidate
+                    }
+                } else {
+                    convertible = candidate
+                }
+            }
+        }
+        if let native, let convertible,
+           DpkgWrapper.isVersion(convertible.version, greaterThan: native.version) {
+            return convertible
+        }
+        return native ?? convertible
+    }
+
+    static func updateCandidate(fromRepositories repos: [Repo], identifier: String,
+                                isNative: (Package) -> Bool = checkRootHide,
+                                isConvertible: (Package) -> Bool = { PackageConversionEligibility.isConvertibleRootlessPackage($0) }) -> Package? {
+        var candidates = [Package]()
+        for repo in repos {
+            for idDict in repo.packageDict.values {
+                if let versions = idDict[identifier] {
+                    candidates.append(contentsOf: versions.values)
+                }
+            }
+        }
+        return updateCandidate(from: candidates, isNative: isNative, isConvertible: isConvertible)
+    }
+
+    func newestUpdateCandidate(identifier: String) -> Package? {
+        Self.updateCandidate(fromRepositories: RepoManager.shared.repoList, identifier: identifier)
+    }
+
+    static func isSameDynamicConvertedVersion(candidate: Package, installedVersion: String) -> Bool {
+        guard candidate.architecture == DPKGArchitecture.Architecture.rootless.rawValue else { return false }
+        return PackageConversionMode.dynamic.outputVersion(for: candidate.version) == installedVersion
     }
 
     public class func humanReadableCategory(_ rawCategory: String?) -> String {
@@ -591,6 +638,7 @@ final class PackageListManager {
         }
 
         var upgrades = Set<Package>()
+        var conversions = Set<Package>()
         
         var incompatible = false
         
@@ -603,12 +651,14 @@ final class PackageListManager {
             
             if checkRootHide(newestPkg) {
                 upgrades.insert(newestPkg)
+            } else if PackageConversionEligibility.isConvertibleRootlessPackage(newestPkg) {
+                conversions.insert(newestPkg)
             } else {
                 incompatible = true
             }
         }
         
-        if incompatible && upgrades.count==0 {
+        if incompatible && upgrades.isEmpty && conversions.isEmpty {
             DispatchQueue.main.async {
                 
                 completion?()
@@ -625,7 +675,7 @@ final class PackageListManager {
             return
         }
         
-        DownloadManager.shared.upgradeAll(packages: upgrades) {
+        DownloadManager.shared.upgradeAll(packages: upgrades, conversions: conversions) {
             DownloadManager.shared.reloadData(recheckPackages: true) {
                 completion?()
                 if UserDefaults.standard.bool(forKey: "UpgradeAllAutoQueue", fallback: true) {

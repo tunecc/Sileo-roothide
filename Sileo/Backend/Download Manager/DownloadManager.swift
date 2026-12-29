@@ -944,25 +944,33 @@ final class DownloadManager {
         }
     }
 
+    @discardableResult
+    private func enqueueConversionLocked(_ package: Package) -> Bool {
+        guard let mode = self.modes(for: package).first else { return false }
+        if let existing = self.preparationJobs.first(where: { $0.package.package == package.package }),
+           existing.package.version == package.version, existing.package.architecture == package.architecture,
+           existing.package.sourceRepo?.rawURL == package.sourceRepo?.rawURL,
+           existing.package.filename == package.filename, existing.package.localImportID == package.localImportID {
+            return false
+        }
+        do {
+            let job = try PreparationJob(package, mode: mode)
+            self.remove(package: package.package)
+            self.preparationJobs.append(job)
+            return true
+        } catch {
+            DispatchQueue.main.async { TabBarController.singleton?.displayError(error.localizedDescription) }
+            return false
+        }
+    }
+
     func enqueueConversion(_ package: Package, completion: (() -> Void)?) {
         Self.aptQueue.async {
-            guard !self.queueRunning, let mode = self.modes(for: package).first else { return }
-            if let existing = self.preparationJobs.first(where: { $0.package.package == package.package }),
-               existing.package.version == package.version, existing.package.architecture == package.architecture,
-               existing.package.sourceRepo?.rawURL == package.sourceRepo?.rawURL,
-               existing.package.filename == package.filename, existing.package.localImportID == package.localImportID {
-                DispatchQueue.main.async { completion?() }
-                return
-            }
-            do {
-                let job = try PreparationJob(package, mode: mode)
-                self.remove(package: package.package)
-                self.preparationJobs.append(job)
+            guard !self.queueRunning, !self.modes(for: package).isEmpty else { return }
+            if self.enqueueConversionLocked(package) {
                 self.notifyPreparation()
-                DispatchQueue.main.async { completion?() }
-            } catch {
-                DispatchQueue.main.async { TabBarController.singleton?.displayError(error.localizedDescription) }
             }
+            DispatchQueue.main.async { completion?() }
         }
     }
 
@@ -1371,7 +1379,7 @@ final class DownloadManager {
                     return
                 }
 
-                let restricted = ["apt.procurs.us", "ellekit.space"].contains(package.sourceRepo?.url?.host)
+                let restricted = PackageConversionEligibility.isRestrictedSourceHost(package.sourceRepo?.url?.host)
                 if DownloadManager.shouldAttemptConversion(explicitInstall: explicitInstall, queue: queue, roothide: Bootstrap.roothide, restricted: restricted) {
                     self.enqueueConversion(package, completion: completion)
                 } else {
@@ -1428,12 +1436,22 @@ final class DownloadManager {
         completion?()
     }
     
-    public func upgradeAll(packages: Set<Package>, _ completion: @escaping () -> ()) {
+    public func upgradeAll(packages: Set<Package>, conversions: Set<Package> = [], _ completion: @escaping () -> ()) {
         Self.aptQueue.async { [self] in
-            
+
             if queueRunning {
                 completion()
                 return
+            }
+
+            var addedConversion = false
+            for package in conversions {
+                if enqueueConversionLocked(package) {
+                    addedConversion = true
+                }
+            }
+            if addedConversion {
+                notifyPreparation()
             }
             
             var packages = packages

@@ -8,6 +8,14 @@
 
 ## [Unreleased]
 
+### 新增
+
+- RootHide 下「可更新」现在也会提示可通过内置转换升级的 rootless 新版本，同版本仍优先原生 roothide 包；点击更新和「全部更新」时自动进入转换队列，角标和屏蔽更新规则也包含这些更新。
+
+### Added
+
+- On RootHide, **Updates** now also surfaces newer rootless versions that can be installed through the built-in converter, with native roothide packages still preferred for the same version. Single updates and **Upgrade All** route them through the conversion queue, and the badge count and update-blocking rules include them.
+
 ## [2.5.1-27] - 2026-12-28
 
 ### 修复
