@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [2.5.1-28] - 2026-12-30
+
 ### 新增
 
 - RootHide 下「可更新」现在也会提示可通过内置转换升级的 rootless 新版本，同版本仍优先原生 roothide 包；点击更新和「全部更新」时自动进入转换队列，角标和屏蔽更新规则也包含这些更新。
@@ -220,7 +222,8 @@
 - Fixed access to newer rootless versions when a source also provides a RootHide package.
 - Fixed Markdown description pages hanging after a network failure.
 
-[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-27...HEAD
+[Unreleased]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-28...HEAD
+[2.5.1-28]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-27...2.5.1-28
 [2.5.1-27]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-26...2.5.1-27
 [2.5.1-26]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-25...2.5.1-26
 [2.5.1-25]: https://github.com/tunecc/Sileo-roothide/compare/2.5.1-24...2.5.1-25
